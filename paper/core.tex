@@ -1,0 +1,88 @@
+\documentclass[11pt,reqno]{amsart}
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\relax\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,booktabs,graphicx}
+\usepackage{xcolor}
+\definecolor{link}{RGB}{6,88,129}
+\usepackage[colorlinks,linkcolor=link,citecolor=link,urlcolor=link,bookmarksnumbered,bookmarksdepth=2]{hyperref}
+\hypersetup{pdftitle={Uniform cyclicity as two saddles of a quadratic center escape to infinity}}
+\usepackage[expansion=false]{microtype}
+\newtheorem{thm}{Theorem}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\theoremstyle{definition}
+\newtheorem{defn}[thm]{Definition}
+\newtheorem{ex}[thm]{Example}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Div}{\operatorname{div}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\cl}{\operatorname{cl}}
+\newcommand{\Dx}{\mathcal D}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\calN}{\mathcal N}
+\newcommand{\calS}{\mathcal S}
+\newcommand{\calT}{\mathcal T}
+\newcommand{\calQ}{\mathcal Q}
+\newcommand{\op}{\operatorname}
+\newcommand{\st}{\star}
+\newcommand{\bq}{\bar q}
+\newcommand{\bg}{\bar g}
+\newcommand{\bc}{\bar c}
+\newcommand{\dH}{d_{\rm H}}
+\newcommand{\kb}{k_{\infty}}
+\newcommand{\Bs}{B_{\st}}
+\newcommand{\Delt}{\Delta}
+\newcommand{\sh}{\widehat}
+\newcommand{\tk}{\widetilde}
+\newcommand{\secname}[2]{Section~\ref{#1}#2}
+\newcommand{\pfrac}[2]{\frac{\partial #1}{\partial #2}}
+\title[Uniform cyclicity across $B=0$]{Uniform cyclicity as two saddles of a quadratic center escape to infinity}
+\date{}
+\begin{document}
+\begin{abstract}
+We study arbitrary quadratic perturbations of
+$\dot x=-y+Bx^2$, $\dot y=x(1+y)$ as $B$ crosses zero.
+We prove a sharp bound of three limit cycles, counted with multiplicity,
+in a fixed spherical tube about the limiting hemicycle.
+At fixed small $B$ the outer boundary has cyclicity
+two for $B<0$ and three for $B\ge0$.
+We determine when varying two of five normalized coefficients can
+produce three cycles. For some fixed perturbations three hyperbolic
+cycles persist through zero between a saddle loop and a fold.
+For $B=-D<0$ we compute the exact Euclidean perturbation radius for
+three cycles in the tube, allowing all original coefficients to vary.
+It is asymptotic to $D/\sqrt2$.
+For three distinct cycles approaching the hemicycle in fields
+tending to the center at $B=0$, the sharp asymptotic lower bound
+on their maximum Hausdorff distance to the finite saddle chain is $D$,
+attainable at cost asymptotic to $D$.
+\end{abstract}
+\maketitle
+\setcounter{tocdepth}{1}
+\tableofcontents
+\input{intro}
+\input{geometry}
+\input{bottom}
+\input{upper}
+\input{regular}
+\input{negative}
+\input{positive}
+\input{corner}
+\input{count}
+\input{realize}
+\input{uniquecusp}
+\input{passage}
+\input{separation}
+\appendix
+\input{tools}
+\input{references}
+\end{document}

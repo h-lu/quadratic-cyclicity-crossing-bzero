@@ -1,0 +1,80 @@
+\subsection{One drift for a specified height}\label{driftgraph}
+A second way to follow the cycles is to prescribe the highest point's
+height and solve for the drift. The sign of the multiplier minus
+one then determines which way a branch moves.
+
+\begin{prop}\label{oneheight}
+Fix sufficiently small $B,k,\alpha,b$. For each sufficiently large
+$Q$ at most one small $\delta$ gives a periodic orbit of \eqref{Y}
+with maximum $q=Q$. The set of heights
+for which there is such a drift in the open parameter interval is
+open. On this set the drift is an analytic function of $Q$ and
+\begin{equation}\label{driftslope}
+ \frac{\dd\delta}{\dd Q}=
+ \frac{-(F_R)_Q}{f_\delta}\big(\exp(D/d)-1\big),\qquad
+ f_\delta=\sqrt{2\pi}+o(1).
+\end{equation}
+The estimate for the partial derivative at fixed $Q$ holds on all
+regular high passages as the coefficients tend to zero and
+$Q\to\infty$. In particular as $\delta$ increases, the maximum of
+a repelling hyperbolic cycle increases and that of an attracting
+one decreases.
+\end{prop}
+\begin{proof}
+By Lemma~\ref{unique} every such orbit reaches the bottom on both
+sides. To compare drifts even across gaps in the passage domain,
+we extend the arrivals at this one height. Use the scale
+\eqref{h} and the bottom scale chosen before \eqref{large},
+independently of $\delta$. Use zero tails at bottom obstructions,
+and when $\HH(s)\le0$ use the limiting feet at the upper saddle.
+The latter convention replaces $s$ by $\tau$ on this part of the
+drift interval. We count an extended zero only if $\HH(s)>0$
+and both tests \eqref{domain} hold.
+
+We claim that the feet have bounded drift derivatives at fixed $s$,
+with one-sided bounds at the upper cutoff. Consider sequences
+with the coefficients tending to zero and $Q\to\infty$.
+At finite interior turns smooth dependence of the upper flow
+suffices. In \eqref{negfeet} both powers are greater
+than one, so differentiation of the moving $s-\tau$ is harmless.
+At positive $K$ bounded away from zero, $\lambda$ and $Z$ are
+fixed under this differentiation. Use Section~\ref{uppos} and
+Lemma~\ref{bottle}.
+
+For \eqref{zerofeet} we check explicitly the change to the incoming
+section in \eqref{centralnf}. At $(s,0)$ in \eqref{tchart} the
+projected coordinates are
+\[
+ u=U(s)=s C_0(s),\quad U(s)-\tau=(s-\tau)C_1(s),\quad
+ v=-(s-\tau)C(s)
+\]
+with smooth positive factors bounded away from zero. This follows
+from preservation of $t=0$, identity on the graph, and
+transversality of $p=0$ to the graph. With
+$M_0(t)=1/(t(t-\tau)j(t))$ we have
+\begin{equation}\label{incoming}
+ \log\frac{v_0}{(s-\tau)C(s)}=\int_w^{U(s)} M_0(t)\,\dd t .
+\end{equation}
+On differentiating with $s$ fixed, divide by $M_0(w)$. The terms
+involving $U_\delta$ and the left side are bounded, since
+$w\le U(s)$ and $w-\tau\le C_2(s-\tau)$. For the integral term use
+$|\partial_\delta M_0|\le C_3 M_0(1+1/(t-\tau))$ and
+\[
+ w(w-\tau)\int_w^{U(s)}\frac{\dd t}{t(t-\tau)^2}\le1 .
+\]
+Thus $w_\delta$ is bounded. At $s=\tau>0$ the incoming position
+has limit $w=\tau$. The extensions are continuous and obey the
+claimed bounds, using also flatness of $\eta$ in \eqref{zerofeet}.
+
+The sign of $\HH(s)$ divides the drift interval into finitely
+many pieces by the quadratic expression in \eqref{vel}.
+On each piece the extended tails have drift derivatives uniformly
+tending to zero by Lemma~\ref{last}, including across bottom stops.
+By continuity and \eqref{shift} the extended difference is strictly
+increasing throughout. This proves uniqueness and the partial derivative
+estimate. The argument gives fixed cutoffs by contradiction, since
+two closing drifts tending to zero could be compared on the whole
+intervening interval in the same charts. At an actual zero use
+analyticity of the flow and the implicit function theorem.
+Equation \eqref{rolle} gives \eqref{driftslope}.
+\end{proof}

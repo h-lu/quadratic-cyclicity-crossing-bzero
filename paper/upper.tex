@@ -1,0 +1,408 @@
+\section{The upper arcs and the size of the drift}\label{sec:upper}
+
+The upper arcs end at $V=V_0$ in \eqref{bottom1}. Their projected
+coordinates $(r,l)$ determine both the domain test \eqref{domain}
+and the logarithmic comparison \eqref{D}. We give a common description
+of all the possible limits. The two slow scales in \eqref{d} enter the
+upper equation only through small smooth coefficients.
+
+\subsection{Finite turns and the limiting equation}\label{finite}
+On $Y>0$ divide \eqref{scaled} at $h=0$ by $Y$. This gives
+\begin{equation}\label{linfast}
+ \dot Y=X,\qquad \dot X=-1+aX-KY .
+\end{equation}
+Start at $(0,T)$ with $T>0$ and $1+KT>0$.
+The intersections with $Y=0$ have abscissas $1/r$ and $-1/l$.
+Indeed the fibers at $h=0$ follow these trajectories to $V=0$,
+where $U=u$ and $U/m=1/|X|$. At $m=0$ the same reciprocal is
+read from $C=1/(1+r_i)$.
+We parametrize the limiting turns by
+\begin{equation}\label{e}
+ e=\int_0^T\frac{\dd t}{1+Kt},\qquad
+ D_R^0(r)=r^2-ar+K,\qquad D_L^0(l)=l^2+a l+K.
+\end{equation}
+We also write $r,l$ for the actual feet. For \eqref{linfast},
+\begin{equation}\label{invol}
+ r_e=-r D_R^0(r),\qquad l_e=-l D_L^0(l),\qquad
+ r,l\sim (2e)^{-1/2}\quad(e\downarrow0).
+\end{equation}
+Indeed the equation has the first integral specified by
+\[
+ \frac{\dd}{\dd t}
+ \left(\int_0^{X/(1+KY)}\frac{u\,\dd u}{1-au+Ku^2}
+             +\int_0^Y\frac{\dd u}{1+Ku}\right)=0.
+\]
+For this identity one uses
+$(X/(1+KY))^{\displaystyle\cdot}=-1+aX/(1+KY)-K(X/(1+KY))^2$.
+The integrals in the first variable diverge at their first bounding
+roots or at infinity. Thus the intersections exist and are transverse.
+Differentiating at $Y=0$ proves \eqref{invol}.
+
+At every compact set of such turns the actual projected coordinates
+and their derivatives converge to \eqref{invol}. To see this, first
+stop at the fixed small $V_0$. Ordinary smooth dependence applies
+there. Projection from that section is smooth by \eqref{linear}.
+Outside these compact sets, either $T\to\infty$ or $T$ has a
+finite positive limit and $1+KT\to0$. In reciprocal height we
+translate the velocity so that the turning condition is $p=0$.
+The chart is
+\begin{equation}\label{tchart}
+ t=1/Y,\qquad p=(X+h^3\delta t)t,\qquad
+ \dot t=tp,\qquad \dot p=(1-B)p^2-A(t)p+\HH(t),
+\end{equation}
+where we have reversed and rescaled time and set
+\begin{align}
+ A(t)&=a-\eps c t-(1+2B)h^3\delta t^2,\nonumber\\
+ \HH(t)&=K+t-(\eps-a h^3\delta)t^2
+              -\eps c h^3\delta t^3-Bh^6\delta^2 t^4.\label{HA}
+\end{align}
+These equations follow from \eqref{scaled}. At $(t,p)=(s,0)$
+we require $\HH(s)=-h^2 s^2 G(Q)>0$. We follow the right arc in forward time
+in \eqref{tchart} and the left one in backward time. On a bounded
+$t$ interval $\HH$ is strictly increasing. A turn is regular if
+$s>0$ and $\HH(s)>0$. Until entry on $V=V_0$, the upper arcs and their
+order also follow by using $t$ as variable on each side of $p=0$.
+The map between transverse sections has nonzero derivative. Its
+orientation agrees with \eqref{invol}, so $r,l$ decrease strictly
+as the turn increases.
+
+\subsection{An upper saddle}\label{upneg}
+If $\HH(s)\to0$ and $s$ stays away from zero, rescale to $K=-1$,
+which is possible with a bounded change of $h$. Let $\tau$ be the
+zero of $\HH$ near one and $z=-\log(s-\tau)$. Write
+\begin{equation}\label{negfeet}
+ r=r_*+C_R e^{-p_R z}(1+e_R(z)),\qquad
+ l=l_*+C_L e^{-p_L z}(1+e_L(z)).
+\end{equation}
+Here and below a function called exponentially decreasing with derivatives
+is bounded by $C e^{-\nu z}$ with some $\nu>0$, with the stated
+derivatives obeying the same bound, possibly for a smaller $\nu$.
+In \eqref{negfeet} the errors are exponentially decreasing with up to
+four $z$ and three parameter derivatives. Both $C_i$ are smooth and
+strictly positive, bounded away from zero. The limiting values of
+$r_*,l_*$ are
+\begin{equation}\label{starfeet}
+ r_\infty=(\sqrt{a^2+4}+a)/2,\qquad l_\infty=(\sqrt{a^2+4}-a)/2.
+\end{equation}
+The positive and negative eigenvalues in \eqref{tchart} at $(\tau,0)$
+are $\lambda_+$ and $-\lambda_-$. Then
+\begin{equation}\label{pq}
+ p_R=1+\lambda_-/\lambda_+,\quad
+ p_L=1+\lambda_+/\lambda_-,\quad
+ p_R-p_L=\frac{A(\tau)\sqrt{A(\tau)^2+4\tau\HH'(\tau)}}{\tau\HH'(\tau)} .
+\end{equation}
+The line $p=0$ meets both eigendirections transversely.
+Lemma~\ref{saddle} gives \eqref{negfeet} on the two outgoing sections,
+and the remaining regular section maps have nonzero derivatives.
+At $h=0$ the two branches of the saddle in \eqref{linfast} are
+straight lines, giving \eqref{starfeet}. Symmetry interchanges the
+two expansions when $(a,\bc,\delta)$ changes sign.
+
+\subsection{Positive \texorpdfstring{$K$}{K} and large turns}\label{uppos}
+Suppose $s\to0$ with $K$ bounded away from zero on the positive side.
+We can take $K=1$. On each side set $P=\sigma\sqrt{1-B}\,p$,
+$\lambda=a/\sqrt{1-B}$ and use time $\xi=(1-B)\log(t/s)$.
+Then
+\begin{equation}\label{direction}
+ \frac{\dd P}{\dd\xi}=P-\frac{\sigma A(t)}{\sqrt{1-B}}
+                        +\frac{\HH(t)}P,\qquad
+ \frac{\dd t}{\dd\xi}=\frac{t}{1-B}.
+\end{equation}
+We can start at $P=0$ by using $P$ as the independent variable.
+At $t=0$ the first equation reads
+$\dd P/\dd\xi=(P^2-\sigma\lambda P+1)/P$.
+On the left there is no positive root, and the trajectory reaches
+$V=V_0$ regularly. Hence $l=s L(s)$ with $L$ positive and smooth at
+zero. On the right there are three possibilities.
+
+\textbf{No real roots.} If $\lambda$ has limit less than two, also
+$r=s R(s)$ with $R$ positive and smooth. These conclusions use
+$Y(|X|+1)/X^2=V_0$, which at $t=0$ in this chart cuts a finite
+positive $P$. At $h=0$, $R(0)>L(0)$ when $a>0$, with difference
+of order $a$ near zero. In fact
+\begin{equation}\label{angle}
+ \frac{R(0)}{L(0)}
+ =\exp\left(\int_0^\infty
+ \frac{2a\,\dd u}{(u^2+1)^2-a^2u^2}\right)
+ =\exp\LL(a).
+\end{equation}
+At the same finite $e$, \eqref{invol} gives
+\[
+ \int_r^\infty\frac{\dd u}{uD_R^0(u)}
+ =\int_l^\infty\frac{\dd u}{uD_L^0(u)}=e .
+\]
+Subtracting with common lower bound $r$ leaves
+$\int_l^r\dd u/(u D_L^0(u))=\log(r/l)+o(1)$ as $s\downarrow0$.
+This proves \eqref{angle} by \eqref{calL}.
+
+\textbf{Two distinct roots.} If the limit exceeds two, let
+$P_-=(\lambda-\sqrt{\lambda^2-4})/2$. At $t=0$ the trajectory tends
+to the saddle $P_-$. With $z=\log(1/s)$, Lemma~\ref{saddle} gives
+\begin{equation}\label{posfeet}
+ r=r_*+C_R s^\nu(1+e_R),\qquad
+ \nu=(1-B)(P_-^{-2}-1),\qquad
+ r_*\longrightarrow (a+\sqrt{a^2-4})/2 .
+\end{equation}
+The last limit is understood with $a$ at its limiting value.
+The coefficient is positive and $e_R$ decays exponentially in $z$
+with derivatives as in \eqref{negfeet}. The outgoing branch at
+$h=0$ is the straight separatrix of \eqref{linfast} extended to
+$Y>0$ from its equilibrium at $Y=-1$.
+
+\textbf{Coalescence.} For $\lambda\to2$ we also need estimates
+during a long flight near $P=1$. Let $y$ be the reciprocal of
+the solution $P$ on $t=0$ on the right, evaluated at time $Z$,
+\begin{equation}\label{auto}
+ Z=(1-B)\log(1/s),\qquad y_Z=-y(y^2-\lambda y+1),\qquad y(0)=+\infty .
+\end{equation}
+The initial condition means $y\sim(2Z)^{-1/2}$. As $Z\to\infty$
+any limit of $y$ lies in $[0,1]$. We have $r-y\to0$ and $l\to0$.
+A limit below one is possible only for $\lambda<2$ along the
+sequence, after the orbit crosses $P=1$. At $\lambda=2$ the
+autonomous solution approaches $P=1$ from below.
+Lemma~\ref{bottle} proves these limits and the boundedness of
+parameter derivatives of both feet at fixed $(\lambda,Z)$.
+
+\subsection{The last direction when \texorpdfstring{$K\to0$}{K tends to zero}}
+\label{upzero}
+Suppose $s\to0$ and $K\to0$. By \eqref{h} we can take $a=1$.
+The strong eigenvalue at the origin of the limiting \eqref{tchart}
+is $-1$. Write $\tau$ for the signed root near zero of $\HH$,
+so $\tau=-K+O((\eps+h^3|\delta|)K^2)$.
+The invariant graph for $p$ is $(t-\tau)W(t)$ with $W(0)\to1$.
+It contains the nearby equilibrium. By Lemma~\ref{fiber} the equations
+on a small fixed box become
+\begin{equation}\label{centralnf}
+ \dot u=u(u-\tau)W(u),\qquad \dot v=-\Lambda(u)v .
+\end{equation}
+The projection preserves $t=0$ and has $u=t$ on the graph.
+Take an incoming section $v=-v_0$ with $v_0>0$, and an outgoing one
+$u=u_0>0$. Write $w$ for the incoming $u$ and define
+\begin{equation}\label{etadef}
+ \begin{gathered}
+ \eta(w)=\exp\left(-\int_w^{u_0}
+       \frac{\Lambda(t)}{t(t-\tau)W(t)}\,\dd t\right),\qquad
+ z=-\log\eta,\\
+ w_z=-w(w-\tau)j(w),\qquad j=W/\Lambda .
+ \end{gathered}
+\end{equation}
+Here $w>\max(0,\tau)$. The exit value is exactly $-v_0\eta$.
+Let $U(s)$ be the projection onto $u$ along $p=0$ in this chart.
+Since the projection preserves $t=0$ and is the identity on the
+graph, at the limiting origin its derivative along $p=0$ is one.
+Thus $U'(s)>0$, $U(0)=0$ and $U(\tau)=\tau$.
+For a regular turn $U(s)>\max(0,\tau)$ and $v<0$.
+In reverse time it reaches $-v_0$
+while $u$ decreases to a value above $\max(0,\tau)$. In forward time
+$u$ increases to $u_0$.
+
+After the regular pieces at either end,
+\begin{equation}\label{zerofeet}
+ r=r_*+\eta C_R(\eta),\qquad l=w C_L(w),\qquad
+ r_*\to1 .
+\end{equation}
+The functions are smooth and positive with $C_R(0)$ bounded away
+from zero. At $h=K=0$, $(p-t)^{\displaystyle\cdot}=(p-1)(p-t)$.
+On the graph at $t>0$ a backward orbit stays near zero and tends
+to it, so $p-t=0$. This gives $r_*=1$. On the left $t=0$ goes
+regularly to the horizontal chart.
+For the limiting equation with $h=B=K=0$ we have $C_L(0)=1$.
+Indeed the projection takes $(s,0)$ to $u=s+O(s^2)$, since it
+preserves $t=0$ and is the identity on $p=t$. The transverse
+distance is of order $s$. The time back to $v=-v_0$ is therefore
+$O(\log(1/s))$. Since $\dot u=u^2$, we have $w/s\to1$.
+Also $(1/l)_e=1+l\to1$ in \eqref{invol} with $e=1/s$,
+so $l/s\to1$. This proves the assertion for every fixed choice
+of the incoming section. With the deviation from the graph
+measured in the $p$ coordinate as in Lemma~\ref{fiber},
+$\Lambda(u)=1-u$ in this limiting equation.
+
+For $w,\tau\to0$ the function $\eta$ is smaller than every fixed
+power of $w(w-\tau)$, with any fixed number of derivatives needed here.
+Indeed on a sufficiently small initial part of the integration interval
+the integrand dominates any prescribed multiple of
+$1/t+1/(t-\tau)$, and parameter differentiation only costs inverse
+powers of the two distances. The endpoint substitution
+$w-\max(0,\tau)$ is smooth on each fixed sign of $K$.
+The coordinate $z$ is increasing with the turn. This follows also
+by the order of the intersections on the left.
+
+We record the exact zeros needed for parameter differences.
+On \eqref{lv} the following values vanish at the indicated endpoints,
+\begin{equation*}\tag{\ref*{zerofeet}a}\label{lvfeet}
+ \begin{array}{c|l}
+ \eqref{negfeet} &\PP_R(r_*)=\PP_L(l_*)=0\\
+ \eqref{posfeet} &\PP_R(r_*)=0\\
+ \eqref{zerofeet} &\PP_R(r_*)=0,\qquad
+                    \PP_L(l(\tau))=0\ \text{if }\tau>0 .
+ \end{array}
+\end{equation*}
+Indeed write $v_k=kq_0$. The bounding lines in \eqref{sep} are
+$x=u(1+v_k q)$ where $1-\alpha q_0u+\Bs u^2=0$.
+For $k<0$ they join the upper saddle to the two bottom equilibria
+$x=u$, $q=0$. For $k>0$ with two positive directions the smaller
+positive $u$ gives the smaller direction. In fact for $K=1$
+\[
+ P=\sqrt{1-B}\,v_k u/h,\qquad
+ P^2-\lambda P+1=1-\alpha q_0 u+\Bs u^2
+\]
+at infinity since $(1-\Bs)v_k^2/k=\Bs$. Thus the selected direction
+is $P_-$ in \eqref{posfeet}. In \eqref{zerofeet} the right line
+has $hu\to1$. Its endpoint is on the weak branch near $p=0$,
+including the vertical line $x=1/\alpha$ when $k=0$.
+Indeed on this line $p=h u(t+v_k/h^2)$ stays in the small box
+in backward chart time down to $t=\max(0,\tau)$, so its transverse
+coordinate in \eqref{centralnf} is zero. For $\tau\le0$ the left
+foot tends to zero and we assert only the right equality.
+
+Each selected line approaches its bottom equilibrium in the
+contracting direction. Its projected coordinate there is constant,
+since the contraction is exponential at a rate bounded away from
+zero whereas the derivative of $U\pi$ is $O(d)$ on the box.
+Hence the foot projects to the equilibrium and \eqref{Pexact}
+gives \eqref{lvfeet}, irrespective of whether the endpoint itself
+is accessible.
+
+\subsection{A common interval and relative smallness}\label{common}
+We now connect the two parts. The boundedness of the projected
+coordinates in all limits ensures that the bottom boxes can be chosen
+with room to spare on any of the sequences just considered.
+At a regular turn the arcs meet $V=V_0$ before reaching the bottom
+section. In fact at entry $|X|$ is bounded below, so
+$Y=V_0 X^2/(|X|+1)$ is bounded below as well. Up to entry, height
+decreases along each arc in its direction of travel.
+Thereafter \eqref{domain} is necessary by trapping in the bottom
+box, and sufficient by Lemma~\ref{last}. This identifies the first
+hits in Section~\ref{arcs}, including those on the closed orbits of
+Lemma~\ref{unique}. At every actual passage the exit at $U_0$
+has $q=o(1)$. We can therefore compare the two arcs at a fixed small
+height $q=\gamma>0$ before the central passage, with $|x|\to\infty$,
+even when the slow speed has no uniform positive lower bound.
+
+\begin{lem}\label{bracket}
+Suppose the upper turn of an orbit closing at the bottom has height
+$Q_o\to\infty$. Both arrival maps exist on the interval between this
+turn and any smaller turn of height tending to infinity. The assertion
+also holds when the outer turn is an open turn with both arrivals.
+They are regular analytic maps there, including at the two endpoints
+if the turns themselves are regular.
+\end{lem}
+\begin{proof}
+In \eqref{vel} the velocity of prescribed sign cannot vanish again
+on the way to $q=2$, since $G<0$ throughout that range. It cannot blow
+up on a compact interval of positive heights, by the equation for
+$v^2$ in $\log q$. The two velocities there tend to infinity in
+absolute value for every sequence of turns in question, by the
+compactness argument of Lemma~\ref{unique}. They remain large down to
+$q=\gamma$, by \eqref{vel}. Uniqueness of solutions on each side
+orders the absolute abscissas at this section, the largest coming from
+$Q_o$. One can start the comparison at the lower of two upper turns,
+where one velocity is zero and the other has strict sign.
+
+Use the bottom chart of the outer turn. On $q=\gamma$ we have
+$V=d\gamma u(m+u)$. Both $V$ and $u\partial_u V$ are $O(d\gamma)$.
+Since $u\partial_u\chi=-\chi(1-\chi)$, the smooth factor $U/u$,
+equal to one on the graph, is $1+o(1)$ also under this logarithmic
+differentiation (the derivative is $o(1)$). Hence $U$ increases
+strictly with $u$.
+Thus every intermediate point in the box has a projected coordinate
+at least that of the outer trajectory on this section. By
+\eqref{domain} it reaches $U_0$. To justify the transition to
+\eqref{centralode} also for points starting close to $U_0$, one
+can stop the projection at $U_0/2$ if the initial $U$ is smaller.
+From $U\ge U_0/2$ the abscissa is at most $3/(H_b U_0)$ and
+the exit height is $O(\gamma)+O(H_b|\delta|)$, by \eqref{linear}.
+Choose $U_0$ large and $\gamma$ small. Equation \eqref{centralode}
+then takes this point, and all points outside the box on the central
+side, to $x=0$ with $\dot x>0$. Analyticity and nonzero derivatives
+follow from the original analytic flow and transversality.
+\end{proof}
+
+The next estimate is important if the asymmetry is itself exponentially
+small. Put
+\begin{equation}\label{defect}
+ \begin{gathered}
+ A_0=c-aq_0,\quad \Delta=g-\Bs(k)/\eps,\quad M=|A_0|+a|\Delta|,\\
+ M_{\rm ph}=|b+\alpha q_0|+\alpha|B-\Bs(k)|
+           =h|A_0|+h^3 a|\Delta|.
+ \end{gathered}
+\end{equation}
+We call a bound flat in $h$ if it is $O_N(h^N)$ for every fixed $N$.
+
+\begin{lem}\label{delta}
+Put $H(Q)=\max(h_Q,|b|,\sqrt{|B|})$, distinct from the turn
+polynomial $\HH$ in \eqref{HA}.
+For an outer closing turn, and hence at all intermediate turns of
+Lemma~\ref{bracket} with their own scales \eqref{h}, we have
+\begin{equation}\label{deltaest}
+ |\delta|\le h_Q^{2/H(Q)} M_{\rm ph}
+          \le C_N h_Q^N M_{\rm ph}\qquad\text{for every fixed }N .
+\end{equation}
+In particular the estimate is flat times $M$ for bounded $c,g$,
+and flat times $|\bc|+a$ in \eqref{large}.
+\end{lem}
+\begin{proof}
+First use the scale of the outer turn. The difference
+$T_L(l)-T_R(r)$ of extended tails has flat bounds with two parameter
+derivatives, by Lemma~\ref{last} and the upper descriptions.
+For these derivatives we fix $h,H_b,K$ and the following upper data,
+\[
+ \begin{array}{ll}
+ T\text{ finite, }\lim(1+KT)>0 & T\\
+ \eqref{negfeet} & s-\tau\\
+ \eqref{direction},\ \lim\lambda\ne2 & s\\
+ \eqref{auto},\ \lambda\to2 & (Z,\lambda)\\
+ \eqref{zerofeet} & w-\max(0,\tau).
+ \end{array}
+\]
+For the fourth row we use only the foot estimates of Lemma~\ref{bottle},
+proved from the upper flow and Lemma~\ref{fiber}. In the last row the
+sign of $\tau$ is fixed. All choices include their endpoint values
+by the tail extension.
+Variation in $\delta$ first costs a flat bound times $|\delta|$.
+
+At zero drift the difference vanishes for $a=c=0$ by symmetry
+and on \eqref{lv} by \eqref{sep}. The zero-drift graph $v=0$ at
+the bottom is exactly $q=0$. In the symmetric case the extensions are
+equal even at a stop. For bounded $c,g$ subtract first at $c=a q_0$.
+The error is flat times $|A_0|$. In the remaining function subtract
+at $g=\Bs/\eps$. If $a$ stays positive in the limit, this costs
+a flat bound times $a|\Delta|$. At coalescence keep $\lambda$ fixed
+in this subtraction, taking $a=\lambda\sqrt{1-\eps g}$ along the
+line $c=aq_0$. If $a\to0$, the difference on that line vanishes also
+at $a=0$ for every $g$. The integral of the mixed derivative in
+$(a,g)$ gives the same bound. In this case no coalescing positive
+directions or chart \eqref{zerofeet} occurs. All interpolation segments
+lie in compact scaled ranges, and the extension in Lemma~\ref{last}
+allows intermediate bottom stops. Since $M\le h^{-3} M_{\rm ph}$,
+powers of $h$ absorb this cost.
+
+In \eqref{large} one only needs symmetry to get a flat bound times
+$|\bc|+a$, using the absolute bound if this sum stays away from zero.
+Here $B-\Bs\sim B\gg h^2$, so $|\bc|+a\le C h^{-3}M_{\rm ph}$.
+To see the explicit exponent in \eqref{deltaest}, recall the bound
+$O(e^{-I/2})$ in Lemma~\ref{last}. For the fixed entry bounds used
+here it gives, also after the parameter differences, a factor at most
+\[
+ C\exp\left(-c_2(1+|\log m|)/d\right).
+\]
+For $h\asymp h_Q$, $H(Q)\ge c_3\sqrt d$ and
+\[
+ (2/H(Q)+3)|\log h_Q|
+ \le C d^{-1/2}(1+|\log d|+|\log m|)
+ =o\bigl((1+|\log m|)/d\bigr).
+\]
+Thus even after the factor $h^{-3}$ the preceding exponential
+is $o(h_Q^{2/H(Q)})$. In
+$0=\delta L_0+T_L(l)-T_R(r)$ we absorb the $o(1)|\delta|$ error
+into the first term using \eqref{shift}. This gives \eqref{deltaest}
+at $Q_o$, hence also for $Q\le Q_o$ since both $h_Q$ and $H(Q)$
+can only increase inward and $M_{\rm ph}$ is unchanged.
+\end{proof}
+
+When a closing turn has $M_{\rm ph}=0$, \eqref{deltaest} gives zero drift, and the return
+is the identity on every open interval of closing ovals by symmetry
+or \eqref{sep}. In searching for isolated cycles we henceforth suppose
+$M_{\rm ph}>0$. For the upper bound all the remaining arguments use
+the closed orbit only through \eqref{domain}, the common interval,
+and \eqref{deltaest}.

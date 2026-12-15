@@ -1,0 +1,295 @@
+\section{The graphic and a section below the center}\label{sec:geometry}
+
+We first locate the outer boundary and reduce the coefficient space.
+Then we describe the two pieces of an orbit that must meet below the
+center. We will check that the arrival maps are defined on a common
+interval in Section~\ref{sec:upper}.
+
+\subsection{Compactification and first integral}\label{geom}
+The energy levels give both connections for $B<0$ and their
+replacement at $B=0$. In $q>0$ the first integral of \eqref{X}
+vanishing at the center is
+\begin{equation}\label{energy}
+ E_B=q^{-2B}\left(\frac{x^2}{2}+\frac{q}{1-2B}+\frac1{2B}\right)
+       -\frac1{1-2B}-\frac1{2B},\quad
+ E_0=\frac{x^2}{2}+q-\log q-1 .
+\end{equation}
+Indeed $(E_B)_q=q^{-2B-1}(q-1-Bx^2)$ and
+$(E_B)_x=q^{-2B}x$. On $x=0$ this energy decreases to its minimum
+at $q=1$ and then increases. For $B=-d<0$ the outer boundary
+is on the limiting energy level at $q=0$. It consists of
+\begin{equation}\label{chain}
+ q=0,\qquad q=(1+2d)(1-dx^2)/(2d),\qquad |x|\le d^{-1/2}.
+\end{equation}
+On the first arc $x$ increases, on the second $x$ decreases. At the
+endpoints the eigenvalues are $2Bx$ and $x$. For $0\le B<1/2$
+both ends of $E_B(0,q)$ tend to infinity. Every positive energy
+gives an oval. The lower branches tend to $q=0$ on bounded $x$
+intervals and the upper branches tend to infinity. On the arc of
+each oval above $q=1$ the polar angle runs from $0$ to $\pi$
+between its two intersections with $q=1$. As the energy tends to
+infinity these arcs leave every compact set.
+
+Near the right horizontal direction use $u=1/x$, $w=q/x$ and multiply
+the field by $u$. At the left direction reflect $x$ and reverse time.
+Near the north direction $(0,1,0)$ use $p=x/q$, $t=1/q$ and multiply by $t$.
+The charts of \eqref{X} read
+\[
+ \begin{array}{ll}
+ u'=u(-B+uw-u^2), & w'=w(1-B+uw-u^2),\\
+ p'=(B-1)p^2-t+t^2,&t'=-pt .
+ \end{array}
+\]
+At the horizontal directions there are nodes for $B<0$, a zero
+eigenvalue with cubic motion along $w=0$ for $B=0$, and saddles for
+$B>0$. The singularity at the north direction is nilpotent. The two open
+equatorial arcs are directed from the right endpoint towards the
+north direction and from there towards the left endpoint. To see the
+upper passage after resolution, put $t=r^2$, $p=rz$ in the north
+chart and divide by $r$. We obtain
+\[
+ r'=-rz/2,\qquad z'=-1-(1/2-B)z^2+r^2 .
+\]
+Thus the flow on the exceptional divisor goes from positive to
+negative $z$. In the adjoining chart $p>0$, $t=p^2v$, division
+by $p$ gives
+\[
+ p'=-p(1-B+v-p^2v^2),\qquad
+ v'=v(1-2B+2v-2p^2v^2).
+\]
+There is a saddle at $p=v=0$, and one more in the reflected chart.
+Both occur for all three signs of $B$ close to zero.
+Figure~\ref{fig:boundaries} uses stereographic coordinates
+$(X,Y)/(1+Z)$ on the hemisphere. Squares mark saddles, diamonds
+the horizontal points with cubic motion, and the open circle the
+singular north direction.
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{../figures/boundaries.pdf}
+\caption{Outer boundaries and three ovals for $B=-0.08,0,0.08$.}
+\label{fig:boundaries}
+\end{figure}
+
+The distance of \eqref{chain} to $H$ is of order $\sqrt d$.
+Indeed, on the parabola either $|x|\ge1/(2\sqrt d)$ or
+$q\ge3/(8d)$. For $q\ge1$ the direction at infinity lies on the
+upper semicircle, and every direction there occurs. For $q<1$ the
+distance to a horizontal endpoint is $O(\sqrt d)$, as it is for
+the omitted tails of the straight line. At the point of the parabola
+with $q=1$, $x>0$, the spherical height $Z$ is asymptotic to $\sqrt d$.
+The distances to the equator and to the great circle $Y+Z=0$ are
+$\arcsin Z$ and $\arcsin(Z/\sqrt2)$, respectively.
+
+\subsection{A transversal slice and two sets of centers}\label{slice}
+The derivative of the action of affine phase changes and constant time
+scalings at $(1-q,xq)$ can be written using
+$U=u_1x+v_1q+w_1$, $V=m_1x+n_1q+p_1$ and the time coefficient $s_1$.
+It is
+\[
+ \begin{pmatrix}
+ -m_1x+(u_1-n_1-s_1)q-p_1-u_1+s_1-v_1xq\\
+ m_1x^2+(u_1+s_1)xq+v_1 q^2+(w_1+m_1)q+p_1 x-m_1
+ \end{pmatrix}.
+\]
+If this lies in the span of the five parameter directions in \eqref{Y},
+the second component gives $m_1=v_1=w_1=p_1=u_1+s_1=0$. The first gives
+$s_1=u_1$ and $n_1=0$. Thus all seven coefficients vanish. The inverse function
+theorem gives a locally unique normalization near the identity, with
+positive time factor. The affine maps act smoothly on the closed
+hemisphere, by normalizing their homogeneous linear lifts. Hence after
+shrinking the tube and coefficient neighborhood, containment transfers
+to the normalized problem. Convergence of compact sets also transfers.
+The normalization fixes the displayed family \eqref{X}.
+
+Here is a direct way to compute it. Write the two original
+components in $(x,y)$ as $P,R$, with homogeneous parts $P_i,R_i$
+of degree $i$. Find the root near zero of
+\begin{equation}\label{horroot}
+ \Theta(m)=R_2(1,m)-mP_2(1,m)=0.
+\end{equation}
+It is simple since $\Theta'(0)=1$ at $X_0$. In $r=y-mx$ write
+\[
+ R-mP=A x r+C r^2+u x+v r+w .
+\]
+The $x^2$ coefficient vanishes by \eqref{horroot}. We have
+$A$ near one, $u$ near one and $C,v,w$ near zero. Set
+\begin{equation}\label{shearcoord}
+ z=r+u/A,\qquad s=A x+C z+v-2Cu/A .
+\end{equation}
+Then
+\begin{align}
+ \dot z&=s z+J,\qquad J=w-vu/A+C u^2/A^2,\label{Jline}\\
+ \dot s&=A P+C\dot z
+   =p+L z+V z^2+(\gamma+\sigma_1 z)s+M s^2 .\nonumber
+\end{align}
+Here $M=P_2(1,m)/A$, $p$ is near one and $L$ near $-1$.
+The normalized coordinates and time are $s/\sqrt p,-L z/p$
+and $\sqrt p\,t$, respectively. Substitution gives \eqref{Y} with
+\begin{equation}\label{physicalcoeff}
+ \begin{gathered}
+ B=M,\qquad k=-Vp/L^2,\qquad \alpha=-\sigma_1\sqrt p/L,\\
+ b=\gamma/\sqrt p,\qquad \delta=-L J/p^{3/2}.
+ \end{gathered}
+\end{equation}
+In particular $J=0$ exactly when the line $z=0$ is invariant.
+
+We return to the compactification charts to locate the degeneracies
+of \eqref{Y}. At the right horizontal point, in $(u,w)=(1/x,q/x)$,
+we obtain
+\begin{equation}\label{rightpert}
+ u'=u W,\quad w'=w(1+W)+\delta u^2,\qquad
+ W=-B-\alpha w+kw^2+uw-bu-u^2.
+\end{equation}
+For $B=0$ a center manifold satisfies $w=-\delta u^2+O(u^3)$
+by the invariance equation. Along it
+\[
+ u'=-bu^2-(1-\alpha\delta)u^3+O(u^4).
+\]
+Reflection with time reversal changes the sign of $b$ in this
+formula on the left. Thus the orders on the slow curves can
+differ from the cubic order at the unperturbed base.
+In the north chart $(p,t)=(x/q,1/q)$ we have
+\begin{equation}\label{northpert}
+ \begin{aligned}
+ p'&=(B-1)p^2+\alpha p-k+(bp-1)t+(1-\delta p)t^2,\\
+ t'&=-pt-\delta t^3 .
+ \end{aligned}
+\end{equation}
+The equatorial directions near the north direction are the roots of
+$(1-B)p^2-\alpha p+k=0$. In particular the coalescence of
+directions occurs at $\alpha^2=4(1-B)k$. The other condition
+$k=\kb(B,\alpha)$ in \eqref{binf} compares the two decay rates
+in \eqref{G0}.
+
+Reversibility gives equality of the two half-orbit maps when
+$b=\alpha=\delta=0$. There is another exact equality, needed for
+uniform estimates when the field is very close to two different sets
+of centers. Put $v=kq_0$, so $q_0=1/(1+v)$ and $\Bs=v/(1+2v)$.
+If
+\begin{equation}\label{lv}
+ \delta=0,\qquad b=-\alpha q_0,\qquad B=\Bs(k),
+\end{equation}
+the coordinate $u=x/(1+v q)$ satisfies
+\begin{equation}\label{sep}
+ \dot u=(1-q/q_0)(1-\alpha q_0 u+\Bs u^2),\qquad
+ \dot q=q(1+v q)u .
+\end{equation}
+This follows by differentiating the quotient. In the component containing
+the center, the integral of $u/(1-\alpha q_0u+\Bs u^2)$ from zero
+diverges to $+\infty$ in either direction at the first root or at infinity.
+The integral of $(q/q_0-1)/(q(1+v q))$ from $q_0$ does the same at
+the lower and upper endpoints. Their sum is constant on orbits. Thus
+all upper turns before the endpoint close. For $k<0$ the two extremal
+values of $u$ are real roots of opposite signs. Together with $q=0$
+their lines bound a triangle with vertex $(0,-1/v)$. For $k\ge0$
+the upper endpoint is $q=\infty$.
+
+\subsection{Which cycles need to be counted?}\label{arcs}
+We work in the coordinates of \eqref{Y}. To pass from a tube to a
+height cutoff we first let the fields tend to $X_0$ and the tubes
+shrink to $H$. For the converse we assume only that the maximum
+of $q$ tends to infinity.
+
+\begin{lem}\label{unique}
+For fields \eqref{Y} tending to $X_0$, cycles in shrinking tubes
+about $H$ eventually lie in $q>0$ and have $Q=\max q\to\infty$.
+Every sequence of periodic orbits of these fields with $Q\to\infty$
+converges to $H$ in Hausdorff distance. Eventually each orbit has
+a unique maximum, crosses the bottom section $x=0,\ q<1/2$ just
+once and surrounds the equilibrium near $(0,1)$ in $(x,q)$.
+\end{lem}
+\begin{proof}
+The field on $q=0$ is tangent throughout or crosses everywhere in the
+same direction. An orbit on the negative side in a shrinking tube
+would have $\max|q|\to0$, since at this extremum $x=-\delta/q$
+and neither a finite negative height with bounded $x$ nor the south
+direction belongs to $H$. The same small-height conclusion holds
+on the positive side if $Q$ stays bounded. In a strip $|q|=o(1)$,
+$\dot x>0$ on every fixed bounded $x$ interval. All crossings of any
+vertical line there would have the same orientation. Thus a periodic
+orbit stays beyond each such interval on one side. On its interior
+$b+\alpha q+(1+2B)x$ has one strict sign, contrary to the divergence
+theorem.
+
+For $q>0$ put $v=x+\delta/q$. Then
+\begin{equation}\label{vel}
+ \begin{aligned}
+ \dot q&=qv,\qquad
+ \dot v=Bv^2+(b+\alpha q-(1+2B)\delta/q)v+G(q),\\
+ G(q)&=1-\alpha\delta-q-kq^2-b\delta/q+B\delta^2/q^2 .
+ \end{aligned}
+\end{equation}
+On $q\ge2$, $G<0$ up to at most one zero, beyond which $G>0$.
+Indeed $-G/q^2$ is strictly increasing in $1/q$ near zero and is
+positive on the remaining compact range for small parameters.
+Now take any periodic orbit with $Q\to\infty$ along the sequence.
+It lies in $q>0$ by the crossing property at zero. At its maximum
+$G(Q)<0$, since equality on $v=0$ would give an equilibrium.
+Thus $G<0$ throughout $[2,Q]$. All crossings of the ray
+$v=0,\ q\ge2$ have the same orientation. By alternation on a simple
+closed curve there is just one. The minimum is below two, so both arcs
+from the maximum reach $q=2$.
+
+If the velocities at $q=2$ stayed bounded on either side, a subsequence
+would converge to a finite initial condition for $X_0$. The limiting orbit has a finite transverse upper turn by
+\eqref{energy}, at the starting point itself if $v=0$.
+Continuing towards the maximum, we obtain a bounded upper turn
+also on the nearby orbits, contrary to uniqueness and $Q\to\infty$.
+For each fixed $0<\gamma<1$ the two arcs therefore reach $q=\gamma$
+with opposite signs of $v$ and $|v|\to\infty$. Indeed, on
+$[\gamma,2]$ the equation
+\[
+ \frac{\dd v}{\dd\log q}
+ =Bv+b+\alpha q-(1+2B)\delta/q+G(q)/v
+\]
+has at most linear growth for $|v|\ge1$, in either direction.
+Each half-line $q=\gamma$, $\pm v>0$ can be crossed only once by
+alternation. The intervening lower arc lies below $\gamma$ since
+$G(\gamma)>0$ rules out a tangency from below.
+Its endpoints have opposite signs of $x$, and every crossing of
+$x=0$ below $1/2$ has $\dot x>0$. This proves the bottom assertion.
+
+At the equilibrium height $q_c\to1$ the two large crossings
+likewise straddle $x_c=-\delta/q_c$. A tangency would be the
+equilibrium itself. Thus the orbit encloses $(x_c,q_c)$.
+Every finite accumulation point lies on $q=0$, by the estimates
+on compact positive height intervals and arbitrariness of $\gamma$.
+Conversely the lower arc below $\gamma$ spans every fixed compact
+$x$ interval for large indices. The arc above $q=2$ sweeps out all
+limiting upper directions between its two nearly horizontal ends.
+There are no other limiting directions since $q>0$.
+This proves Hausdorff convergence.
+\end{proof}
+
+For a large $Q$ with $G(Q)<0$ the point $(-\delta/Q,Q)$ is a
+regular upper turn. We follow its left arc forward and its right
+arc backward to their first hits of the bottom section. Write
+$F_L,F_R$ for the arrival heights, which may have either sign on
+open arcs. On the domain of both passages put
+\begin{equation}\label{shoot}
+ f=F_L-F_R,\qquad D=d\log\frac{\partial_z F_L}{\partial_z F_R}.
+\end{equation}
+Here $z$ is a regular coordinate increasing with $Q$ and $d>0$
+is constant when differentiating. Both derivatives are negative
+by transversality and orientation (see also \eqref{physicaltest}).
+At $f=0$ the two arcs close. Near such a point, in the analytic
+coordinate $Q$, the first return is $\mathcal R=F_R^{-1}\circ F_L$.
+Indeed the closed orbit has a single high turn by the ray argument,
+and its two transverse passages persist locally. Hence
+\begin{equation*}\tag{\ref*{shoot}a}\label{return}
+ \begin{aligned}
+ f(Q)&=(\mathcal R(Q)-Q)
+   \int_0^1 F_R'\bigl(Q+t(\mathcal R(Q)-Q)\bigr)\,\dd t,\\
+ \mathcal R'(Q)&=F_L'(Q)/F_R'(Q)=\exp(D/d)\qquad(f(Q)=0).
+ \end{aligned}
+\end{equation*}
+The integral is a negative analytic unit. Thus $f$ and the forward
+return displacement have opposite signs and the same zero orders.
+Throughout the common domain, at fixed field and scale,
+\begin{equation}\label{rolle}
+ f_z=(F_R)_z(\exp(D/d)-1).
+\end{equation}
+On one interval containing the chosen turns, $m$ zeros of $f$ with
+multiplicity require at least $m-1$ zeros of $D$ with multiplicity.
+An identity on that interval gives no isolated cycle there. The
+following sections construct the interval and count these last zeros.
