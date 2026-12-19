@@ -1,8 +1,10 @@
-# Uniform cyclicity as two saddles of a quadratic center escape to infinity
+# Sharp local cyclicity and a saddle-loop-to-fold transition across B = 0 in a quadratic center family
 
 **Crossing $B=0$: a sharp local bound of three limit cycles, a path that follows the same three cycles through the transition, and an exact perturbation threshold for the third cycle.**
 
-[Read the 69-page paper](output/pdf/crossing.pdf) · [Browse the TeX source](paper/core.tex) · [Build and verify](#build-and-verify)
+[Read the 56-page paper](output/pdf/crossing.pdf) · [Download the source archive](output/source/B0-stage3-final.tar.gz) · [Build and verify](#build-and-verify)
+
+**Version: 19 December 2026.** The previous 69-page release remains available under the [archived tag](https://github.com/h-lu/quadratic-cyclicity-crossing-bzero/tree/cross-bzero-69p-post-review-v1).
 
 ## What changes at $B=0$?
 
@@ -39,34 +41,10 @@ Let $q=1+y$. From the same high turning point of $q$, follow the trajectory forw
 
 One practical way to read the parameter result is to set $k=0$ and keep $\alpha\ne0$. When $b$ and $\delta$ are free, the sharp maxima for the **normalized** parameter $B<0$, $B=0$, and $B>0$ are respectively **2, 1, and 3**. This slice result is not the fixed-base cyclicity of the unperturbed field. On the small positive side with $\alpha\ne0$ and $k\ge0$, the three-cycle region ends at the strict threshold $k<k_\infty(B,\alpha)$, with $k_\infty(B,\alpha)\sim B\alpha^2$.
 
-## Reading guide
-
-| To find | Go to |
-| --- | --- |
-| Uniform count and fixed-base cyclicity | [Theorem 1, p. 2](output/pdf/crossing.pdf#page=2) |
-| Complete normalized parameter table | [Theorem 2, p. 3](output/pdf/crossing.pdf#page=3) |
-| Saddle-loop birth, passage through $B=0$, and outer fold | [Theorem 3, p. 4](output/pdf/crossing.pdf#page=4) and [§11, p. 52](output/pdf/crossing.pdf#page=52) |
-| Sharp coefficient-cost versus Hausdorff-distance trade-off | [Theorem 4, p. 4](output/pdf/crossing.pdf#page=4) and [§12, p. 58](output/pdf/crossing.pdf#page=58) |
-| Unique triple cycle in a three-cycle slice | [Theorem 21, p. 48](output/pdf/crossing.pdf#page=48) |
-| Exact negative-side perturbation radius | [Theorem 25, p. 63](output/pdf/crossing.pdf#page=63) |
-
-Related boundary transitions in the same family: [Crossing $B=1/2$](https://github.com/h-lu/quadratic-cyclicity-crossing-bhalf) and [Crossing $B=1$](https://github.com/h-lu/quadratic-cyclicity-crossing-b1).
-
 ## Build and verify
 
-Run from the repository root:
-
 ```sh
-sha256sum -c SHA256SUMS
-make -j1 clean verify
+make -j1 verify
 ```
 
-Use GNU Make, latexmk, pdfLaTeX, and TeX Live with amsart, Latin Modern, mathtools, booktabs, graphicx, xcolor, hyperref and microtype. The build works offline once dependencies are installed. It uses the supplied vector figures and writes `output/pdf/crossing.pdf`.
-
-| Command | Result |
-| --- | --- |
-| `make pdf` | Compile the manuscript and check the LaTeX log. |
-| `make verify` | Verify the supplied files, rebuild the PDF, and check the hashes again. |
-| `make clean` | Remove the intermediate `build/` directory. |
-
-The reference build uses pdfTeX 1.40.28 (TeX Live 2025) and latexmk 4.87. Other TeX or font versions may produce a different PDF checksum; use `make pdf` to build without requiring an exact byte match. The optional [figure script](figures/diagrams.py) uses Python 3, NumPy, SciPy and Matplotlib. Build verification checks the files and PDF, not the mathematical proofs; those are in the paper.
+The reference build uses GNU Make, latexmk, pdfLaTeX, TeX Live and Poppler's `pdfinfo`. The command checks the supplied file hashes, compiles from the vector figures, checks the LaTeX log, and compares the rebuilt PDF byte for byte with the release PDF. With a different TeX distribution, `make typeset` allows a normal rebuild without requiring byte identity. This checks reproducibility of the document, not the proofs.

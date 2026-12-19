@@ -1,87 +1,124 @@
 \section{The change of boundary and the number of cycles}\label{sec:intro}
 
-Two saddles on the boundary of a period annulus can escape to infinity
-as the coefficients of a quadratic field vary. Consider the centers
+For the quadratic centers
 \begin{equation}\label{X}
- X_B\qquad \dot x=-y+Bx^2,\qquad \dot y=x(1+y)
+ X_B\qquad \dot x=-y+Bx^2,\qquad \dot y=x(1+y),
 \end{equation}
-with $B$ near zero. For $B<0$ the saddles $(\pm1/\sqrt{-B},-1)$
-and their two connections form the outer boundary $F(-B)$.
-As $B\uparrow0$ the straight connection fills a line and the
-parabolic connection approaches a semicircle at infinity.
-How many limit cycles of one perturbed field can lie near this boundary
-throughout the transition?
+the outer boundary of the period annulus changes at $B=0$. For $B<0$
+the boundary is a chain $F(-B)$ of two connections between the saddles
+$(\pm1/\sqrt{-B},-1)$. As $B$ increases to zero, the saddles recede to
+infinity. In the spherical compactification the boundary tends to the union
+of the closure of $y=-1$ and the upper semicircle at infinity, which we
+call $H$. This transition raises two questions. How many cycles can occur
+near the limiting boundary, and what happens to individual cycles when the
+same perturbation is kept fixed as $B$ varies?
 
-Identify the plane with the open upper hemisphere by the map
-$(x,y)\mapsto (x,y,1)/\sqrt{1+x^2+y^2}$. Put $q=1+y$ and
+Figure~\ref{fig:path} illustrates our answer to the second question.
+We construct arbitrarily small perturbations for which increasing $B$
+alone produces two bifurcations. Just before $B_h<0$ there are two
+cycles. A loop of the upper saddle at $B_h$ gives rise to a third,
+outermost cycle. The same three cycles are hyperbolic throughout
+$(B_h,B_f)$ and continue through zero. At $B_f>0$ the outer two meet
+in a nondegenerate fold. Only the inner cycle persists to its right.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.96\linewidth]{../figures/path-bifurcation.pdf}
+\caption{Schematic branches in Theorem~\ref{pathth}. The open circle marks
+a saddle loop excluded from the count, the solid point a double cycle.}
+\label{fig:path}
+\end{figure}
+
+For the first question we prove a sharp bound of three in one fixed
+tube about $H$, uniformly over a full neighborhood of $X_0$ in the
+space of quadratic fields. For each fixed small $B_0<0$ the cyclicity
+of the finite chain at $X_{B_0}$ is only two. To quantify the
+difference, we compute the distance from $X_{B_0}$ to the closure of
+the fields with total multiplicity three in the common tube.
+
+Identify the plane with the open upper hemisphere by
+\[
+(x,y)\longmapsto \frac{(x,y,1)}{\sqrt{1+x^2+y^2}}.
+\]
+Put $q=1+y$ and write
 \[
  H=\cl\{q=0\}\ \cup\ \{(X,Y,0)\in\mathbb S^2\mid Y\ge0\}.
 \]
-Let $U_\rho$ be the open $\rho$-tube of $H$ in the closed hemisphere,
-with spherical distance. Write $\dH$ for Hausdorff distance. A cycle
-is an isolated periodic orbit in the plane, with multiplicity equal
-to the order of the return displacement on a transverse section.
-We count cycles contained in the tube, without imposing a Hausdorff
-distance condition on them.
+Write $U_\rho(S)$ for the open spherical $\rho$-tube of $S$ in the
+closed hemisphere, $U_\rho=U_\rho(H)$, and $\dH$ for Hausdorff distance.
+A cycle is an isolated periodic orbit in the plane. Its multiplicity
+is the order of the return displacement on a transverse section.
+Let $N(Y,U)$ be the sum of the multiplicities of the cycles of $Y$
+contained entirely in $U$. This local count imposes no Hausdorff
+closeness condition and gives no bound outside $U$.
 
-For the classification of quadratic graphics see \cite{DRR}.
-The outer boundaries at zero and for small positive $B$ are
-$H_{14}^3$ \cite[Section~1.1]{Lu0} and
-$H_{13}^3$ \cite[Fig.~1(c), Theorem~3.1]{RR}.
-Both have underlying set $H$. At $(\pm1,0,0)$ a zero eigenvalue at
-$B=0$ gives way to a saddle for $B>0$.
-Lu \cite[Theorem~2, (1.8)]{Lu0} gives a finite uniform bound for
-isolated cycles in a fixed two-sided annulus about $H$ for the full
-twelve-dimensional coefficient neighborhood of $X_0$.
-This already covers both signs of small $B$. We determine the sharp
-bound with multiplicity and compare it with cyclicity at a fixed base.
-
+We take neighborhoods in the space of real planar fields of degree
+at most two, with Euclidean norm on the twelve coefficients in the
+basis $1,x,y,x^2,xy,y^2$ in each component. For $|B_0|$ small let
+$\Gamma_{B_0}=F(-B_0)$ if $B_0<0$ and $\Gamma_{B_0}=H$ otherwise.
+The cyclicity of this boundary at $X_{B_0}$ is
+\[
+ \inf_{\eta',\rho'>0}\ \sup_{\|Y-X_{B_0}\|<\eta'}
+             N\bigl(Y,U_{\rho'}(\Gamma_{B_0})\bigr).
+\]
+We give both the uniform bound and these fixed-base cyclicities.
 \begin{thm}\label{main}
-There are $\rho,\eta>0$ such that every real planar field $Y$ of
-degree at most two with $\|Y-X_0\|<\eta$ has at most three cycles
-contained in $U_\rho$, counted with multiplicity. Here the norm is
-Euclidean on the coefficients in the basis $1,x,y,x^2,xy,y^2$ in
-each component. There exist fields tending to
-$X_0$ with three distinct hyperbolic cycles each, all three converging
-to $H$ in Hausdorff distance. These fields can have zero $x^2$
-coefficient in their first component.
+There are $\rho,\eta>0$ such that $N(Y,U_\rho)\le3$ for every real
+planar field $Y$ of degree at most two with $\|Y-X_0\|<\eta$.
+There exist fields tending to
+$X_0$ with three distinct hyperbolic cycles each, all three converging to $H$
+in Hausdorff distance. These fields can have zero $x^2$ coefficient in their
+first component.
 
-For each sufficiently small fixed $B_0$ the outer boundary of
-$X_{B_0}$ has cyclicity two for $B_0<0$ and three for $B_0\ge0$.
-Here cyclicity is the infimum, over coefficient neighborhoods
-of $X_{B_0}$ and tubes about its boundary, of the supremum
-of the counts in those tubes. At each $B_0$ the stated cyclicity is
-attained by distinct hyperbolic cycles converging to the whole outer
-boundary, with the original $x^2$ coefficient of the first component
-fixed at $B_0$.
+For each fixed $B_0$ with $|B_0|$ sufficiently small the cyclicity of
+$\Gamma_{B_0}$ at $X_{B_0}$ is two for $B_0<0$ and three for $B_0\ge0$.
+For each such base there are fields tending to $X_{B_0}$ with this
+many distinct hyperbolic cycles converging to the whole $\Gamma_{B_0}$.
+These fields can be chosen with the original $x^2$ coefficient of
+the first component equal to $B_0$.
 \end{thm}
 
-In particular, one may take $|B|<\eta/2$ and a perturbation radius
-$\eta/2$ about $X_B$, independently of $B$. Shrinking the interval
-puts the entire finite chain in $U_{\rho/2}$. The two-cycle assertion
-uses a neighborhood of the fixed negative base and a tube about its
-own chain. Both may depend on that base.
+Since $\|X_B-X_0\|=|B|$, the bound of three holds in $U_\rho$
+for $|B|<\eta/2$ and $\|Y-X_B\|<\eta/2$. For sufficiently small
+negative $B$ the entire chain lies in $U_{\rho/2}$. The neighborhood
+and the tube about the chain used for the bound of two may both
+depend on the fixed negative base.
+
+\subsection{Following the same orbits}\label{pathintro}
+Each path represented in Figure~\ref{fig:path} has the form
+\[
+ X_B+\bigl(-k(1+y)^2+(b+\alpha(1+y))x,\delta\bigr).
+\]
+The quadruple $(k,\alpha,b,\delta)$ is fixed in the original
+coordinates along the path. The ordinate records only nesting
+order, with the outermost cycle highest. Dashed branches are
+repelling and the solid branch is attracting. We distinguish the
+cycles by their maximum height $Q=\max q$ and use $Q$ as our
+return coordinate.
 
 \subsection{Which perturbations allow a third cycle?}\label{projection}
-To state the parameter dependence we use an affine change of the plane and
-a positive constant change of time. The normalized field is
+An affine change of the plane and a positive constant rescaling of
+time give the normalized field
 \begin{equation}\label{Y}
  \dot x=1-q-kq^2+(b+\alpha q)x+Bx^2,\qquad
  \dot q=xq+\delta .
 \end{equation}
-Here $B$ is a coefficient of the normalized \emph{perturbed}
-field and may differ from the original parameter. Define
+The normalized coefficient $B$ depends on both components of the
+perturbed field through the affine change in Section~\ref{slice}.
+Fixing the original $x^2$ coefficient in the first component need
+not fix $B$.
+Define
 \begin{align}
  q_0&=\frac{2}{1+\sqrt{1+4k}},&
  \Bs(k)&=\frac{1-q_0}{2-q_0},\label{curves}\\
  \kb(B,\alpha)&=\frac{B(1+B)\alpha^2}{(1-B)(1+2B)^2}.\label{binf}
 \end{align}
-We have $\Bs(k)=k-3k^2+O(k^3)$. For $k<0$, the field has an
-invariant triangle at $B=\Bs(k)$, $b=-\alpha q_0$, $\delta=0$
-by \eqref{lv}--\eqref{sep}. For $B>0$ and $\alpha\ne0$, the two
-terms compared at infinite height in \eqref{G0} agree at
-$k=\kb(B,\alpha)$ (Section~\ref{expo}).
-We prescribe $(B,k,\alpha)$ and vary $b,\delta$.
+We have $\Bs(k)=k-3k^2+O(k^3)$. For $k<0$, the field has an invariant
+triangle at $B=\Bs(k)$, $b=-\alpha q_0$, $\delta=0$ by
+\eqref{lv}--\eqref{sep}. For $B>0$ and $\alpha\ne0$, the two terms
+compared at infinite height in \eqref{G0} agree at
+$k=\kb(B,\alpha)$ (Section~\ref{expo}). We prescribe $(B,k,\alpha)$ and
+vary $b,\delta$.
 \begin{thm}\label{projectionth}
 Use the first applicable row in the following table to define
 $n(B,k,\alpha)$.
@@ -98,63 +135,71 @@ All remaining cases & 1\\
 \bottomrule
 \end{tabular}
 \end{center}
-For all sufficiently small five-tuples in \eqref{Y}, the number in one
-fixed $U_\rho$ is at most $n$, counting multiplicity. Given any sequence
-$(B,k,\alpha)\to0$, one can choose $(b,\delta)\to0$ so that for every
-sufficiently late member the field has $n$ distinct hyperbolic cycles
-whose maximum Hausdorff distance to $H$ tends to zero.
+There are $\rho,\eta>0$ such that the field $Y$ in \eqref{Y} satisfies
+$N(Y,U_\rho)\le n(B,k,\alpha)$ whenever
+$\|(B,k,\alpha,b,\delta)\|<\eta$.
+Given any sequence $(B_j,k_j,\alpha_j)\to0$, one can choose
+$(b_j,\delta_j)\to0$ so that for all sufficiently large $j$ the
+field has $n(B_j,k_j,\alpha_j)$ distinct hyperbolic cycles whose
+maximum Hausdorff distance to $H$ tends to zero.
 \end{thm}
 
-For $k=0$ and $\alpha\ne0$, the maxima for $B<0$, $B=0$ and
-$B>0$ are $(2,1,3)$, respectively. For $B>0$ and $\alpha\ne0$
-the interval of positive $k$ allowing three cycles has width
-$\kb(B,\alpha)\sim B\alpha^2$.
+In particular, for each $\epsilon>0$ all sufficiently small triples
+admit a realization with $\|(b,\delta)\|<\epsilon$ and every one
+of the $n$ cycles at Hausdorff distance less than $\epsilon$ from
+$H$. Otherwise a sequence of exceptions would contradict
+Theorem~\ref{projectionth}. The range of triples may depend on
+$\epsilon$. In the fixed tube and coefficient range, varying only
+$(b,\delta)$ for prescribed small $(B,k,\alpha)$ with $k=0$ and
+$\alpha\ne0$ gives the maxima $(2,1,3)$ for negative, zero and positive
+$B$, respectively, since $\Bs(0)=0$. For $B>0$ and
+$\alpha\ne0$ the interval of positive $k$ allowing three cycles has
+width $\kb(B,\alpha)\sim B\alpha^2$.
 
-To count for a given field, we follow the orbit from a high maximum
-of $q$ in both time directions to $x=0$ below $q=1/2$.
-When both arcs reach this section, equality of the two arrival heights
-is equivalent to closure. Every cycle in a sufficiently thin tube
-has such a maximum (Lemma~\ref{unique}). For $b=\alpha=0$, or $b=-\alpha q_0$ and $B=\Bs(k)$,
-high closure requires $\delta=0$ by Lemma~\ref{delta}, giving a
-center as in Section~\ref{slice}. Otherwise we restrict the common
-arrival interval by the drift bound \eqref{prune}, which retains
-every high closing turn by Lemma~\ref{delta}. On this interval the difference of arrivals has at
-most two critical points counted with multiplicity.
+For the cyclicities $(2,3,3)$ in Theorem~\ref{main} we take
+neighborhoods in the full space of twelve coefficients.
+We can choose realizing sequences in the affine hyperplane where
+the original coefficient of $x^2$ in the first component equals
+$B_0$. Thus restricting the neighborhoods to this hyperplane gives
+the same cyclicities. For example, at $B_0=0$ the normalized triple
+$(0,-h^2,h)$ belongs to the first row for small $h>0$, whereas
+$(0,0,h)$ belongs to the last. Both can be used directly in the
+original plane with $q=1+y$ and zero $x^2$ coefficient.
 
-For fixed $B,k,\alpha,b$, each sufficiently high maximum admits
-at most one small drift $\delta$ giving closure with both passages
-(Proposition~\ref{oneheight}). Double cycles unfold in $\delta$,
-triple cycles in $(b,\delta)$ (Proposition~\ref{unfold}).
-Whenever $n=3$ exactly one small pair $(b,\delta)$ yields a
-cycle of multiplicity three at large height (Theorem~\ref{onecusp}).
-\subsection{Following the same orbits}\label{pathintro}
-What if the perturbation stays fixed as $B$ passes through
-zero? In \eqref{Y} this means adding
-$\big(-k(1+y)^2+(b+\alpha(1+y))x,\delta\big)$ to $X_B$
-with all four coefficients fixed. For $k<0$ an upper saddle near
-$q=1/|k|$ can connect the two sides of the transition.
+The next result keeps one choice of all four perturbation
+coefficients while $B$ varies.
 \begin{thm}\label{pathth}
-There are sequences of fixed quadruples $(k,\alpha,b,\delta)\to0$
-with $k<0$, and numbers $B_h<0<B_f$ tending to zero, with the
-following bifurcations in one fixed thin tube $U_\rho$ as just $B$
-increases. Immediately to the left of $B_h$ there are two cycles.
-At $B_h$ a third is born from a loop of the upper saddle.
-On $(B_h,B_f)$ three hyperbolic cycles coexist and continue through zero.
-At $B_f$ the outer two coalesce in a nondegenerate fold and disappear.
-Only the inner cycle persists immediately to the right of $B_f$.
+There is a sequence $(k,\alpha,b,\delta)\to0$ with $k<0$ and
+corresponding values $B_h<0<B_f$ tending to zero such that the
+following holds in one fixed thin tube $U_\rho$. For each quadruple
+in the sequence vary only $B$ in \eqref{Y}. Immediately to the left
+of $B_h$ and at $B_h$ there are two simple cycles. At $B_h$ a
+homoclinic loop of the upper saddle gives rise to a third cycle.
+The three hyperbolic cycles continue throughout $(B_h,B_f)$,
+including across zero. At $B_f$ the outer two coalesce in a
+nondegenerate fold, leaving one double cycle and the simple inner
+cycle. Immediately to the right only the inner cycle remains.
 All these cycles approach $H$ as the quadruples tend to zero.
 \end{thm}
 
-\subsection{How close can three cycles come to the finite chain?}\label{metintro}
-For $B=-D<0$ the Hausdorff distance from the finite chain $F(D)$
-to $H$ has order $\sqrt D$. On a much smaller scale one
-can distinguish three cycles approaching $H$ from the two obtainable
-at a fixed $F(D)$. The following result uses the original plane
-coordinates and the coefficient norm of Theorem~\ref{main}.
+One can also prescribe the height. For fixed small $B,k,\alpha,b$,
+each sufficiently high maximum admits at most one small drift
+$\delta$ giving a periodic orbit (Proposition~\ref{oneheight}).
+Double cycles unfold in $\delta$, and triple cycles in $(b,\delta)$
+(Proposition~\ref{unfold}). Whenever $n=3$, exactly one small pair
+$(b,\delta)$ yields a cycle of multiplicity three at large height
+(Theorem~\ref{onecusp}).
 
+\subsection{How close can three cycles come to the finite chain?}\label{metintro}
+For $B=-D<0$ the Hausdorff distance from the finite chain $F(D)$ to $H$
+has order $\sqrt D$. On a smaller scale one can distinguish three cycles
+approaching $H$ from the two obtainable at a fixed $F(D)$. The following
+result uses the original plane coordinates and the coefficient norm
+introduced before Theorem~\ref{main}.
 \begin{thm}\label{metric}
-Let $D\downarrow0$, and let $Y_D\to X_0$ be quadratic fields with
-three distinct cycles converging to $H$. Set
+Let $D\downarrow0$, and let $Y_D\to X_0$ be quadratic fields with three
+distinct cycles $\gamma_{D,1},\gamma_{D,2},\gamma_{D,3}$ converging
+to $H$. Set
 \[
  e_D=\|Y_D-X_{-D}\|,\qquad
  s_D=\max_{1\le i\le3}\dH(\gamma_{D,i},F(D)).
@@ -173,101 +218,146 @@ At $r=1$ one can attain $s_D\sim D$ with $e_D\sim D$.
 All attainments use distinct hyperbolic cycles.
 \end{thm}
 
-Thus $e_D=o(D)$ precludes three distinct cycles converging to $H$.
-At $e_D\sim D/\sqrt2$, \eqref{tradeoff} gives
-$\liminf s_D/\sqrt D\ge1-1/\sqrt2$.
-To have $s_D=o(\sqrt D)$ one needs $e_D\ge(1-o(1))D$.
-The construction at this latter scale uses a triangle
-obtained by adding $D y^2$ to the first equation of $X_{-D}$.
-Theorem~\ref{radius} gives the exact threshold radius in
-coefficient space for three cycles in the common tube.
-Its leading term is $D/\sqrt2$, or $D$ if the coefficient of
+Thus $e_D=o(D)$ precludes three distinct cycles converging to $H$. At
+$e_D\sim D/\sqrt2$, \eqref{tradeoff} gives
+$\liminf s_D/\sqrt D\ge1-1/\sqrt2$. To have $s_D=o(\sqrt D)$ one needs
+$e_D\ge(1-o(1))D$. The construction at this latter scale uses a triangle
+obtained by adding $D y^2$ to the first equation of $X_{-D}$. Theorem~\ref{radius}
+gives the exact threshold radius in coefficient space for three cycles in the
+common tube. Its leading term is $D/\sqrt2$, or $D$ if the coefficient of
 $x^2$ in the original first equation is fixed at $-D$.
-In each coefficient space the nearest point in the closure of the
-set of fields giving three cycles in the tube, counted with multiplicity,
-is a reversible field with a triangular boundary.
 
 \subsection{Method and related work}\label{related}
-Roussarie and Rousseau
-\cite[Theorems~3.1 and 3.6]{RR} identify the centers for $0<B<1/2$
-and prove finite cyclicity of the boundary limit periodic set of $H_{13}^3$
-after blow-up. Other limit sets can project to the same graphic
-\cite[discussion following Theorem~1.1]{RR}. Our tube before blow-up
-includes all these passages. At $B=0$, Lu \cite[Proposition~1]{Lu0}
-gives a different five-parameter analytic slice.
-The preprint \cite[Theorem~1.1(i)]{Four} states a bound of three
-\emph{distinct} limit cycles around one equilibrium for arbitrary
-quadratic fields. The cycles in our thin tube surround the same
-equilibrium (Lemma~\ref{unique}). We prove the multiplicity bound
-directly from the two arrival maps.
+Dumortier, Roussarie and Rousseau \cite{DRR} organized the study of
+uniform bounds for quadratic fields around the cyclicity of individual
+graphics. In the list of Roussarie and Rousseau
+\cite[Theorem~3.1(5)]{RR}, the boundary of \eqref{X} is $H_{14}^3$
+at $B=0$ and $H_{13}^3$ for $0<B<1/2$ (Section~\ref{geom},
+Figure~\ref{fig:boundaries}). For $H_{13}^3$ they proved finite
+cyclicity of the boundary limit periodic set after blow-up in their
+five-parameter unfolding \cite[(3.1)--(3.2), Theorem~3.6]{RR}.
+Other limit periodic sets can project to the same graphic
+\cite[discussion following Theorem~1.1]{RR}.
 
-The transitions at $B=1/2$ and $B=1$ are studied in
-\cite{LuHalf} and \cite{LuOne}, respectively.
-The normalization in \cite[(1.3)--(1.4), Theorem~3]{LuHalf} is
-\eqref{Y}, with $p=2B-1$. For $k>0$, $\alpha\ne0$, the sharp
-count in a fixed tube near $p=0$ is three precisely on the side
-$|\alpha|<\beta_*\sqrt k$. In that notation
-\[
- a'=\frac1{2B},\quad r'=1-B,\quad
- \beta_*^2=\frac{4(1+a')^2r'}{1+2a'},\quad
- \frac{\alpha^2}{\beta_*^2}=\kb(B,\alpha).
-\]
-Thus the strict condition there is $k>\kb(B,\alpha)$.
-Near $B=0^+$, Theorem~\ref{projectionth} gives the opposite strict
-condition $k<\kb(B,\alpha)$.
+For $H_{14}^3$ the author established transversality of the family
+\cite[(3.2)]{RR} at $X_0$ and uniform finiteness in a fixed annular
+neighborhood, both in that family and in the full coefficient space
+\cite[Proposition~1, Theorems~2 and~3]{Lu}.
+Here we use the slice \eqref{Y} with constant drift $\delta$ in
+$\dot q$ to determine which triples $(B,k,\alpha)$ allow three cycles.
 
-Let $F_L(Q)$ and $F_R(Q)$ be the two arrival heights from
-a common maximum $Q$. As in \cite[(2.10)]{LuOne} and
-\cite[(2.11)--(2.12)]{LuHalf}, we compare
+On the negative side, Bobie\'nski and Gavrilov
+\cite[Remark~1.1, Theorem~2.1]{BG} proved uniform finiteness for
+the entire closed period annulus of a slow-fast Darboux system under
+polynomial perturbations analytic in the parameters. For each fixed
+small $D>0$ this includes the quadratic perturbations of $X_{-D}$
+by the change of variables in Section~\ref{geom}. The bound is
+uniform in $D$, but the permitted perturbation size may depend on $D$.
+We prove that the boundary $F(D)$ has cyclicity two and realize both
+cycles with the original $x^2$ coefficient fixed at $-D$
+(Section~\ref{fixed}).
+
+For quadratic perturbations, \.Zo\l\k{a}dek \cite[abstract]{Z}
+reported maxima of two for bounded conic segments and unbounded
+triangles, and three for bounded triangles. Here $F(D)$ is a bounded
+parabolic segment and \eqref{trifield} has a bounded triangle.
+Gavrilov and Iliev
+\cite[pp.~307--308, Appendix~A, Proposition~8]{GI} point out the
+difficulty in passing from Melnikov zeros to cyclicity in \cite{Z}.
+In their example the first Melnikov function has at most one zero
+near a two-saddle loop of cyclicity two. Their upper bound of three
+\cite[Theorem~1]{GI} concerns nondegenerate Hamiltonian two-saddle
+loops. For small $D>0$ we have $\Div X_{-D}=(1-2D)x\not\equiv0$.
+
+Xiong, Han and Xiao \cite[abstract]{XHX} claimed a lower bound of
+three near a triangle. They later reported an error in their argument
+and gave a separate proof of this bound for a Hamiltonian triangle
+\cite[pp.~141--142, Theorem~1.1]{XHX21}.
+Section~\ref{triangle} gives the parameter correspondence.
+For every sufficiently small fixed $D>0$ we prove matching bounds
+at \eqref{trifield} and approximate the whole triangle by three
+hyperbolic cycles (Proposition~\ref{tricyc}). We then let $D$ tend
+to zero to attain equality in \eqref{tradeoff}.
+
+Under his slow-fast Hopf hypotheses, Huzak
+\cite[Section~2.1, Definition~1, Theorem~2.2]{Huzak} proved a bound
+of three for limit cycles Hausdorff close to one canard cycle
+with a single nonneutral hyperbolic saddle off the slow curve.
+The slow flow is regular at both corners. It points from the
+attracting side to the repelling side except possibly at finitely
+many isolated interior zeros. Huzak compares
+the two passage derivatives using slow divergence integrals and a
+logarithmic saddle term, then applies Rolle's theorem with
+multiplicities \cite[Section~3.3, (13)--(16)]{Huzak}.
+Sections~\ref{sec:negative} and~\ref{onepath} identify this term and
+the corresponding chain on our path. The inner cycle stays at a
+different scaled height.
+
+For Theorem~\ref{main} we count all isolated zeros of one return
+displacement with multiplicity over a single interval of high turns
+for each field. This gives a joint bound in one fixed spherical tube.
+The bound of three is sharp and covers both saddle ratios tending
+to one and passages degenerating at infinity. In Theorem~\ref{pathth}
+we attain it with a fixed perturbation in the original plane.
+As $B$ alone increases, a third cycle emerges from the saddle loop,
+all three continue through zero and the outer two meet in a fold.
+
+Every cycle in a sufficiently thin tube has a unique high maximum
+$Q$ of $q$ by Lemma~\ref{unique}. From this turn we follow the orbit
+in both time directions to $x=0$ below $q=1/2$. When both arcs arrive,
+their heights $F_L(Q)$ and $F_R(Q)$ have negative derivatives.
+The zeros of
 \[
  F_L-F_R\qquad\text{and}\qquad
- \log\frac{F_L'}{F_R'} .
+ \log\frac{F_L'}{F_R'}
 \]
-The zeros of the second function locate the critical
-points of the first. Near a horizontal direction we project
-along contracting fibers. The speed $1+bx+Bx^2$ on the
-invariant line at zero drift is replaced by a slow speed
-whose zeros limit the arrival domain. A reciprocal
-logarithmic derivative of the arrival slope extends
-through these zeros.
-
-After rescaling, the upper arcs approach trajectories of a linear
-system with coefficients $a=\alpha/h$, $K=k/h^2$ at scale $h$.
-Write $1/r,-1/l$ for their horizontal intercepts.
-In \eqref{ratio} we divide $a-r+l$, which vanishes at symmetry,
-by $a(K+rl)$. The quotient increases strictly with height even
-in the limit $a\to0$. This determines how the log slope ratio
-crosses zero away from obstructions and degenerate upper arcs.
-At the finite upper saddle the two signed slow speeds enter a
-three-term expression which remains valid up to $B=\Bs(k)$.
-As the saddle recedes, the passage along a center manifold leads
-to the threshold \eqref{binf}. For $\alpha>0$ and $0<k<\kb(B,\alpha)$,
-the construction in Section~\ref{opening} keeps both passages open
-as $Q\to\infty$. The deviations of $F_R$ and $F_L$ from their limits
-then decay as powers of a common local coordinate. The two terms
-in \eqref{G0} are the reciprocals of the respective exponents.
-
-For cycles of multiplicity three we combine local invertibility
-from Proposition~\ref{unfold} with properness from Lemma~\ref{cuspproper}.
-The number of cusps is then locally constant. Each component of the
-region $n=3$ meets $B=0$, where we compute this number.
+give closures and critical points of the difference, respectively.
+For $b=\alpha=0$, or $b=-\alpha q_0$ and $B=\Bs(k)$, a high closure
+requires $\delta=0$ by Lemma~\ref{delta}, giving a center.
+Otherwise the drift restriction \eqref{prune} retains all high
+closures in a single interval of actual passages. On this interval
+the difference has at most two critical points counted with multiplicity.
+To order them across scales for one field, we project along
+contracting fibers at the bottom of the orbit. The reciprocal
+logarithmic derivative in Lemma~\ref{reciplem} extends across
+zeros of the projected speed.
+\begin{center}
+\begin{tabular}{@{}L{0.25\linewidth}L{0.32\linewidth}L{0.37\linewidth}@{}}
+\toprule
+Part of the proof & Main input & Conclusion\\
+\midrule
+Bottom passage & \eqref{domain}, Lemmas~\ref{last} and~\ref{reciplem}
+ & Passage test and derivative estimates near a stop\\
+Common interval & Lemmas~\ref{bracket} and~\ref{delta} with \eqref{prune}
+ & Both arrivals and a bound on the drift throughout the interval\\
+Finite interior turns & Lemmas~\ref{regular} and~\ref{twostop}
+ & Crossing directions, including simultaneous contact\\
+Finite upper saddle & Lemmas~\ref{threeterms} and~\ref{domlem}
+ & Possible crossings and double zeros near the saddle\\
+Equator and infinite height & Lemmas~\ref{largelem}, \ref{bottle}
+ and~\ref{Zpos} with \eqref{zerofeet} and~\eqref{G0}
+ & Crossing directions and the strict threshold for $k\ge0$\\
+All scales together & Proposition~\ref{orientation} and~\eqref{highcount}
+ & One bound with multiplicity for the whole interval\\
+\bottomrule
+\end{tabular}
+\end{center}
 
 \noindent\textbf{Organization.}
 Sections~\ref{sec:geometry}--\ref{sec:upper} construct the arrival maps.
-We determine signs in Sections~\ref{sec:regular}--\ref{sec:corner},
-combine them in Section~\ref{sec:count} and prove sharpness in
-Section~\ref{sec:realize}.
-In Section~\ref{sec:path} we treat the fixed bases of
-Theorem~\ref{main} and follow the three cycles of Theorem~\ref{pathth}.
-In Section~\ref{sec:separation} we locate the outer cycle and
-compute both distance thresholds.
-The appendix proves the local flow estimates.
+We determine signs in Sections~\ref{sec:regular}--\ref{sec:corner}, combine
+them in Section~\ref{sec:count}, and prove sharpness in
+Section~\ref{sec:realize}. In Section~\ref{sec:path} we treat the fixed
+bases of Theorem~\ref{main} and follow the three cycles of
+Theorem~\ref{pathth}. In Section~\ref{sec:separation} we locate the outer
+cycle and compute both distance thresholds. Appendix~\ref{sec:tools}
+proves the estimates for projection along contracting fibers and
+passage near a saddle.
 
 \noindent\textbf{Conventions and notation.}
-We may take $\alpha\ge0$ by reflecting $x$ and reversing time, which
-changes the signs of $(\alpha,b,\delta)$. Subscripts $R,L$ designate
-the right and left half-planes, with signs $\sigma=+1,-1$, respectively.
-Turn derivatives keep the field fixed and use increasing maximum
-$q$ unless specified otherwise. In $u\asymp v$ the ratio is bounded
-above and below by positive constants. We pass to subsequences
-to take limits of bounded quantities.
+We may take $\alpha\ge0$ by reflecting $x$ and reversing time, which changes
+the signs of $(\alpha,b,\delta)$. Subscripts $R,L$ designate the right and
+left half-planes, with signs $\sigma=+1,-1$, respectively. Turn derivatives
+keep the field fixed and use increasing maximum $q$ unless specified
+otherwise. In $u\asymp v$ the ratio is bounded above and below by positive
+constants. We pass to subsequences to take limits of bounded quantities.

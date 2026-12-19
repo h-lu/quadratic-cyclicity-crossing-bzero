@@ -1,12 +1,17 @@
 \section{The orientation at an ordinary zero}\label{sec:regular}
 
-We now count zeros of $D$ in order of increasing height. The
-relevant sign is that of $\Delta=(B-\Bs(k))/h^2$.
-We distinguish two types of sequences after taking $h=h_Q$
-and passing to limits. In Sections~\ref{sec:regular}--\ref{sec:corner}
-we assume $M_{\rm ph}>0$ and use only the flat bound
-$|\delta|=O_N(h_Q^N M_{\rm ph})$ for each fixed $N$ in
-\eqref{deltaest}.
+We use the sign of $\Delta=(B-\Bs(k))/h^2$ to count the zeros of
+$D$ in order of increasing height.
+In Sections~\ref{sec:regular}--\ref{sec:corner} we assume the joint
+limit of Section~\ref{scales}, both passages open, $M_{\rm ph}>0$ and
+$|\delta|=O_N(h_Q^N M_{\rm ph})$ for each fixed $N$.
+Since $H(Q)\to0$, both \eqref{deltaest} and the weaker bound
+$|\delta|\le h_Q^{1/H(Q)}M_{\rm ph}$ in \eqref{prune} suffice.
+In particular, by \eqref{defect} we have $|\delta|=o(M)$ for
+bounded $c,g$ and $|\delta|=o(|\bc|+a)$ in \eqref{large}.
+
+Taking $h=h_Q$ and passing to subsequences, we distinguish two types
+of turns.
 At a \emph{finite interior turn} we have $0<\lim T<\infty$
 and $\lim(1+KT)>0$. We call it \emph{ordinary} under the
 following additional condition. For bounded $c,g$ we require
@@ -76,7 +81,7 @@ On each compact ordinary subinterval we have, in $C^1$,
 \end{equation}
 Coefficients in the integral are taken at their limits. If $M$ stays
 away from zero this is \eqref{leading}. If $M\to0$, subtract at zero
-drift first. Formula \eqref{deltaest} makes the error $o(M)$.
+drift first. The resulting error is $O(|\delta|)=o(M)$.
 Subtract next at $c=aq_0$, then at $g=\Bs/\eps$, using the order-two
 convergence of the maps in \eqref{action} and of the feet.
 For $a\to0$ use the mixed derivative of the second difference
@@ -114,8 +119,8 @@ the current $a,K$. Here
  (-\log(r/l))_e=(r+l)(r-l-a)=-(r+l)(K+rl)S .
 \end{equation}
 When $|\bc|+a\to0$, first subtract at zero drift and then at
-$\bc=a=0$. By reflection, \eqref{deltaest} and the derivative
-bounds in Lemma~\ref{largelem}, the error is $o(|\bc|+a)$ also
+$\bc=a=0$. Since $|\delta|=o(|\bc|+a)$, reflection and the derivative
+bounds in Lemma~\ref{largelem} give an error of $o(|\bc|+a)$ also
 after one $e$ derivative. A zero requires $|\bc|=O(a)$ and $a>0$,
 since $\LL'(0)>0$ and $\log(r/l)=O(a)$. The derivative divided
 by $a$ has a strictly negative limit, by \eqref{largep}. In this
@@ -158,8 +163,8 @@ The regular parts after pole subtraction extend across the moving
 roots by Taylor's formula for $1/(y\PP_i(y))$ after removing the
 factor $1/(y-\bar r)$ or $1/(y-\bar l)$. The three derivatives
 in \eqref{Papprox} suffice for one parameter and one foot derivative
-of the regular parts. Thus at a symmetric limit
-$C,C_e=O(a+|c|)$ by reflection and \eqref{deltaest}.
+of the regular parts. Since $M=O(a+|c|)$ and $|\delta|=o(M)$,
+reflection gives $C,C_e=O(a+|c|)$ at a symmetric limit.
 
 If $a$ has positive limit, $H_L/H_R\to r/l>1$ and
 $x_L/x_R\to\infty$ at a zero. Since both $-r_e,-l_e$ have positive
@@ -189,8 +194,11 @@ Thus $D_e>0$ eventually even as $a\to0$.
 \end{proof}
 
 \subsection{Signs before the endpoint regime}\label{prefix}
-We use the scale $h$ of the endpoint and cut the actual interval
-at a large fixed $e_0$ of \eqref{e}. The corresponding height is
+In the proof of Proposition~\ref{orientation} we fix a large $e_0$
+in \eqref{e} only after passing to a common subsequence. This cut
+may depend on the subsequence. The proof by contradiction gives a
+uniform height threshold $Q_c$. In the endpoint scale $h$ the cut
+has height
 \begin{equation}\label{cut}
  Q(e_0)=\frac{\exp(K e_0)-1}{K h^2},
  \qquad Q(e_0)=e_0/h^2\ \text{if } K=0 .

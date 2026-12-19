@@ -30,6 +30,33 @@ each oval above $q=1$ the polar angle runs from $0$ to $\pi$
 between its two intersections with $q=1$. As the energy tends to
 infinity these arcs leave every compact set.
 
+With $(\xi,\eta)=(-x,q)$ and time $t/2$, \eqref{X} becomes
+$\xi'=-2+2\eta-2B\xi^2$, $\eta'=-2\xi\eta$. For small $B\ne0$,
+Wang and Dai \cite[(8)--(9), Theorems~1 and~2]{WD} obtain a lower
+bound of two for bifurcations from the open period annulus with
+their $\alpha=-2B$. Their exact counts at $\alpha=2,-4/5,-4$
+concern other parameter values.
+
+For comparison with Bobie\'nski and Gavrilov
+\cite[(2.2)--(2.4)]{BG}, fix $B=-d<0$ and put
+\[
+ u=\sqrt d\,x,\qquad v=dx^2+\frac{2d}{1+2d}q,\qquad \epsilon=2d .
+\]
+Multiplying the transformed field by $-2\sqrt d$ gives
+\[
+ u'=v-u^2-\epsilon+\epsilon v,\qquad
+ v'=-2\epsilon u+2\epsilon uv .
+\]
+The arcs in \eqref{chain} map to $v=u^2$ and $v=1$, respectively.
+Since $x=u/\sqrt d$ and $q=(1+2d)(v-u^2)/(2d)$, a quadratic
+perturbation contributes terms of degree at most four to $u'$ and
+five to $v'$ (the latter contains $2dx\dot x$ before rescaling).
+For each fixed $d$ we can thus use the same family of all polynomial
+perturbations of degree at most five in \cite[Theorem~2.1]{BG}.
+The inverse is singular at $d=0$ and the allowed perturbation size
+may depend on $\epsilon$. Thus this argument gives no fixed
+coefficient neighborhood of $X_0$.
+
 Near the right horizontal direction use $u=1/x$, $w=q/x$ and multiply
 the field by $u$. At the left direction reflect $x$ and reverse time.
 Near the north direction $(0,1,0)$ use $p=x/q$, $t=1/q$ and multiply by $t$.
@@ -40,9 +67,10 @@ The charts of \eqref{X} read
  p'=(B-1)p^2-t+t^2,&t'=-pt .
  \end{array}
 \]
-At the horizontal directions there are nodes for $B<0$, a zero
-eigenvalue with cubic motion along $w=0$ for $B=0$, and saddles for
-$B>0$. The singularity at the north direction is nilpotent. The two open
+For $B$ near zero, the horizontal singularities are nodes if
+$B<0$ and saddles if $B>0$. At $B=0$ each has a zero eigenvalue
+with cubic motion along $w=0$.
+The singularity at the north direction is nilpotent. The two open
 equatorial arcs are directed from the right endpoint towards the
 north direction and from there towards the left endpoint. To see the
 upper passage after resolution, put $t=r^2$, $p=rz$ in the north
@@ -60,9 +88,14 @@ by $p$ gives
 There is a saddle at $p=v=0$, and one more in the reflected chart.
 Both occur for all three signs of $B$ close to zero.
 Figure~\ref{fig:boundaries} uses stereographic coordinates
-$(X,Y)/(1+Z)$ on the hemisphere. Squares mark saddles, diamonds
-the horizontal points with cubic motion, and the open circle the
-singular north direction.
+$(X,Y)/(1+Z)$ on the hemisphere. The labels $H_{14}^3$ at $B=0$
+and $H_{13}^3$ for $0<B<1/2$ follow the list in
+\cite[Theorem~3.1(5)]{RR}. The two boundaries have the same
+underlying set $H$ but different horizontal singularities.
+Squares mark saddles, diamonds the horizontal points with cubic
+motion, and the open circle the singular north direction.
+The thin curves are nonisolated ovals of \eqref{energy} with
+maximum $q$ equal to $1.9$, $3.4$ and $6.2$.
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=\linewidth]{../figures/boundaries.pdf}
@@ -132,6 +165,10 @@ and $\sqrt p\,t$, respectively. Substitution gives \eqref{Y} with
  \end{gathered}
 \end{equation}
 In particular $J=0$ exactly when the line $z=0$ is invariant.
+To see how the original and normalized coefficients can differ,
+take $P=-y+\xi xy$ and $R=x(1+y)+\xi x^2$. The original $x^2$
+coefficient in $P$ is zero. Here $\Theta(m)=\xi+m-\xi m^2$,
+$A=1-\xi m$ and $B=\xi m/(1-\xi m)=-\xi^2+O(\xi^4)$.
 
 We return to the compactification charts to locate the degeneracies
 of \eqref{Y}. At the right horizontal point, in $(u,w)=(1/x,q/x)$,

@@ -280,19 +280,21 @@ height $q=\gamma>0$ before the central passage, with $|x|\to\infty$,
 even when the slow speed has no uniform positive lower bound.
 
 \begin{lem}\label{bracket}
-Suppose the upper turn of an orbit closing at the bottom has height
-$Q_o\to\infty$. Both arrival maps exist on the interval between this
-turn and any smaller turn of height tending to infinity. The assertion
-also holds when the outer turn is an open turn with both arrivals.
-They are regular analytic maps there, including at the two endpoints
-if the turns themselves are regular.
+Let $(B,k,\alpha,b,\delta)\to0$ in \eqref{Y}. For each field let
+$Q_o$ be a regular upper turn with both arrivals, and take
+$Q_-\le Q_o$ with $Q_-\to\infty$. Eventually every $Q\in[Q_-,Q_o]$
+is a regular upper turn with both arrivals. The maps $F_R,F_L$
+are analytic with negative derivatives on this interval, including
+at its endpoints. The two arrivals at $Q_o$ need not agree.
 \end{lem}
 \begin{proof}
-In \eqref{vel} the velocity of prescribed sign cannot vanish again
-on the way to $q=2$, since $G<0$ throughout that range. It cannot blow
-up on a compact interval of positive heights, by the equation for
-$v^2$ in $\log q$. The two velocities there tend to infinity in
-absolute value for every sequence of turns in question, by the
+Since $G(Q_o)<0$, we have $G<0$ throughout $[2,Q_o]$ by
+Section~\ref{arcs}. Both arcs from any $Q\in[Q_-,Q_o]$ reach
+$q=2$. Indeed the velocity cannot vanish again or tend to zero
+asymptotically in this range, by \eqref{vel}. Blow-up is also
+impossible since $\dd(v^2)/\dd\log q=2\dot v$ has at most linear
+growth in $v^2$ on compact intervals of positive heights.
+At $q=2$ both velocities tend to infinity in absolute value by the
 compactness argument of Lemma~\ref{unique}. They remain large down to
 $q=\gamma$, by \eqref{vel}. Uniqueness of solutions on each side
 orders the absolute abscissas at this section, the largest coming from
@@ -301,21 +303,25 @@ where one velocity is zero and the other has strict sign.
 
 Use the bottom chart of the outer turn. On $q=\gamma$ we have
 $V=d\gamma u(m+u)$. Both $V$ and $u\partial_u V$ are $O(d\gamma)$.
-Since $u\partial_u\chi=-\chi(1-\chi)$, the smooth factor $U/u$,
-equal to one on the graph, is $1+o(1)$ also under this logarithmic
-differentiation (the derivative is $o(1)$). Hence $U$ increases
-strictly with $u$.
-Thus every intermediate point in the box has a projected coordinate
+Since $u\partial_u\chi=-\chi(1-\chi)$ and the projection is the
+identity on the graph, smoothness gives
+$U/u=1+o(1)$ and $u\partial_u(U/u)=o(1)$ on this section.
+Thus $U$ increases strictly with $u$. Every intermediate point
+in the box has a projected coordinate
 at least that of the outer trajectory on this section. By
 \eqref{domain} it reaches $U_0$. To justify the transition to
 \eqref{centralode} also for points starting close to $U_0$, one
 can stop the projection at $U_0/2$ if the initial $U$ is smaller.
 From $U\ge U_0/2$ the abscissa is at most $3/(H_b U_0)$ and
 the exit height is $O(\gamma)+O(H_b|\delta|)$, by \eqref{linear}.
-Choose $U_0$ large and $\gamma$ small. Equation \eqref{centralode}
+For $U_0$ large and $\gamma$ small, \eqref{centralode}
 then takes this point, and all points outside the box on the central
-side, to $x=0$ with $\dot x>0$. Analyticity and nonzero derivatives
-follow from the original analytic flow and transversality.
+side, to $x=0$ with $\dot x>0$. The original analytic flow between
+transverse sections gives analyticity and the derivative signs
+in Section~\ref{arcs}. If no fixed coefficient and height cutoffs
+worked for the whole interval, we could choose fields tending to
+$X_0$ and failure points $Q\ge Q_-\to\infty$. The same argument
+applies to this sequence, a contradiction.
 \end{proof}
 
 The next estimate is important if the asymmetry is itself exponentially
@@ -327,22 +333,32 @@ small. Put
            =h|A_0|+h^3 a|\Delta|.
  \end{gathered}
 \end{equation}
-We call a bound flat in $h$ if it is $O_N(h^N)$ for every fixed $N$.
+We call a quantity flat in $h$ if it is $O_N(h^N)$ for each fixed
+$N$ in the joint limit of Section~\ref{scales}.
 
 \begin{lem}\label{delta}
-Put $H(Q)=\max(h_Q,|b|,\sqrt{|B|})$, distinct from the turn
-polynomial $\HH$ in \eqref{HA}.
-For an outer closing turn, and hence at all intermediate turns of
-Lemma~\ref{bracket} with their own scales \eqref{h}, we have
+Let $(B,k,\alpha,b,\delta)\to0$ and $Q_-\to\infty$ as in
+Lemma~\ref{bracket}. Suppose that the regular outer turn $Q_o\ge Q_-$
+closes, so $F_L(Q_o)=F_R(Q_o)$. Put $H(Q)=\max\{h_Q,|b|,\sqrt{|B|}\}$.
+Then eventually
 \begin{equation}\label{deltaest}
- |\delta|\le h_Q^{2/H(Q)} M_{\rm ph}
-          \le C_N h_Q^N M_{\rm ph}\qquad\text{for every fixed }N .
+ |\delta|\le h_Q^{2/H(Q)}M_{\rm ph},\qquad Q_-\le Q\le Q_o .
 \end{equation}
-In particular the estimate is flat times $M$ for bounded $c,g$,
-and flat times $|\bc|+a$ in \eqref{large}.
+For each integer $N\ge1$ there are $\eta_N>0$ and $Q_N$ such that
+if $\|(B,k,\alpha,b,\delta)\|<\eta_N$ and $Q_-\ge Q_N$, then
+\[
+ h_Q^{2/H(Q)}M_{\rm ph}\le h_Q^N M_{\rm ph}
+ \qquad (Q_-\le Q\le Q_o).
+\]
+Thus $|\delta|=O_N(h^N M)$ for bounded $c,g$, and
+$|\delta|=O_N(h^N(|\bc|+a))$ in \eqref{large}, with $h\asymp h_Q$.
 \end{lem}
 \begin{proof}
-First use the scale of the outer turn. The difference
+We first estimate the two tails at $Q_o$, then use the dependence
+of the bound on $Q$ to cover the whole interval.
+
+\textbf{Step 1. Differences at the outer turn.}
+Use $h\asymp h_{Q_o}$. The difference
 $T_L(l)-T_R(r)$ of extended tails has flat bounds with two parameter
 derivatives, by Lemma~\ref{last} and the upper descriptions.
 For these derivatives we fix $h,H_b,K$ and the following upper data,
@@ -356,10 +372,10 @@ For these derivatives we fix $h,H_b,K$ and the following upper data,
  \end{array}
 \]
 For the fourth row we use only the foot estimates of Lemma~\ref{bottle},
-proved from the upper flow and Lemma~\ref{fiber}. In the last row the
-sign of $\tau$ is fixed. All choices include their endpoint values
-by the tail extension.
-Variation in $\delta$ first costs a flat bound times $|\delta|$.
+which follow from the upper flow and Lemma~\ref{fiber} for all small
+drifts. In the last row the sign of $\tau$ is fixed. The tail
+extension allows bottom obstructions in these comparisons.
+Replacing $\delta$ by zero costs a flat bound times $|\delta|$.
 
 At zero drift the difference vanishes for $a=c=0$ by symmetry
 and on \eqref{lv} by \eqref{sep}. The zero-drift graph $v=0$ at
@@ -370,23 +386,33 @@ at $g=\Bs/\eps$. If $a$ stays positive in the limit, this costs
 a flat bound times $a|\Delta|$. At coalescence keep $\lambda$ fixed
 in this subtraction, taking $a=\lambda\sqrt{1-\eps g}$ along the
 line $c=aq_0$. If $a\to0$, the difference on that line vanishes also
-at $a=0$ for every $g$. The integral of the mixed derivative in
-$(a,g)$ gives the same bound. In this case no coalescing positive
-directions or chart \eqref{zerofeet} occurs. All interpolation segments
-lie in compact scaled ranges, and the extension in Lemma~\ref{last}
-allows intermediate bottom stops. Since $M\le h^{-3} M_{\rm ph}$,
-powers of $h$ absorb this cost.
+at $a=0$ for every $g$. In fact, write $g_*=\Bs/\eps$ and let
+$R(a,g)$ be the tail difference on $c=aq_0$, $\delta=0$.
+Since $R(a,g_*)=R(0,g)=0$,
+\[
+ R(a,g)=\int_0^a\int_{g_*}^{g}
+          \partial_1\partial_2 R(t,u)\,\dd u\,\dd t .
+\]
+This gives the factor $a|\Delta|$. For $a\to0$ neither coalescence
+nor the chart \eqref{zerofeet} occurs. All interpolation segments
+lie in compact scaled ranges. By \eqref{defect},
+$M\le h^{-3} M_{\rm ph}$.
 
 In \eqref{large} one only needs symmetry to get a flat bound times
 $|\bc|+a$, using the absolute bound if this sum stays away from zero.
 Here $B-\Bs\sim B\gg h^2$, so $|\bc|+a\le C h^{-3}M_{\rm ph}$.
-To see the explicit exponent in \eqref{deltaest}, recall the bound
-$O(e^{-I/2})$ in Lemma~\ref{last}. For the fixed entry bounds used
-here it gives, also after the parameter differences, a factor at most
+
+\textbf{Step 2. The bound at closure.}
+To obtain the exponent in \eqref{deltaest}, recall the bound
+$O(e^{-I/2})$ in Lemma~\ref{last}. The feet are bounded and
+$mr_i\le U_0/2$, so $I\ge c_2(1+|\log m|)/d$ on every open
+passage used in Step 1. Including the zero extensions and decreasing
+$c_2$ if necessary, we obtain
 \[
- C\exp\left(-c_2(1+|\log m|)/d\right).
+ |T_L(l)-T_R(r)|\le C\exp\left(-c_2(1+|\log m|)/d\right)
+       (|\delta|+h^{-3}M_{\rm ph}).
 \]
-For $h\asymp h_Q$, $H(Q)\ge c_3\sqrt d$ and
+At $Q=Q_o$ we have $H(Q)\ge c_3\sqrt d$ and
 \[
  (2/H(Q)+3)|\log h_Q|
  \le C d^{-1/2}(1+|\log d|+|\log m|)
@@ -395,9 +421,31 @@ For $h\asymp h_Q$, $H(Q)\ge c_3\sqrt d$ and
 Thus even after the factor $h^{-3}$ the preceding exponential
 is $o(h_Q^{2/H(Q)})$. In
 $0=\delta L_0+T_L(l)-T_R(r)$ we absorb the $o(1)|\delta|$ error
-into the first term using \eqref{shift}. This gives \eqref{deltaest}
-at $Q_o$, hence also for $Q\le Q_o$ since both $h_Q$ and $H(Q)$
-can only increase inward and $M_{\rm ph}$ is unchanged.
+into the first term using \eqref{shift}. This proves \eqref{deltaest}
+at $Q_o$ without division by $M_{\rm ph}$.
+
+\textbf{Step 3. Lower turns and prescribed powers.}
+For $Q_-\le Q\le Q_o$ we have
+\[
+ 0<h_{Q_o}\le h_Q\le H(Q)\le H(Q_-),\qquad H(Q_o)\le H(Q).
+\]
+Since $H(Q_-)\to0$, eventually $h_Q<1$ and
+$h_{Q_o}^{2/H(Q_o)}\le h_Q^{2/H(Q)}$. The field, hence also
+$M_{\rm ph}$ and $\delta$, is unchanged. This proves \eqref{deltaest}
+throughout the interval. The sequential assertion gives fixed
+coefficient and height cutoffs for \eqref{deltaest}, since otherwise
+one could choose counterexamples with coefficients tending to zero
+and $Q_-\to\infty$.
+
+Denote these cutoffs by $\eta_*,Q_*$. For a prescribed $N\ge1$ take
+\[
+ \eta_N=\min\{\eta_*,(N+1)^{-2}\},\qquad
+ Q_N=\max\{Q_*,(N+1)^2\}.
+\]
+By \eqref{h}, $H(Q_-)\le 1/(N+1)$, so $2/H(Q)\ge N$
+on the whole interval. Finally
+$M_{\rm ph}\le hM$ for $h\le1$, and
+$M_{\rm ph}\le C H_b(|\bc|+a)$ in \eqref{large}, by \eqref{defect}.
 \end{proof}
 
 When a closing turn has $M_{\rm ph}=0$, \eqref{deltaest} gives zero drift, and the return

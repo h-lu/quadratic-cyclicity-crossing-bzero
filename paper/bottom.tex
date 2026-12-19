@@ -6,6 +6,15 @@ a scalar slow equation. This separates the question of reaching the
 bottom from the size of the derivative of the arrival.
 
 \subsection{Two scales}\label{scales}
+In Sections~\ref{sec:bottom}--\ref{sec:corner} we take the joint limit
+\[
+ (B,k,\alpha,b,\delta)\longrightarrow 0,\qquad Q\longrightarrow\infty .
+\]
+On an interval of turns we require its infimum in height to tend to
+infinity. All turns on one such interval belong to the same field.
+We fix any requested order of differentiation or power of decay
+before choosing the coefficient neighborhood and the height cutoff.
+
 The scale of the upper arc controls its turning height and the
 coefficients in the limiting equation. The horizontal passage can
 require a larger scale. For a turn $Q$ fix $h$ comparable to
@@ -244,16 +253,22 @@ $\{(1+I)/(d\,my\min P)\}^j$ is at most
 \[
  C_j\bigl(1+|\log d|+\log(1+I)+dI\bigr)=o(I).
 \]
-Here $my\le U_0/2$ implies $I\ge c/d$. The same losses cover
-composition with $\Phi_i$ by the preceding variation bounds.
-Thus the differentiated tails are $O(e^{-I/2})$.
+Indeed $I\ge c/d$ since $my\le U_0/2$, and $d\to0$ in the
+joint limit. The same losses cover composition with $\Phi_i$ by the
+preceding variation bounds. For the finitely many derivatives in
+question, we can therefore fix a small upper bound on $d$ so that
+the logarithmic loss is at most $I/2$ throughout the open domain.
+The differentiated tails are then $O(e^{-I/2})$.
 At a stop $I\to\infty$ even for a double root, so the derivatives
 through the stated order tend to zero at the boundary. Extension
 by zero is of that class by successive one-variable mean value
-estimates. Finally
-$e^{-I/2}\le(my/U_0)^{c_1/(2d)}$ implies the claim for
-$h=m\sqrt d$ after decreasing $d$ for each $N$. At fixed $d$
-this estimate gives only a fixed power of $my$.
+estimates. Finally, for each prescribed $N$ we take $d$ small enough that
+\[
+ e^{-I/2}\le (my/U_0)^{c_1/(2d)}
+ \le (my/U_0)^N 2^{N-c_1/(2d)}
+ \le (hy)^N,\qquad h=m\sqrt d .
+\]
+At fixed $d>0$ the first inequality gives only a fixed power of $my$.
 Positivity follows from \eqref{centraljet}.
 \end{proof}
 
@@ -300,7 +315,8 @@ In the last term use $\Phi_i''/\Phi_i'=\partial_v\log\Phi_i'$.
 Its derivatives cost only powers of $H_b^{-1}$ by the variation
 estimates after \eqref{centraljet}. Each differentiated product
 still has a factor $v_e$ or a derivative of it, bounded by
-$O(e^{-I/2})$ in Lemma~\ref{last}. Thus the term is flat, and
+$O(e^{-I/2})$ in Lemma~\ref{last}. Thus the term is $O_N(h^N)$ for
+each preassigned $N$, and
 \eqref{Pexact} with $v_e=0$ past a stop gives the extension. At $y=0$ we have $C=1$, $\pi=B$ and
 $\Lambda=1-B$. Both dotted terms vanish there. This proves
 \eqref{Papprox}. To verify \eqref{action}, integrate $\Phi_i'$

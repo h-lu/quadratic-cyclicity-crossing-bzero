@@ -143,10 +143,20 @@ Section~\ref{opening}. Decreasing the drift by a sufficiently small
 amount, less than $|\delta_e|/2$, gives three sign changes at
 regular turns as in Section~\ref{opening}. All turns have height
 at least $T^{(1)}/h^2$, so \eqref{highcount} with $n=3$ gives
-three simple cycles. Having obtained this for all $0<h<d$,
-fix any sufficiently small $d$ and let $h\downarrow0$.
-The fixed positive power in \eqref{powerlarge} at $m_e$ implies
-$\delta_e\to0$. The high-orbit proof of Lemma~\ref{unique}
+three simple cycles. A failure for arbitrarily small $d$ and some
+$0<h<d$ would contradict the preceding argument along a sequence
+with $d\to0$.
+
+We now fix such a small $d>0$ and let $h\downarrow0$. Uniformly
+for $Q\ge T^{(1)}/h^2$ we have $h_Q=O(h)$ and eventually
+$H(Q)=\sqrt d$. For $N>2/\sqrt d$ the ratio
+$h_Q^{2/H(Q)}/h_Q^N$ tends to infinity. Here a single positive
+power suffices. By \eqref{powerlarge} at $m_e$ we have
+\[
+ |\delta_e|\le C_d m_e^{(1-2d)/d}\longrightarrow0 .
+\]
+The same limit holds for the slightly decreased drift.
+The high-orbit proof of Lemma~\ref{unique}
 applies also with limit field $X_d$, since all its orbits through
 $q>0$ off the center are ovals by \eqref{energy}, and $1+d x^2>0$
 on $q=0$. Hence the three cycles converge to $H$. This proves
@@ -158,7 +168,12 @@ in the original plane. Take
 \begin{equation}\label{pathcoeff}
  d=h^2,\quad k=-d,\quad \alpha=h,\quad b=-11h/10,\quad B=d g .
 \end{equation}
-We will choose one $\delta=\delta(h)$ and vary $g$ near zero.
+We choose a single $\delta=\delta(h)$ below. In the original plane
+the field is then
+\[
+ X_B+\bigl(h^2(1+y)^2+h(y-1/10)x,\ \delta(h)\bigr).
+\]
+We vary $g$ near zero.
 Here $a=1$, $c=11/10$, $K=-1$. Put
 $r_0=(\sqrt5+1)/2$, $l_0=(\sqrt5-1)/2$.
 The limiting end actions are
@@ -201,20 +216,34 @@ $P_0=1+r_0/l_0>Q_{10}=1+l_0/r_0$. Define
  m_c&=\max_{u>0}(u^{Q_{10}}-u^{P_0}),&
  L_c&=-(I_R^*)'(0)>0 .\nonumber
 \end{align}
-In particular $m_c>0$ and the maximum is unique and nondegenerate.
+The function $u^{Q_{10}}-u^{P_0}$ has maximum $m_c>0$ at
+$u_m=(Q_{10}/P_0)^{1/(P_0-Q_{10})}$. Its second derivative there is
+$-Q_{10}(P_0-Q_{10})u_m^{Q_{10}-2}<0$.
 The width of interest is determined by
 \begin{equation}\label{vary}
  \delta=\delta_0-\frac{m_c M_c}{2\partial_\delta F_e(0,\delta_0)},
  \qquad
  g=\lambda\,\frac{d M_c}{L_c T_R^*}.
 \end{equation}
-For fixed $h$, all quantities on the right in \eqref{tipscale}
-and the coefficients of $1,\lambda$ in \eqref{vary} stay fixed.
-Thus only $B$ varies in the original field. The limiting arrival
-difference locates the two outer cycles.
-In Figure~\ref{fig:profile} the turn height increases upwards in
-the panel on the right. The inner cycle is outside this scale.
+All quantities on the right of \eqref{tipscale} are evaluated
+before varying $\lambda$. For fixed $h$ the only varying coefficient
+in the field is $B$, with
+\[
+ \frac{\dd B}{\dd\lambda}=\frac{d^2 M_c}{L_c T_R^*}>0 .
+\]
+The separation in $\lambda$ is $m_c+o(1)$ by Step~2 of the proof
+of Theorem~\ref{pathth}. Hence
+\[
+ B_f-B_h\sim\frac{m_c d^2 M_c}{L_c T_R^*}\qquad(h\to0).
+\]
+The ratio $M_c/T_R^*$ is exponentially small in $1/d$ by the proof
+of Proposition~\ref{window}. A mesh with step $d^p$ for fixed $p>0$
+can miss the entire interval shown schematically in Figure~\ref{fig:path}.
 
+We locate the outer two cycles by putting $u=(s-\tau)/t_c$.
+Figure~\ref{fig:profile} shows the limiting function divided by
+$m_c$ and its zeros. On the right the $u$ axis is reversed so that
+height increases upwards. The inner cycle is outside this scale.
 \begin{prop}\label{window}
 For \eqref{pathcoeff}--\eqref{vary}, on compact intervals of $\lambda$
 and compact subintervals of $0<u<\infty$,
@@ -230,7 +259,10 @@ $C^1$ to $-m_c/2-\lambda$.
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=\linewidth]{../figures/profile.pdf}
-\caption{The limit in \eqref{profile} and its zeros.}
+\caption{The limit in \eqref{profile} and its zeros. Convergence is
+$C^2$ in $u$ on compact subintervals of $(0,\infty)$. The open circle
+at $u=0$ marks $\lambda=-m_c/2$, the zero of the separate limit of
+$F_e/M_c$.}
 \label{fig:profile}
 \end{figure}
 
@@ -287,6 +319,10 @@ the endpoint limit prove \eqref{profile}.
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{pathth}]
+We first control the whole interval of turns, then follow the
+endpoint and the last critical value for $-m_c\le\lambda\le m_c$.
+
+\textbf{Step 1. The two critical points.}
 At both ordinary turns the right tail is exponentially larger
 than $T_R^*$ by strict foot separation and \eqref{action}. In the notation of \eqref{pair},
 \[
@@ -303,37 +339,64 @@ The shift is $O(T_R^*)$, so $f$ retains the signs $+,-$.
 
 At the two ordinary turns $D$ likewise has signs $+,-$.
 As $s\downarrow\tau$, $D\to+\infty$ by \eqref{negfeet}.
-All high turns before the saddle have both passages by
-Lemma~\ref{bracket} and the open endpoint feet. They satisfy
+Since $\HH'>0$ on $[0,\tau]$, no turn is possible at
+$0<s\le\tau$. All regular turns above a fixed large
+cutoff have both passages by the open endpoint feet and
+Lemma~\ref{bracket}. They satisfy
 \eqref{prune}, since $h_Q,H(Q)\ge h$, $|b+\alpha q_0|\asymp h$
 and $|\delta|=O(e^{-c_0/h^2})=o(h^{1+1/h})$ for some $c_0>0$.
-By Proposition~\ref{orientation} there are exactly two simple
-critical points of $f$, a minimum followed by a maximum in order
-of increasing height by \eqref{rolle}.
-The minimum is strictly negative. The maximum is the one in
-\eqref{profile} by nondegeneracy and uniqueness of the second
-critical point. At the inward side, where $D>0$, $f$ is decreasing
-in height and is positive up to the first fixed ordinary turn.
+By Proposition~\ref{orientation} and \eqref{rolle} there are exactly
+two simple critical points of $f$ in order of increasing height,
+a minimum followed by a maximum. The minimum is negative since
+$f<0$ at the second ordinary turn. The maximum occurs at $u=u_m+o(1)$ by
+\eqref{profile} and the negative second derivative at $u_m$.
+On the inward side $D>0$, so $f$ is decreasing in height
+and positive up to the first fixed ordinary turn.
 With the lower cutoff fixed, choose a sufficiently thin fixed tube.
 By Lemma~\ref{unique} every cycle in it has a turn above this
-cutoff for small $h$. Conversely all roots just located have
+cutoff for small $h$. Conversely all roots above the cutoff have
 $Q\ge T^{(1)}/h^2$ and hence give cycles in that tube for small
 $h$, uniformly in the bounded window by the same lemma.
 
-The endpoint crosses zero at $\lambda_h=-m_c/2+o(1)$ and the
-maximum crosses zero at $\lambda_f=m_c/2+o(1)$, both with negative
-derivative. This follows from the two $C^1$ limits in
-Proposition~\ref{window}, with the implicit function theorem at
-the maximum. On, for example, $[-m_c,m_c]$ there are no other
-crossings. At the first one the two separatrices of the upper
-saddle meet on the bottom section, making a loop. The positive
-sign of \eqref{pulse} on the interior side gives the birth
-as the endpoint becomes negative. At the second crossing the
-maximum has nonzero second height derivative by \eqref{rolle}
-and nonzero parameter derivative by \eqref{profile}. Thus the
-two outer cycles disappear in a nondegenerate fold. Between
-the crossings the three simple roots continue as distinct
-orbits through $\lambda=0$. The two $B$ values are
+\textbf{Step 2. The two bifurcations.}
+Write $Q_m(\lambda)$ for the height of the maximum and
+$f_m(\lambda)=f(Q_m(\lambda),B(\lambda))$. By Proposition~\ref{window}
+and the implicit function theorem at $u_m$,
+\[
+ \frac{F_e}{M_c}\longrightarrow -m_c/2-\lambda,\qquad
+ \frac{f_m}{M_c}\longrightarrow m_c/2-\lambda
+ \quad\text{in } C^1([-m_c,m_c]).
+\]
+Here the first limit uses the separate estimate at the endpoint.
+The second uses only $u$ bounded away from zero. Thus the endpoint
+value and the maximum decrease strictly, with unique zeros
+$\lambda_h=-m_c/2+o(1)$ and $\lambda_f=m_c/2+o(1)$, respectively.
+
+The first decreasing part of $f$ gives one simple inner cycle
+throughout. The rise from the negative minimum gives another
+simple cycle while $f_m>0$. The final decrease gives a third
+precisely when $f_m>0>F_e$. At $F_e=0$ the two separatrices of
+the upper saddle join on the bottom section. This endpoint is
+a loop, and \eqref{pulse} gives $f>0$ immediately inside it.
+As $\lambda\downarrow\lambda_h$, the outermost root must tend
+to the endpoint by strict decrease on this last interval.
+The corresponding cycle tends to the loop by Lemma~\ref{saddle}
+near the saddle and continuous dependence on the regular arcs.
+
+At $\lambda_f$ we have $f=f_Q=0$ and $f_{QQ}<0$, since $D$
+has a simple ascending zero in \eqref{rolle}. Also
+\[
+ 0>\frac{\dd f_m}{\dd\lambda}
+    = f_B(Q_m(\lambda_f),B(\lambda_f))\,\frac{d^2 M_c}{L_c T_R^*}
+       \qquad(\lambda=\lambda_f).
+\]
+By \eqref{return} this is a nondegenerate fold of cycles.
+On $(\lambda_h,\lambda_f)$ the three simple roots continue by
+the implicit function theorem. Their order in $Q$ identifies
+them throughout the interval, since by Lemma~\ref{unique} they
+surround the same equilibrium and are disjoint. In this order
+$D$ has signs $+,-,+$ at the roots, so \eqref{return} gives the
+stabilities in Figure~\ref{fig:path}. The bifurcation values are
 \[
  B_h=\left(-m_c/2+o(1)\right)\frac{d^2 M_c}{L_c T_R^*},
  \qquad
@@ -370,3 +433,54 @@ separately with one derivative to $u^{Q_{10}}$ and $u^{P_0}$
 by the proof of Proposition~\ref{window}. Thus the smaller $u$
 gives the outer repelling cycle and the larger $u$ the middle
 attracting one.
+
+\noindent\textbf{The canard cycle at the upper saddle.}
+In \eqref{scaled} with \eqref{pathcoeff}, regard $\nu=h\delta$
+as independent. The field is $YV+d(1-cX+gX^2,\nu)$ with
+$V=(X+Y-1,X)$. At $d=g=\nu=0$ the normal rate on $Y=0$ is $X$.
+The saddle $(0,1)$ has eigenvalues $r_0,-l_0$ and the branches
+of \eqref{linfast} meet $Y=0$ at $-r_0,l_0$. The slow speed
+$1-cX$ is positive between and at these points. Substituting
+$u=1/|X|$ on each half and using \eqref{Iineq} gives
+\[
+ \int_{-r_0}^{l_0}\frac{X\,\dd X}{1-cX}=I_R^*(0)-I_L^*(0)<0 .
+\]
+This net contraction and the repelling saddle ($l_0/r_0<1$)
+have opposite effects, so the bound of one in
+\cite[Theorem~2.1]{Huzak} does not apply.
+
+To check the slow-fast Hopf condition \cite[(3)]{Huzak}, solve
+$V(I)=0$, $I(0,Y)=Y$ near the origin. Since $I_X=XI_Y/(1-X-Y)$,
+we have $I(X,0)=X^2/2+O(X^3)$. Take $\xi=-X+O(X^2)$ with
+$\xi^2/2=I(X,0)$ and put $v=I-\xi^2/2$. Both $v/Y$ and $V\xi$
+are smooth with value one at the origin. Dividing by $Y(V\xi)/v$
+gives $\dot\xi=v+dA$, $\dot v=-\xi v+dC$, with $A(0,0)=-1$,
+$C_\nu(0,0)=1$ and $C(\xi,0)=0$ at $\nu=0$. Taylor expansion
+in $w=v+dA$ gives
+\[
+ \dot\xi=w,\qquad
+ \dot w=-a_1(\xi)w+d\bigl(S(\xi)+w^2W(\xi,w)\bigr),
+\]
+where $a_1=\xi+O(d)$ and $S|_{d=0}=\xi A(\xi,0)+C(\xi,0)$.
+Thus $S_\xi(0)=-1$ and $S_\nu(0)=1$ at the base point.
+
+For the simple zero $\xi_*$ of $a_1$, the increasing signed square
+root $x_1=\varphi(\xi)$ of $2\int_{\xi_*}^\xi a_1(t)\,\dd t$
+satisfies $\varphi\varphi'=a_1$.
+Write $S/\varphi'=s_0-\kappa x_1+x_1^2G(x_1)$. At the base point
+$s_0=0$ and $\kappa=\partial_\nu s_0=1$. Dividing by $\varphi'$
+and using the locally invertible parameters
+$(\epsilon_H,b_H,g)=(\kappa d,s_0/\kappa,g)$ gives
+\[
+ \dot x_1=w,\qquad
+ \dot w=-x_1w+\epsilon_H
+ \bigl(b_H-x_1+x_1^2 G_1(x_1)+w^2 W_1(x_1,w)\bigr).
+\]
+Since $s_0=0$ for $d=\nu=0$ and all small $g$, we have
+$b_H/\sqrt{\epsilon_H}=O(|\delta|+h)\to0$ along \eqref{vary}.
+Huzak's bound of three \cite[Theorem~2.2(1)]{Huzak} thus applies
+near the scaled chain through $(0,1)$. For fixed $|\lambda|<m_c/2$
+the outer two maxima of $Y$ tend to one. The inner maximum tends
+to $T_z<1$, so the inner cycle stays a positive Hausdorff distance
+from this chain. The two transverse bifurcations in $B$ follow
+from the separate limits for $F_e$ and $f_m$ in Step~2.

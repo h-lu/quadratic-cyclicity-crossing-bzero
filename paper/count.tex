@@ -6,12 +6,16 @@ $f,D$. Changing $d>0$ in \eqref{shoot} preserves signs, orders
 and crossing directions. Also $\sgn\Delta=\sgn(B-\Bs(k))$ at
 every scale. We can therefore order crossings of $D$ by $Q$
 even when the estimates use different charts.
+To obtain fixed thresholds by contradiction, we retain finitely many
+zeros witnessing a violation, pass to a common subsequence and only
+then choose the cut between interior and endpoint turns.
 
 \begin{prop}\label{orientation}
-Suppose \eqref{Y} has sufficiently small coefficients,
+There exist $\eta_c>0$ and $Q_c$ such that the following holds
+for every field \eqref{Y} with $\|(B,k,\alpha,b,\delta)\|<\eta_c$,
 $\alpha\ge0$ and $M_{\rm ph}>0$. On the interval spanned by any
-finite collection of sufficiently high closing turns, the following
-bounds hold for $D$.
+nonempty finite collection of closing turns above $Q_c$, the
+zeros of $D$ satisfy the following bounds.
 \begin{itemize}
 \item If $B=\Bs(k)$, there are no zeros. If $B<\Bs(k)$ there
 is at most one. It must be simple and ascending, and it requires
@@ -23,8 +27,8 @@ multiplicity. Two simple zeros are descending then ascending, and
 a double zero is a minimum. Two zeros with multiplicity require
 either $k<0$ or $B>0$ and $0\le k<\kb(B,\alpha)$.
 \end{itemize}
-The same bounds hold on the interval of all sufficiently high regular
-turns with both passages \eqref{domain} and
+The same bounds hold on the interval of all regular turns $Q>Q_c$
+with both passages \eqref{domain} and
 \begin{equation}\label{prune}
  |\delta|\le h_Q^{1/H(Q)}M_{\rm ph}.
 \end{equation}
@@ -39,13 +43,17 @@ retain a point with the first two derivatives zero as well.
 We pass to common subsequences for all limits, including signs
 of field parameters.
 
-By Lemmas~\ref{bracket} and \ref{delta}, on the span of the closing
-turns both passages exist and \eqref{deltaest} holds. For the second
-assertion the passage interval is again given by Lemma~\ref{bracket}.
-Since $h_Q,H(Q)$ are nonincreasing, \eqref{prune} persists inward.
-It gives $|\delta|\le h_Q^N M_{\rm ph}$ eventually for every fixed
-$N$, since $H(Q)\to0$. Only this flatness consequence of
-\eqref{deltaest} enters Sections~\ref{sec:regular}--\ref{sec:corner}.
+By Lemmas~\ref{bracket} and \ref{delta} the span of the closing
+turns has both passages and satisfies \eqref{deltaest}, hence
+\eqref{prune}. For the second assertion we start with \eqref{prune}
+itself. This condition persists inward since $h_Q,H(Q)$ are
+nonincreasing in $Q$ and $h_Q<1$. Lemma~\ref{bracket} therefore
+gives a single interval in either case. Along the putative
+counterexamples $H(Q_-)\to0$ at the lowest height $Q_-$ under
+consideration. For any preassigned $N$, eventually
+$1/H(Q)\ge 1/H(Q_-)\ge N$ throughout the interval under study.
+Thus \eqref{prune} suffices for all the relative estimates in
+Sections~\ref{sec:regular}--\ref{sec:corner}.
 
 \textbf{Step 1. Choosing a common cut.}
 With $h=h_Q$, every finite interior zero is simple with direction
@@ -142,16 +150,18 @@ all three assertions. The argument also rules out the identity
 retained at the start.
 \end{proof}
 
-By \eqref{rolle} and Proposition~\ref{orientation} there are fixed
-coefficient and height cutoffs such that for every field in the
-coefficient range,
+If $j$ distinct isolated closing turns have total order $m$,
+\eqref{rolle} accounts for $m-j$ zeros of $D$ there with
+multiplicity and at least one more in each of the $j-1$ gaps.
+Applying Proposition~\ref{orientation} on this single interval gives,
+with fixed coefficient and height cutoffs,
 \begin{equation*}\tag{\ref*{prune}a}\label{highcount}
  \sum_{\substack{Q>Q_c\\ f(Q)=0\ {\rm isolated}}}\ord_Q f
  \le n(B,k,\alpha).
 \end{equation*}
-We sum only over regular turns with both passages. A failure of
-uniformity would give a finite set contradicting the proposition
-along shrinking neighborhoods with $Q_c\to\infty$. In the second
+We sum only over regular turns with both passages. Any excess, even
+from infinitely many isolated roots, would already occur on a
+finite subset. In the second
 row of Theorem~\ref{projectionth}, $0\le\Bs(k)\le k<\kb(B,\alpha)=o(B)$.
 For $M_{\rm ph}=0$ use the center argument after Lemma~\ref{delta}.
 

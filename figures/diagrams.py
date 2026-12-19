@@ -2,7 +2,6 @@
 """Vector diagrams of the analytical formulas in the paper."""
 from pathlib import Path
 import math
-import logging
 
 import matplotlib as mpl
 import matplotlib.pyplot as plt
@@ -11,7 +10,6 @@ import numpy as np
 from scipy.optimize import brentq
 
 
-logging.getLogger('fontTools.ttLib.tables._h_e_a_d').setLevel(logging.ERROR)
 ROOT = Path(__file__).resolve().parent
 SHADE = "#eaf3f6"
 BLUE = "#126482"
@@ -22,7 +20,7 @@ DARK = "#20303a"
 GREY = "#80929e"
 LIGHT = "#d0dce2"
 mpl.rcParams.update({"font.size": 10.3, "font.family": "DejaVu Sans",
-                     "mathtext.fontset": "cm", "axes.spines.top": False,
+                     "mathtext.fontset": "stix", "axes.spines.top": False,
                      "axes.spines.right": False, "axes.labelcolor": DARK,
                      "axes.edgecolor": GREY, "axes.titlepad": 7,
                      "text.color": DARK, "xtick.color": DARK, "ytick.color": DARK,
@@ -125,7 +123,8 @@ def profile():
     u0 = (q/p)**(1/(p-q))
     m = u0**q-u0**p
     lam = lambda u: u**q-u**p-m/2
-    u = np.linspace(0, 1.12, 1801)
+    # Both halves of the zero set include the exact maximum of the profile.
+    u = np.unique(np.r_[np.linspace(0, 1.12, 1801), u0, 1.])
     ax = axes[0]
     grid(ax)
     ax.set_xlim(0, 1.11)
@@ -157,8 +156,8 @@ def profile():
     ax.set_title("Two outer cycles", fontsize=10)
     ax.text(-.43, -.018, "loop", color=RED, va="center", fontsize=8.3)
     ax.text(.55, u0, "fold", va="center", fontsize=8.3)
-    ax.text(-.42, .41, "repelling", color=RED, fontsize=8.3)
-    ax.text(-.42, .75, "attracting", color=TEAL, fontsize=8.3)
+    ax.text(-.46, .41, "repelling", color=RED, fontsize=8.3)
+    ax.text(-.46, .75, "attracting", color=TEAL, fontsize=8.3)
     save(fig, "profile")
 
 

@@ -1,6 +1,24 @@
 \section{A finite upper saddle, including the invariant triangle}\label{sec:negative}
 
 We take $K=-1$ and $s-\tau\to0$ in \eqref{negfeet}.
+To compare \eqref{D} with Huzak's derivative equation
+\cite[(13)]{Huzak}, let $\chi$ be the ratio of the absolute values
+of the stable and unstable eigenvalues in forward time.
+Since \eqref{tchart} reverses time, $\chi=\lambda_+/\lambda_-=p_L/p_R$
+by \eqref{pq}. Following the right arc backwards from $p=0$ to a
+regular incoming section gives a distance $\zeta\asymp(s-\tau)^{p_R}$
+from the stable separatrix by Lemma~\ref{saddle}.
+Write $\epsilon_H=\delta_H^2$ for Huzak's small parameter
+\cite[(3), Section~3.1]{Huzak}. On the path in Section~\ref{onepath},
+$\epsilon_H=\kappa d$ with $\kappa\to1$. After division of
+the derivative equation by $\kappa$, the saddle term satisfies
+\[
+ d(\chi-1)\log\zeta=d(p_R-p_L)z+O(d)
+                  =d\log(u_L/u_R)+O(d)
+\]
+by \eqref{rates} and \eqref{negfeet}, with $z=-\log(s-\tau)$.
+
+Here the estimates must remain valid as $\chi\to1$.
 The two bottom passages may be near their stops at the same time.
 In order to compare their derivatives we keep the two signed values
 \begin{equation}\label{RL}
@@ -14,9 +32,10 @@ Both $p,q_1$ stay in a compact subset of $(0,\infty)$.
 
 \subsection{The case \texorpdfstring{$|\bc|=O(a)$}{of bounded |c-bar|/a}}\label{comparable}
 Suppose first that $|\bc|=O(a)$, including $m=1$.
-For nonidentity fields under consideration $a>0$, and
-$\lambda\asymp a$ by \eqref{pq} and \eqref{deltaest}. In the bounded
-case \eqref{Papprox}, \eqref{starfeet} and \eqref{lvfeet} give
+Since $M_{\rm ph}>0$, we have $a>0$. Here $|\delta|=o(a)$ and
+$\eps c=hH_b\bc=o(a)$, so $A(\tau)\sim a$ by \eqref{HA}
+and $\lambda\asymp a$ by \eqref{pq}. For bounded $c,g$,
+\eqref{Papprox}, \eqref{starfeet} and \eqref{lvfeet} give
 \begin{equation}\label{Rdiff}
  \begin{pmatrix}R\\L\end{pmatrix}
  =

@@ -1,12 +1,29 @@
-\documentclass[11pt,reqno]{amsart}
+\documentclass[a4paper,11pt,reqno]{amsart}
+\usepackage[margin=27mm]{geometry}
 \ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\relax\fi
 \ifdefined\pdftrailerid\pdftrailerid{}\fi
 \usepackage[T1]{fontenc}
-\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,booktabs,graphicx}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,booktabs,graphicx,array}
+% Give the sized Latin Modern extension glyphs their usual text values.
+\ifdefined\pdfglyphtounicode
+  \makeatletter
+  \@for\glyphsize:=big,Big,bigg,Bigg\do{%
+    \pdfglyphtounicode{parenleft\glyphsize}{0028}%
+    \pdfglyphtounicode{parenright\glyphsize}{0029}%
+    \pdfglyphtounicode{bracketleft\glyphsize}{005B}%
+    \pdfglyphtounicode{bracketright\glyphsize}{005D}%
+    \pdfglyphtounicode{radical\glyphsize}{221A}}
+  \makeatother
+  \pdfglyphtounicode{summationtext}{2211}
+  \pdfglyphtounicode{summationdisplay}{2211}
+  \pdfglyphtounicode{integraltext}{222B}
+  \pdfglyphtounicode{integraldisplay}{222B}
+  \pdfglyphtounicode{tildewide}{0303}
+\fi
 \usepackage{xcolor}
 \definecolor{link}{RGB}{6,88,129}
 \usepackage[colorlinks,linkcolor=link,citecolor=link,urlcolor=link,bookmarksnumbered,bookmarksdepth=2]{hyperref}
-\hypersetup{pdftitle={Uniform cyclicity as two saddles of a quadratic center escape to infinity}}
+\hypersetup{pdfauthor={Haibo Lu},pdftitle={Sharp local cyclicity and a saddle-loop-to-fold transition across B=0 in a quadratic center family}}
 \usepackage[expansion=false]{microtype}
 \newtheorem{thm}{Theorem}
 \newtheorem{prop}[thm]{Proposition}
@@ -45,26 +62,31 @@
 \newcommand{\tk}{\widetilde}
 \newcommand{\secname}[2]{Section~\ref{#1}#2}
 \newcommand{\pfrac}[2]{\frac{\partial #1}{\partial #2}}
-\title[Uniform cyclicity across $B=0$]{Uniform cyclicity as two saddles of a quadratic center escape to infinity}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\title[Sharp local cyclicity across $B=0$]{Sharp local cyclicity and a saddle-loop-to-fold transition across $B=0$ in a quadratic center family}
+\author{Haibo Lu}
+\address{Shanghai Institute of Technology, Shanghai 201418, People's Republic of China}
+\email{luhaibo1985@gmail.com}
 \date{}
+\dedicatory{\normalfont\shortstack{Shanghai Institute of Technology, Shanghai, China\\
+\href{mailto:luhaibo1985@gmail.com}{\texttt{luhaibo1985@gmail.com}}\\19 December 2026}}
+\raggedbottom
 \begin{document}
 \begin{abstract}
-We study arbitrary quadratic perturbations of
-$\dot x=-y+Bx^2$, $\dot y=x(1+y)$ as $B$ crosses zero.
-We prove a sharp bound of three limit cycles, counted with multiplicity,
-in a fixed spherical tube about the limiting hemicycle.
-At fixed small $B$ the outer boundary has cyclicity
-two for $B<0$ and three for $B\ge0$.
-We determine when varying two of five normalized coefficients can
-produce three cycles. For some fixed perturbations three hyperbolic
-cycles persist through zero between a saddle loop and a fold.
-For $B=-D<0$ we compute the exact Euclidean perturbation radius for
-three cycles in the tube, allowing all original coefficients to vary.
-It is asymptotic to $D/\sqrt2$.
-For three distinct cycles approaching the hemicycle in fields
-tending to the center at $B=0$, the sharp asymptotic lower bound
-on their maximum Hausdorff distance to the finite saddle chain is $D$,
-attainable at cost asymptotic to $D$.
+We study limit cycles near the outer boundary of the quadratic centers
+$\dot x=-y+Bx^2$, $\dot y=x(1+y)$. We construct a sequence of perturbations
+$(-k(1+y)^2+(b+\alpha(1+y))x,\delta)$ with $(k,\alpha,b,\delta)\to0$.
+For each quadruple we vary only $B$. A third cycle emerges from an
+upper saddle loop at $B_h<0$. The same three hyperbolic cycles continue
+through zero. At $B_f>0$ the outer two disappear in a nondegenerate fold
+and the inner cycle persists. We prove a sharp bound of three, counting
+multiplicity, in one spherical tube about the limiting boundary for
+all quadratic fields sufficiently close to the center at $B=0$.
+At fixed bases $B_0$ with $|B_0|$ sufficiently small, the cyclicities
+in the full coefficient space are $(2,3,3)$ for negative, zero and
+positive $B_0$, respectively. Prescribing small normalized
+$(B,k,\alpha)$ with $k=0$, $\alpha\ne0$ and varying only $(b,\delta)$
+gives local maxima $(2,1,3)$.
 \end{abstract}
 \maketitle
 \setcounter{tocdepth}{1}
@@ -84,5 +106,13 @@ attainable at cost asymptotic to $D$.
 \input{separation}
 \appendix
 \input{tools}
-\input{references}
+\section*{Declaration of AI assistance}
+The author used OpenAI Codex (GPT-6.3 Astra) for the title, abstract,
+introduction, bifurcation diagram and compilation checks in an earlier
+version. Further assistance from OpenAI Codex included editing the text
+and proofs, redrawing the diagram, comparing results with the literature
+and checking formulas, numerical examples and the typeset manuscript.
+The author is responsible for the manuscript and its mathematical claims.
+
+{\raggedright\input{references}}
 \end{document}
