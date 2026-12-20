@@ -1,0 +1,79 @@
+Checked 53841 kernel types and values, 94 repeated entries
+53747 distinct local and vendored declarations, 113122 in their reference closure
+Axioms from kernel declarations [propext, Classical.choice, Quot.sound]
+CrossZero.theorem1: 8357 names in 721 CrossZero and 30 FourCycles modules
+CrossZero.theorem1 → CrossZero.uniform_upper
+CrossZero.theorem1 → CrossZero.theorem1_iff_uniform_upper → CrossZero.negative_upper
+CrossZero.theorem1 → CrossZero.theorem1_iff_uniform_upper → CrossZero.negative_upper → CrossZero.negative_upper_tube → CrossZero.capture
+CrossZero.theorem1 → CrossZero.theorem1_iff_uniform_upper → CrossZero.negative_upper → CrossZero.negative_upper_tube → CrossZero.Saddle.tube_oriented → CrossZero.Params.high_multiplicity
+CrossZero.theorem1 → CrossZero.theorem1_iff_uniform_upper → CrossZero.theorem1_iff → CrossZero.fixed_sharp
+CrossZero.theorem1 → CrossZero.theorem1_iff_uniform_upper → CrossZero.theorem1_iff → CrossZero.zero_sharp → CrossZero.Params.realizes_of_simple → CrossZero.IsHyperbolic.isLimitCycle → CrossZero.isHyperbolic_iff_limitCycleMultiplicity_eq_one → CrossZero.limitCycleMultiplicity_eq_returnMultiplicity
+CrossZero.uniform_geometric: 25309 names in 23 CrossZero and 926 FourCycles modules
+CrossZero.uniform_geometric → CrossZero.Params.tube_geometric → CrossZero.Params.high_geometric → CrossZero.single_nest → FourCycles.one_nest
+CrossZero.theorem2: 7893 names in 718 CrossZero and 30 FourCycles modules
+CrossZero.theorem2 → CrossZero.UpperArc.Projection.high
+CrossZero.theorem2 → CrossZero.Mixed.triple
+CrossZero.theorem2 → CrossZero.Mixed.triple → CrossZero.Mixed.triple_shots
+CrossZero.theorem3: 7428 names in 699 CrossZero and 0 FourCycles modules
+CrossZero.theorem3 → CrossZero.Transition.realizations
+CrossZero.theorem3 → CrossZero.Transition.realizations → CrossZero.Transition.Setup.Tube.scenario → CrossZero.Transition.Setup.Route.birth_orbit
+CrossZero.theorem3 → CrossZero.Transition.realizations → CrossZero.Transition.Setup.Tube.scenario → CrossZero.Transition.Setup.Route.birth_orbit → CrossZero.Transition.Half.close
+CrossZero.theorem3 → CrossZero.Transition.realizations → CrossZero.Transition.Setup.Tube.scenario → CrossZero.Transition.Setup.Route.birth_orbit → CrossZero.Transition.Half.close → CrossZero.Transition.Past.close
+CrossZero.theorem3 → CrossZero.Transition.realizations → CrossZero.Transition.Setup.prepared → CrossZero.Transition.Setup.follows_both → CrossZero.UpperArc.Peak.Shot.follows → CrossZero.UpperArc.Peak.Frame.Launch.follows → CrossZero.UpperArc.Peak.Frame.AxisSafe.past → CrossZero.Transition.past_clock
+CrossZero.theorem3 → CrossZero.Transition.realizations → CrossZero.Transition.Setup.prepared → CrossZero.Transition.saddle_near
+CrossZero.theorem3 → CrossZero.Transition.realizations → CrossZero.Transition.Setup.Tube.scenario → CrossZero.Transition.Setup.Tube.diagram → CrossZero.Transition.Setup.Route.nondegenerate_fold
+CrossZero.theorem3 → CrossZero.Transition.realizations → CrossZero.Transition.Setup.Tube.scenario → CrossZero.Transition.Setup.Tube.diagram → CrossZero.Transition.Setup.Route.nondegenerate_fold → CrossZero.Transition.nondegenerate
+CrossZero.theorem3 → CrossZero.Transition.Diagram.fold_count
+CrossZero.theorem4: 9301 names in 813 CrossZero and 30 FourCycles modules
+CrossZero.theorem4 → CrossZero.Distance.lower_bounds
+CrossZero.theorem4 → CrossZero.Distance.attain
+CrossZero.theorem4 → CrossZero.Distance.attain → CrossZero.Distance.select → CrossZero.Distance.fixed_triangle
+CrossZero.theorem4 → CrossZero.Distance.attain → CrossZero.Distance.select → CrossZero.Distance.fixed_triangle → CrossZero.Power.Upper.Triangle.three
+CrossZero.theorem21: 7741 names in 741 CrossZero and 5 FourCycles modules
+CrossZero.theorem21 → CrossZero.Cusp.assemble
+CrossZero.theorem21 → CrossZero.Cusp.ranked_high
+CrossZero.theorem21 → CrossZero.Cusp.closed_high
+CrossZero.theorem21 → CrossZero.Cusp.anchor_count
+CrossZero.theorem21 → CrossZero.Cusp.anchor_count → CrossZero.Cusp.cutoff_near → CrossZero.Cusp.Nondegenerate.branch → CrossZero.Cusp.Nondegenerate.inverse → CrossZero.Cusp.system_analytic → CrossZero.Cusp.jet_analytic → CrossZero.Cusp.D_analytic → CrossZero.Cusp.arrival_analytic
+CrossZero.theorem21 → CrossZero.Cusp.anchor_count → CrossZero.Cusp.cutoff_near → CrossZero.Cusp.Nondegenerate.branch → CrossZero.Cusp.Nondegenerate.inverse → CrossZero.Cusp.system_analytic → CrossZero.Cusp.jet_analytic → CrossZero.Cusp.D_analytic → CrossZero.Cusp.arrival_analytic → CrossZero.Cusp.shot_analytic → _private.CrossZero.CuspFlight.0.CrossZero.Cusp.analytic_graph → FourCycles.Flow.analytic_along
+CrossZero.theorem25: 8866 names in 763 CrossZero and 30 FourCycles modules
+CrossZero.theorem25 → CrossZero.Radius.exact_radii
+CrossZero.theorem25 → CrossZero.Radius.fixed_expansion
+CrossZero.theorem25 → CrossZero.Radius.free_relative
+CrossZero.theorem1_orbits: 8372 names in 724 CrossZero and 30 FourCycles modules
+CrossZero.theorem1_orbits → CrossZero.fixed_bases
+CrossZero.theorem1_orbits → CrossZero.Realizes.list
+CrossZero.theorem2_orbits: 7910 names in 721 CrossZero and 30 FourCycles modules
+CrossZero.theorem2_orbits → CrossZero.select_images
+CrossZero.theorem2_orbits → CrossZero.theorem2
+CrossZero.theorem4_orbits: 7234 names in 626 CrossZero and 30 FourCycles modules
+CrossZero.theorem4_orbits → CrossZero.full_weight
+CrossZero.theorem4_orbits → CrossZero.uniform_upper
+CrossZero.theorem25_orbits: 8801 names in 762 CrossZero and 30 FourCycles modules
+CrossZero.theorem25_orbits → CrossZero.Radius.exact_radii
+CrossZero.theorem25_orbits → CrossZero.Radius.Threshold.winner → CrossZero.Realizes.list
+CrossZero.theorem3_orbits: 7462 names in 705 CrossZero and 0 FourCycles modules
+CrossZero.theorem3_orbits → CrossZero.theorem3_path
+CrossZero.theorem3_orbits → CrossZero.theorem3_path → CrossZero.Transition.Scenario.arrangement
+CrossZero.theorem3_orbits → CrossZero.theorem3_path → CrossZero.Transition.Setup.Tube.scenario → CrossZero.Transition.Setup.Route.birth_orbit → CrossZero.Transition.Half.close
+CrossZero.theorem21_passages: 7757 names in 743 CrossZero and 5 FourCycles modules
+CrossZero.theorem21_passages → CrossZero.theorem21_orbits
+CrossZero.theorem21_passages → CrossZero.Cusp.passage_iff → CrossZero.Params.high_open
+CrossZero.theorem21_passages → CrossZero.Cusp.passage_iff → CrossZero.Cusp.triple_coordinate
+CrossZero.N_by_returns: 274 names in 7 CrossZero and 0 FourCycles modules
+CrossZero.N_by_returns → CrossZero.exists_isFirstReturnMap_of_periodicOrbit
+CrossZero.N_by_returns → CrossZero.limitCycleMultiplicity_eq_returnMultiplicity
+CrossZero.main_theorems: 11367 names in 1039 CrossZero and 30 FourCycles modules
+No reference from CrossZero.main_theorems to FourCycles.one_nest
+No reference from CrossZero.main_theorems to CrossZero.Params.high_geometric
+No reference from CrossZero.main_theorems to CrossZero.uniform_geometric
+CrossZero.main_theorems → CrossZero.theorem1
+CrossZero.main_theorems → CrossZero.theorem2
+CrossZero.main_theorems → CrossZero.theorem3
+CrossZero.main_theorems → CrossZero.theorem4
+CrossZero.main_theorems → CrossZero.theorem21
+CrossZero.main_theorems → CrossZero.theorem25
+CrossZero.main_theorems → CrossZero.theorem2 → CrossZero.UpperArc.Projection.high → CrossZero.UpperArc.Projection.mass → CrossZero.Params.phase_positive → CrossZero.Params.high_phase → CrossZero.Params.phase_drift → CrossZero.Dulac.exclude → CrossZero.Dulac.noncontracting
+CrossZero.main_theorems → CrossZero.theorem2 → CrossZero.UpperArc.Projection.high → CrossZero.UpperArc.Projection.mass → CrossZero.Params.phase_positive → CrossZero.Params.high_phase → CrossZero.Params.phase_drift → CrossZero.Params.LV.residual_positive → CrossZero.Params.LV.orbit_positive → CrossZero.Params.vertical_hits
+CrossZero.main_theorems → CrossZero.theorem2 → CrossZero.UpperArc.Projection.high → CrossZero.UpperArc.Projection.mass → CrossZero.Params.phase_positive → CrossZero.Params.high_phase → CrossZero.Params.phase_drift
+CrossZero.main_theorems → CrossZero.theorem2 → CrossZero.UpperArc.Projection.high → CrossZero.UpperArc.Projection.mass → CrossZero.Params.phase_positive → CrossZero.Params.high_phase → CrossZero.Params.phase_drift → CrossZero.Dulac.exclude → CrossZero.Dulac.noncontracting → FourCycles.ReturnAt.multiplier → FourCycles.Return.section_multiplier → FourCycles.Field.analytic_flow → FourCycles.Flow.analytic_along

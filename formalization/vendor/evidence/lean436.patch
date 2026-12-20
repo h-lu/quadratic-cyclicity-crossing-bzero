@@ -1,0 +1,102 @@
+--- a/vendor/FourCycles/AnalyticCurve.lean
++++ b/vendor/FourCycles/AnalyticCurve.lean
+@@ -34,7 +34,7 @@
+   rw [update_of_ne h,update_of_ne h]
+ 
+ def liftLin (f : ContinuousMultilinearMap ℝ (fun _ : Fin n => E) F) :
+-    MultilinearMap ℝ (fun _ : Fin n => C(X,E)) C(X,F) where
++    MultilinearMap (RingHom.id ℝ) (fun _ : Fin n => C(X,E)) C(X,F) where
+   toFun := lift₀ f
+   map_update_add' u i x y := by
+     apply ContinuousMap.ext; intro t
+--- a/vendor/FourCycles/JacobiInterior.lean
++++ b/vendor/FourCycles/JacobiInterior.lean
+@@ -414,7 +414,7 @@
+ theorem mass_bound : 2*h.M*p.F p.b ≤ 2*h.A*h.integral 1 := by
+   have hm : MonotoneOn (fun v => h.A*h.integral v-h.M*p.F v) (Icc 0 p.b) := by
+     apply rises
+-    · exact (continuousOn_const.mul (fun x hx => (h.derivative hx.1).continuousAt.continuousWithinAt)).sub
++    · exact (continuousOn_const.mul (fun x (hx : x ∈ Icc 0 p.b) => (h.derivative hx.1).continuousAt.continuousWithinAt)).sub
+         (continuousOn_const.mul p.primitive)
+     · intro x hx
+       exact ⟨_, sub_nonneg.mpr (h.majorant x hx),
+--- a/vendor/FourCycles/Maximum.lean
++++ b/vendor/FourCycles/Maximum.lean
+@@ -97,7 +97,7 @@
+   obtain ⟨v, hv, hmax⟩ := (compact_competitors p.q p.C p.e).exists_isMaxOn ⟨_, hp⟩ hc
+   have h₀ : p.e ≤ v.2.1 := hmax hp
+   refine ⟨sliceParams p.q p.C v, rfl, rfl, h₀, ?_, ?_⟩
+-  · exact closure_mono (fun _ h => h.1) hv
++  · exact closure_mono (show S ⊆ competitors p.q p.C from fun _ h => h.1) hv
+   · intro w hw
+     by_cases hl : p.e ≤ w.2.1
+     · exact hmax (subset_closure ⟨hw, hl⟩)
+--- a/vendor/FourCycles/MirrorOrder.lean
++++ b/vendor/FourCycles/MirrorOrder.lean
+@@ -145,7 +145,7 @@
+       intro x hx'
+       have hh := Ioo_subset_Ioc_self hx'
+       apply (q.toVarying.of_above_star hh (q.toVarying.above_star hh ?_)).mono
+-        (fun _ hy => ⟨(q.zmem _ hh).1.trans_le hy.1,hy.2⟩)
++        (fun y (hy : y ∈ Ico (q.z x) 1) => ⟨(q.zmem _ hh).1.trans_le hy.1,hy.2⟩)
+       intro y hy
+       have h : y∈Ioo 0 r := ⟨hy.1,hy.2.trans hx'.2⟩
+       exact (hn y h).trans (hl.z_le _ (Ioo_subset_Ioc_self h))
+--- a/vendor/FourCycles/Passage.lean
++++ b/vendor/FourCycles/Passage.lean
+@@ -178,7 +178,7 @@
+   constructor
+   · intro h i
+     induction i using Nat.strong_induction_on with
+-    | h i ih =>
++    | ind i ih =>
+       intro hi
+       rcases Nat.eq_zero_or_pos i with rfl | hi'
+       · simpa using sub_eq_zero.mpr hp0
+@@ -259,7 +259,7 @@
+   have hflat : ∀ i < n, iteratedDeriv i (M₁ - M₂) (χ r) = 0 := by
+     intro i
+     induction i using Nat.strong_induction_on with
+-    | h i ih =>
++    | ind i ih =>
+       intro hin
+       rcases Nat.eq_zero_or_pos i with rfl | hi
+       · have hP : P r = r := by simpa [sub_eq_zero] using hzero 0 hn
+--- a/vendor/FourCycles/SecantPeak.lean
++++ b/vendor/FourCycles/SecantPeak.lean
+@@ -159,7 +159,7 @@
+   have hc : ContinuousOn f (Icc v.B n) := by
+     have he : ContinuousOn (height p) (Ioi 0) :=
+       fun _ hx => (height_derivative p hp hx).continuousAt.continuousWithinAt
+-    exact (he.mono (fun t ht => v.pos.trans_le ht.1)).sub
++    exact (he.mono (fun t (ht : t ∈ Icc v.B n) => v.pos.trans_le ht.1)).sub
+       (he.comp v.cont (fun t ht => v.hl.trans_le (v.partner_spec ht).1.1))
+   have heq : f v.B = f n := by simp [f,v.origin,v.endpoint,h.equal]
+   obtain ⟨t,ht,he⟩ := exists_deriv_eq_zero v.upper hc heq
+--- a/vendor/FourCycles/StableDilation.lean
++++ b/vendor/FourCycles/StableDilation.lean
+@@ -210,9 +210,9 @@
+   let f := fun t => ν^2*L (Y t)-K (X t)
+   have hf : ContinuousOn f (Icc 0 b) :=
+     (continuousOn_const.mul (hq.cont.comp (fun t _ => (hd' t).continuousAt.continuousWithinAt)
+-      (fun _ h => ⟨hhi.le.trans (hy.monotone h.1),(hy.monotone h.2).trans hc'⟩))).sub
++      (fun t (h : t ∈ Icc 0 b) => ⟨hhi.le.trans (hy.monotone h.1),(hy.monotone h.2).trans hc'⟩))).sub
+       (hp.cont.comp (fun t _ => (hd t).continuousAt.continuousWithinAt)
+-      (fun _ h => ⟨hlo.le.trans (hx.monotone h.1),(hx.monotone h.2).trans hc⟩))
++      (fun t (h : t ∈ Icc 0 b) => ⟨hlo.le.trans (hx.monotone h.1),(hx.monotone h.2).trans hc⟩))
+   have hv (t : ℝ) (ht : t ∈ Ioo 0 b) : HasDerivAt f (ν*q.W (Y t)-p.W (X t)) t := by
+     have he := hp.diff _ ⟨hlo.trans (hx ht.1),(hx ht.2).trans_le hc⟩
+     have hi := hq.diff _ ⟨hhi.trans (hy ht.1),(hy ht.2).trans_le hc'⟩
+--- a/vendor/FourCycles/WaveRescale.lean
++++ b/vendor/FourCycles/WaveRescale.lean
+@@ -53,8 +53,8 @@
+   have hbc : b ∈ Icc a b := ⟨hab.le,le_rfl⟩
+   have hbb : (b,b) ∈ T := ⟨⟨hbc,hbc⟩,by simp [gap,hend]⟩
+   have hg : ContinuousOn gap S := by
+-    exact (continuous_snd.continuousOn.mul (hx.comp continuous_fst.continuousOn (fun _ h => h.1))).sub
+-      (continuous_fst.continuousOn.mul (hy.comp continuous_snd.continuousOn (fun _ h => h.2)))
++    exact (continuous_snd.continuousOn.mul (hx.comp continuous_fst.continuousOn (fun z (h : z ∈ S) => h.1))).sub
++      (continuous_fst.continuousOn.mul (hy.comp continuous_snd.continuousOn (fun z (h : z ∈ S) => h.2)))
+   have ht : IsCompact T :=
+     hg.lowerSemicontinuousOn.isCompact_inter_preimage_Iic (isCompact_Icc.prod isCompact_Icc) _
+   have hf : ContinuousOn f T := continuous_snd.continuousOn.div continuous_fst.continuousOn

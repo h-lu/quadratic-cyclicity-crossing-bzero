@@ -1,8 +1,10 @@
 # Sharp local cyclicity and a saddle-loop-to-fold transition across B = 0 in a quadratic center family
 
+[![Lean 4.36 verification](https://github.com/h-lu/quadratic-cyclicity-crossing-bzero/actions/workflows/lean.yml/badge.svg?branch=main)](https://github.com/h-lu/quadratic-cyclicity-crossing-bzero/actions/workflows/lean.yml)
+
 **Crossing $B=0$: a sharp local bound of three limit cycles, a path that follows the same three cycles through the transition, and an exact perturbation threshold for the third cycle.**
 
-[Read the 56-page paper](output/pdf/crossing.pdf) · [Download the source archive](output/source/B0-stage3-final.tar.gz) · [Build and verify](#build-and-verify)
+[Read the 56-page paper](output/pdf/crossing.pdf) · [Download the paper sources](output/source/B0-stage3-final.tar.gz) · [Lean formalization](#lean-formalization) · [Build and verify](#build-and-verify)
 
 **Version: 19 December 2026.** The previous 69-page release remains available under the [archived tag](https://github.com/h-lu/quadratic-cyclicity-crossing-bzero/tree/cross-bzero-69p-post-review-v1).
 
@@ -40,6 +42,32 @@ The question is not how many periodic ovals the unperturbed center has. It is **
 Let $q=1+y$. From the same high turning point of $q$, follow the trajectory forward and backward to one transverse section. The two arrival heights agree precisely when the orbit closes. The proof controls the zeros and critical points of their difference in the **same field**, across the finite-saddle and infinite-height regimes. This gives the count with multiplicity directly; it does not infer it from a global bound on distinct cycles.
 
 One practical way to read the parameter result is to set $k=0$ and keep $\alpha\ne0$. When $b$ and $\delta$ are free, the sharp maxima for the **normalized** parameter $B<0$, $B=0$, and $B>0$ are respectively **2, 1, and 3**. This slice result is not the fixed-base cyclicity of the unperturbed field. On the small positive side with $\alpha\ne0$ and $k\ge0$, the three-cycle region ends at the strict threshold $k<k_\infty(B,\alpha)$, with $k_\infty(B,\alpha)\sim B\alpha^2$.
+
+## Lean formalization
+
+The Lean 4 formalization covers **Theorems 1, 2, 3, 4, 21 and 25** of the [56-page manuscript](output/pdf/crossing.pdf). The declaration [`CrossZero.main_theorems`](formalization/CrossZero/PaperWitness.lean#L63-L65) combines their six proofs in paper order. The [statement guide](formalization/THEOREMS.md) relates the mathematical hypotheses and quantifiers to the Lean definitions. The proof is organized around these results, with no claim of a separate Lean verification for every intermediate lemma in the paper.
+
+| Theorem | Local result | Lean declaration |
+| --- | --- | --- |
+| [1](paper/intro.tex#L65) | Sharp uniform bound with multiplicity and fixed-base cyclicities | [`CrossZero.theorem1`](formalization/CrossZero/TheoremOne.lean#L11) |
+| [2](paper/intro.tex#L122) | Sharp counts for each normalized parameter slice | [`CrossZero.theorem2`](formalization/CrossZero/TheoremTwo.lean#L62) |
+| [3](paper/intro.tex#L171) | Saddle-loop birth, continuation through zero and fold under one fixed perturbation | [`CrossZero.theorem3`](formalization/CrossZero/TheoremThree.lean#L26) |
+| [4](paper/intro.tex#L199) | Sharp trade-off between coefficient distance and whole-orbit Hausdorff distance | [`CrossZero.theorem4`](formalization/CrossZero/TheoremFour.lean#L47) |
+| [21](paper/uniquecusp.tex#L13) | Unique high triple cycle in each three-cycle slice and its splitting | [`CrossZero.theorem21`](formalization/CrossZero/TheoremTwentyOne.lean#L29) |
+| [25](paper/separation.tex#L355) | Exact perturbation radii for free and fixed coefficients | [`CrossZero.theorem25`](formalization/CrossZero/TheoremTwentyFive.lean#L23) |
+
+With [Elan](https://github.com/leanprover/elan) installed, run the following from the repository root.
+
+```sh
+cd formalization
+export LEAN_NUM_THREADS=2
+lake exe cache get
+./check.sh --clean
+```
+
+The [Lean workflow](.github/workflows/lean.yml) uses Lean 4.36.0 and [pinned Mathlib dependencies](formalization/lake-manifest.json). It checks the [vendored sources and licence](formalization/REUSE.md), scans for placeholders, rebuilds both local libraries, audits the six proofs and their conjunction, and runs `leanchecker --fresh`. The only permitted axioms are `propext`, `Classical.choice` and `Quot.sound`. See the [verification guide](formalization/README.md) for the scope of the checks and earlier reports.
+
+The earlier local replay of the complete library was interrupted. On GitHub, the badge links to the current verification history.
 
 ## Build and verify
 

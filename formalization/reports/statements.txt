@@ -1,0 +1,772 @@
+structure CrossZero.QuadField : Type
+number of parameters: 0
+fields:
+  CrossZero.QuadField.p00 : ℝ
+  CrossZero.QuadField.p10 : ℝ
+  CrossZero.QuadField.p01 : ℝ
+  CrossZero.QuadField.p20 : ℝ
+  CrossZero.QuadField.p11 : ℝ
+  CrossZero.QuadField.p02 : ℝ
+  CrossZero.QuadField.q00 : ℝ
+  CrossZero.QuadField.q10 : ℝ
+  CrossZero.QuadField.q01 : ℝ
+  CrossZero.QuadField.q20 : ℝ
+  CrossZero.QuadField.q11 : ℝ
+  CrossZero.QuadField.q02 : ℝ
+constructor:
+  CrossZero.QuadField.mk (p00 p10 p01 p20 p11 p02 q00 q10 q01 q20 q11 q02 : ℝ) : CrossZero.QuadField
+def CrossZero.QuadField.eval : CrossZero.QuadField → ℝ × ℝ → ℝ × ℝ :=
+fun X p =>
+  (X.p00 + X.p10 * p.1 + X.p01 * p.2 + X.p20 * p.1 ^ 2 + X.p11 * p.1 * p.2 + X.p02 * p.2 ^ 2,
+    X.q00 + X.q10 * p.1 + X.q01 * p.2 + X.q20 * p.1 ^ 2 + X.q11 * p.1 * p.2 + X.q02 * p.2 ^ 2)
+CrossZero.QuadField.norm_sq_eq (X : CrossZero.QuadField) :
+  ‖X‖ ^ 2 =
+    X.p00 ^ 2 + X.p10 ^ 2 + X.p01 ^ 2 + X.p20 ^ 2 + X.p11 ^ 2 + X.p02 ^ 2 + X.q00 ^ 2 + X.q10 ^ 2 + X.q01 ^ 2 +
+          X.q20 ^ 2 +
+        X.q11 ^ 2 +
+      X.q02 ^ 2
+def CrossZero.X_B : ℝ → CrossZero.QuadField :=
+fun B =>
+  { p00 := 0, p10 := 0, p01 := -1, p20 := B, p11 := 0, p02 := 0, q00 := 0, q10 := 1, q01 := 0, q20 := 0, q11 := 1,
+    q02 := 0 }
+def CrossZero.q : CrossZero.Plane → ℝ :=
+fun z => 1 + z.2
+def CrossZero.Y : ℝ → ℝ → ℝ → ℝ → ℝ → CrossZero.QuadField :=
+fun B k α b δ => CrossZero.chartField (2 * B - 1) k α b δ
+CrossZero.Y_eval (B k α b δ : ℝ) (z : CrossZero.Plane) :
+  (CrossZero.Y B k α b δ).eval z =
+    (1 - CrossZero.q z - k * CrossZero.q z ^ 2 + (b + α * CrossZero.q z) * z.1 + B * z.1 ^ 2, z.1 * CrossZero.q z + δ)
+CrossZero.Y_sub_base (B k α b δ : ℝ) : CrossZero.Y B k α b δ - CrossZero.X_B B = CrossZero.Y 0 k α b δ - CrossZero.X_B 0
+structure CrossZero.PoincareDisc : Type
+number of parameters: 0
+fields:
+  CrossZero.PoincareDisc.val : CrossZero.Vec3
+  CrossZero.PoincareDisc.norm_eq : ‖self.val‖ = 1
+  CrossZero.PoincareDisc.third_nonneg : 0 ≤ self.val.ofLp 2
+constructor:
+  CrossZero.PoincareDisc.mk (val : CrossZero.Vec3) (norm_eq : ‖val‖ = 1) (third_nonneg : 0 ≤ val.ofLp 2) :
+    CrossZero.PoincareDisc
+def CrossZero.poincareEmbed : ℝ × ℝ → CrossZero.PoincareDisc :=
+fun z =>
+  let r := √(1 + z.1 ^ 2 + z.2 ^ 2);
+  { val := CrossZero.vec3 (z.1 / r) (z.2 / r) (1 / r), norm_eq := ⋯, third_nonneg := ⋯ }
+CrossZero.PoincareDisc.dist_eq_arccos (u v : CrossZero.PoincareDisc) : dist u v = Real.arccos (inner ℝ u.val v.val)
+def CrossZero.equatorPos : Set CrossZero.PoincareDisc :=
+{u | u.val.ofLp 2 = 0 ∧ 0 ≤ u.val.ofLp 1}
+CrossZero.H_eq : CrossZero.H = closure (CrossZero.poincareEmbed '' {z | CrossZero.q z = 0}) ∪ CrossZero.equatorPos
+def CrossZero.chain : ℝ → CrossZero.Graphic :=
+fun d =>
+  have I := Set.Icc (-(√d)⁻¹) (√d)⁻¹;
+  (fun x => CrossZero.poincareEmbed (x, -1)) '' I ∪
+    (fun x => CrossZero.poincareEmbed (x, (1 + 2 * d) * (1 - d * x ^ 2) / (2 * d) - 1)) '' I
+def CrossZero.boundary : ℝ → CrossZero.Graphic :=
+fun B => if B < 0 then CrossZero.chain (-B) else CrossZero.H
+def CrossZero.tube : Set CrossZero.PoincareDisc → ℝ → Set CrossZero.PoincareDisc :=
+fun G ρ => {u | Metric.infDist u G < ρ}
+def CrossZero.InTube : Set CrossZero.PoincareDisc → ℝ → Set (ℝ × ℝ) → Prop :=
+fun G ρ Γ => CrossZero.poincareEmbed '' Γ ⊆ CrossZero.tube G ρ
+def CrossZero.cycleHausdorffDist : Set (ℝ × ℝ) → Set CrossZero.PoincareDisc → ℝ :=
+fun Γ G => Metric.hausdorffDist (CrossZero.poincareEmbed '' Γ) G
+def CrossZero.IsPeriodicOrbit : CrossZero.QuadField → Set (ℝ × ℝ) → Prop :=
+fun X Γ =>
+  ∃ γ,
+    ∃ T > 0,
+      (∀ (t : ℝ), HasDerivAt γ (X.eval (γ t)) t) ∧ (∀ (t : ℝ), γ (t + T) = γ t) ∧ Γ = Set.range γ ∧ ∃ t, γ t ≠ γ 0
+def CrossZero.IsLimitCycle : CrossZero.QuadField → Set (ℝ × ℝ) → Prop :=
+fun X Γ =>
+  CrossZero.IsPeriodicOrbit X Γ ∧
+    ∃ W ∈ nhdsSet Γ, ∀ (Γ' : Set (ℝ × ℝ)), CrossZero.IsPeriodicOrbit X Γ' → Γ' ⊆ W → Γ' = Γ
+def CrossZero.IsMinimalPeriodParam : CrossZero.QuadField → Set (ℝ × ℝ) → (ℝ → ℝ × ℝ) → ℝ → Prop :=
+fun X Γ γ T₀ =>
+  0 < T₀ ∧
+    (∀ (t : ℝ), HasDerivAt γ (X.eval (γ t)) t) ∧
+      (∀ (t : ℝ), γ (t + T₀) = γ t) ∧
+        Γ = Set.range γ ∧ (∃ t, γ t ≠ γ 0) ∧ ∀ T > 0, (∀ (t : ℝ), γ (t + T) = γ t) → T₀ ≤ T
+def CrossZero.IsFirstReturnMap : CrossZero.QuadField → Set (ℝ × ℝ) → ℝ × ℝ → ℝ × ℝ → ℝ → (ℝ → ℝ) → (ℝ → ℝ) → ℝ → Prop :=
+fun X Γ p₀ n T₀ P τ δ =>
+  p₀ ∈ Γ ∧
+    (∃ γ, γ 0 = p₀ ∧ CrossZero.IsMinimalPeriodParam X Γ γ T₀) ∧
+      CrossZero.det2 (X.eval p₀) n ≠ 0 ∧
+        0 < δ ∧
+          ContDiffOn ℝ (↑⊤) P (Set.Ioo (-δ) δ) ∧
+            ContDiffOn ℝ (↑⊤) τ (Set.Ioo (-δ) δ) ∧
+              P 0 = 0 ∧
+                τ 0 = T₀ ∧
+                  ∀ s ∈ Set.Ioo (-δ) δ,
+                    ∃ γ,
+                      (∀ t ∈ Set.Icc 0 (τ s), HasDerivAt γ (X.eval (γ t)) t) ∧
+                        γ 0 = p₀ + s • n ∧
+                          γ (τ s) = p₀ + P s • n ∧
+                            0 < τ s ∧ ∀ t ∈ Set.Ioo 0 (τ s), γ t ∉ (fun u => p₀ + u • n) '' Set.Ioo (-δ) δ
+def CrossZero.returnMultiplicity : (ℝ → ℝ) → ℕ∞ :=
+fun P => sInf {m | ∃ n, ↑n = m ∧ iteratedDeriv n (fun s => P s - s) 0 ≠ 0}
+def CrossZero.limitCycleMultiplicity : CrossZero.QuadField → Set (ℝ × ℝ) → ℕ∞ :=
+fun X Γ => sInf {m | ∃ p₀ n T₀ P τ δ, CrossZero.IsFirstReturnMap X Γ p₀ n T₀ P τ δ ∧ m = CrossZero.returnMultiplicity P}
+def CrossZero.IsHyperbolic : CrossZero.QuadField → Set (ℝ × ℝ) → Prop :=
+fun X Γ => CrossZero.floquetMultiplier X Γ ≠ 1
+def CrossZero.cycleMultiplicityIn : CrossZero.QuadField → (Set (ℝ × ℝ) → Prop) → ℕ∞ :=
+fun X P => ⨆ s, ⨆ (_ : ∀ Γ ∈ s, CrossZero.IsLimitCycle X Γ ∧ P Γ), ∑ Γ ∈ s, CrossZero.limitCycleMultiplicity X Γ
+def CrossZero.N : CrossZero.QuadField → CrossZero.Graphic → ℝ → ℕ∞ :=
+fun X G ρ => CrossZero.cycleMultiplicityIn X (CrossZero.InTube G ρ)
+def CrossZero.RepresentsReturn : CrossZero.QuadField → CrossZero.Orbit → (ℝ → ℝ) → Prop :=
+fun X Γ P => ∃ z n T τ a, CrossZero.IsFirstReturnMap X Γ z n T P τ a
+CrossZero.N_by_returns (X : CrossZero.QuadField) (G : CrossZero.Graphic) (ρ : ℝ) :
+  CrossZero.N X G ρ =
+    ⨆ s,
+      ⨆ P,
+        ⨆ (_ : ∀ Γ ∈ s, CrossZero.IsLimitCycle X Γ ∧ CrossZero.InTube G ρ Γ ∧ CrossZero.RepresentsReturn X Γ (P Γ)),
+          ∑ Γ ∈ s, CrossZero.returnMultiplicity (P Γ)
+def CrossZero.ReturnOrder : CrossZero.QuadField → CrossZero.Orbit → ℕ∞ → Prop :=
+fun X Γ m =>
+  (∀ z ∈ Γ,
+      ∀ (n : ℝ × ℝ),
+        CrossZero.det2 (X.eval z) n ≠ 0 →
+          ∃ T P τ a, CrossZero.IsFirstReturnMap X Γ z n T P τ a ∧ CrossZero.returnMultiplicity P = m) ∧
+    ∀ (z n : ℝ × ℝ) (T : ℝ) (P τ : ℝ → ℝ) (a : ℝ),
+      CrossZero.IsFirstReturnMap X Γ z n T P τ a → CrossZero.returnMultiplicity P = m
+CrossZero.returnOrder {X : CrossZero.QuadField} {Γ : CrossZero.Orbit} (hp : CrossZero.IsPeriodicOrbit X Γ) :
+  CrossZero.ReturnOrder X Γ (CrossZero.limitCycleMultiplicity X Γ)
+def CrossZero.Realizes : CrossZero.QuadField → CrossZero.Graphic → ℕ → ℝ → Prop :=
+fun X G m ε =>
+  ∃ γ,
+    Function.Injective γ ∧
+      ∀ (i : Fin m),
+        CrossZero.IsLimitCycle X (γ i) ∧ CrossZero.IsHyperbolic X (γ i) ∧ CrossZero.cycleHausdorffDist (γ i) G < ε
+structure CrossZero.CompleteList (X : CrossZero.QuadField) (G : CrossZero.Graphic) (ρ : ℝ) (m : ℕ)
+  (γ : Fin m → CrossZero.Orbit) : Prop
+number of parameters: 5
+fields:
+  CrossZero.CompleteList.count : CrossZero.N X G ρ = ↑m
+  CrossZero.CompleteList.distinct : Function.Injective γ
+  CrossZero.CompleteList.cycle : ∀ (i : Fin m),
+      CrossZero.IsLimitCycle X (γ i) ∧ CrossZero.IsHyperbolic X (γ i) ∧ CrossZero.ReturnOrder X (γ i) 1
+  CrossZero.CompleteList.all : ∀ (Γ : Set (ℝ × ℝ)), CrossZero.IsLimitCycle X Γ ∧ CrossZero.InTube G ρ Γ ↔ ∃ i, γ i = Γ
+constructor:
+  CrossZero.CompleteList.mk {X : CrossZero.QuadField} {G : CrossZero.Graphic} {ρ : ℝ} {m : ℕ}
+    {γ : Fin m → CrossZero.Orbit} (count : CrossZero.N X G ρ = ↑m) (distinct : Function.Injective γ)
+    (cycle :
+      ∀ (i : Fin m), CrossZero.IsLimitCycle X (γ i) ∧ CrossZero.IsHyperbolic X (γ i) ∧ CrossZero.ReturnOrder X (γ i) 1)
+    (all : ∀ (Γ : Set (ℝ × ℝ)), CrossZero.IsLimitCycle X Γ ∧ CrossZero.InTube G ρ Γ ↔ ∃ i, γ i = Γ) :
+    CrossZero.CompleteList X G ρ m γ
+def CrossZero.maxDistance : {m : ℕ} → CrossZero.Graphic → (Fin m → CrossZero.Orbit) → 0 < m → ℝ :=
+fun {m} G γ hm => Finset.univ.sup' ⋯ fun i => CrossZero.cycleHausdorffDist (γ i) G
+def CrossZero.ListedSequence : (ℕ → CrossZero.QuadField) →
+  CrossZero.Graphic → ℝ → (m : ℕ → ℕ) → (∀ (j : ℕ), 0 < m j) → Prop :=
+fun X G ρ m hm =>
+  ∃ γ,
+    (∀ᶠ (j : ℕ) in Filter.atTop, CrossZero.CompleteList (X j) G ρ (m j) (γ j)) ∧
+      Filter.Tendsto (fun j => CrossZero.maxDistance G (γ j) ⋯) Filter.atTop (nhds 0)
+def CrossZero.capacity : ℝ → ℝ → ℝ → ℕ∞ :=
+fun B η ρ => ⨆ X, ⨆ (_ : ‖X - CrossZero.X_B B‖ < η), CrossZero.N X (CrossZero.boundary B) ρ
+def CrossZero.cyclicity : ℝ → ℕ∞ :=
+fun B => ⨅ η, ⨅ (_ : 0 < η), ⨅ ρ, ⨅ (_ : 0 < ρ), CrossZero.capacity B η ρ
+def CrossZero.fixedCount : ℝ → ℕ :=
+fun B => if B < 0 then 2 else 3
+def CrossZero.UniformUpper : Prop :=
+∃ ρ > 0, ∃ η > 0, ∀ (X : CrossZero.QuadField), ‖X - CrossZero.X_B 0‖ < η → CrossZero.N X CrossZero.H ρ ≤ 3
+def CrossZero.SharpAt : ℝ → ℕ → Prop :=
+fun B m => ∀ ε > 0, ∃ X, X.p20 = B ∧ ‖X - CrossZero.X_B B‖ < ε ∧ CrossZero.Realizes X (CrossZero.boundary B) m ε
+def CrossZero.FixedBases : Prop :=
+∃ r > 0,
+  ∀ (B : ℝ), |B| < r → CrossZero.cyclicity B = ↑(CrossZero.fixedCount B) ∧ CrossZero.SharpAt B (CrossZero.fixedCount B)
+def CrossZero.Theorem1 : Prop :=
+CrossZero.UniformUpper ∧ CrossZero.SharpAt 0 3 ∧ CrossZero.FixedBases
+CrossZero.theorem1 : CrossZero.Theorem1
+CrossZero.theorem1_sequence :
+  (∃ ρ > 0, ∃ η > 0, ∀ (X : CrossZero.QuadField), ‖X - CrossZero.X_B 0‖ < η → CrossZero.N X CrossZero.H ρ ≤ 3) ∧
+    (∃ X,
+        (∀ (j : ℕ), (X j).p20 = 0) ∧
+          Filter.Tendsto X Filter.atTop (nhds (CrossZero.X_B 0)) ∧
+            ∀ ε > 0, ∀ᶠ (j : ℕ) in Filter.atTop, CrossZero.Realizes (X j) CrossZero.H 3 ε) ∧
+      ∃ r > 0,
+        ∀ (B : ℝ),
+          |B| < r →
+            (CrossZero.cyclicity B = if B < 0 then 2 else 3) ∧
+              ∃ X,
+                (∀ (j : ℕ), (X j).p20 = B) ∧
+                  Filter.Tendsto X Filter.atTop (nhds (CrossZero.X_B B)) ∧
+                    ∀ ε > 0,
+                      ∀ᶠ (j : ℕ) in Filter.atTop,
+                        CrossZero.Realizes (X j) (CrossZero.boundary B) (if B < 0 then 2 else 3) ε
+CrossZero.theorem1_orbits :
+  CrossZero.UniformUpper ∧
+    ∃ r > 0,
+      ∀ (B : ℝ),
+        |B| < r →
+          CrossZero.cyclicity B = ↑(CrossZero.fixedCount B) ∧
+            ∃ ρ > 0,
+              ∃ η > 0,
+                (∀ (Y : CrossZero.QuadField),
+                    ‖Y - CrossZero.X_B B‖ < η → CrossZero.N Y (CrossZero.boundary B) ρ ≤ ↑(CrossZero.fixedCount B)) ∧
+                  ∃ X γ,
+                    Filter.Tendsto X Filter.atTop (nhds (CrossZero.X_B B)) ∧
+                      (∀ (j : ℕ),
+                          (X j).p20 = B ∧
+                            ‖X j - CrossZero.X_B B‖ < η ∧
+                              CrossZero.CompleteList (X j) (CrossZero.boundary B) ρ (CrossZero.fixedCount B) (γ j)) ∧
+                        Filter.Tendsto (fun j => CrossZero.maxDistance (CrossZero.boundary B) (γ j) ⋯) Filter.atTop
+                          (nhds 0)
+def CrossZero.q₀ : ℝ → ℝ :=
+fun k => 2 / (1 + √(1 + 4 * k))
+def CrossZero.Bstar : ℝ → ℝ :=
+fun k => (1 - CrossZero.q₀ k) / (2 - CrossZero.q₀ k)
+def CrossZero.kInf : ℝ → ℝ → ℝ :=
+fun B α => B * (1 + B) * α ^ 2 / ((1 - B) * (1 + 2 * B) ^ 2)
+def CrossZero.bound : ℝ → ℝ → ℝ → ℕ :=
+fun B k α =>
+  if α ≠ 0 ∧ k < 0 ∧ CrossZero.Bstar k < B then 3
+  else
+    if α ≠ 0 ∧ 0 < B ∧ 0 ≤ k ∧ k < CrossZero.kInf B α then 3
+    else if α ≠ 0 ∧ B ≠ CrossZero.Bstar k then 2 else if α = 0 ∧ k < 0 ∧ CrossZero.Bstar k < B then 2 else 1
+def CrossZero.Params.field : CrossZero.Params → CrossZero.QuadField :=
+fun p => CrossZero.Y p.B p.k p.α p.b p.δ
+def CrossZero.Params.norm₂ : CrossZero.Params → ℝ :=
+fun p => √(p.B ^ 2 + p.k ^ 2 + p.α ^ 2 + p.b ^ 2 + p.δ ^ 2)
+def CrossZero.Params.n : CrossZero.Params → ℕ :=
+fun p => CrossZero.bound p.B p.k p.α
+def CrossZero.ProjectionUpper : Prop :=
+∃ ρ > 0,
+  ∃ η > 0,
+    ∀ (B k α b δ : ℝ),
+      √(B ^ 2 + k ^ 2 + α ^ 2 + b ^ 2 + δ ^ 2) < η →
+        CrossZero.N (CrossZero.Y B k α b δ) CrossZero.H ρ ≤ ↑(CrossZero.bound B k α)
+def CrossZero.ProjectionSharp : Prop :=
+∀ (B k α : ℕ → ℝ),
+  Filter.Tendsto B Filter.atTop (nhds 0) →
+    Filter.Tendsto k Filter.atTop (nhds 0) →
+      Filter.Tendsto α Filter.atTop (nhds 0) →
+        ∃ b δ,
+          Filter.Tendsto b Filter.atTop (nhds 0) ∧
+            Filter.Tendsto δ Filter.atTop (nhds 0) ∧
+              ∀ ε > 0,
+                ∀ᶠ (j : ℕ) in Filter.atTop,
+                  CrossZero.Realizes (CrossZero.Y (B j) (k j) (α j) (b j) (δ j)) CrossZero.H
+                    (CrossZero.bound (B j) (k j) (α j)) ε
+def CrossZero.Theorem2 : Prop :=
+CrossZero.ProjectionUpper ∧ CrossZero.ProjectionSharp
+CrossZero.theorem2 : CrossZero.Theorem2
+CrossZero.theorem2_orbits :
+  ∃ ρ > 0,
+    ∃ η > 0,
+      (∀ (p : CrossZero.Params), p.norm₂ < η → CrossZero.N p.field CrossZero.H ρ ≤ ↑p.n) ∧
+        ∀ (B k α : ℕ → ℝ),
+          Filter.Tendsto B Filter.atTop (nhds 0) →
+            Filter.Tendsto k Filter.atTop (nhds 0) →
+              Filter.Tendsto α Filter.atTop (nhds 0) →
+                ∃ b δ,
+                  Filter.Tendsto b Filter.atTop (nhds 0) ∧
+                    Filter.Tendsto δ Filter.atTop (nhds 0) ∧
+                      Filter.Tendsto (fun j => CrossZero.Y (B j) (k j) (α j) (b j) (δ j)) Filter.atTop
+                          (nhds (CrossZero.X_B 0)) ∧
+                        CrossZero.ListedSequence (fun j => CrossZero.Y (B j) (k j) (α j) (b j) (δ j)) CrossZero.H ρ
+                          (fun j => CrossZero.bound (B j) (k j) (α j)) ⋯
+def CrossZero.Qmax : CrossZero.Orbit → ℝ :=
+fun Γ => sSup (CrossZero.q '' Γ)
+def CrossZero.Segment : CrossZero.QuadField → (ℝ → CrossZero.Plane) → ℝ → Prop :=
+fun X γ T => ∀ t ∈ Set.Icc 0 T, HasDerivAt γ (X.eval (γ t)) t
+def CrossZero.FirstHit : CrossZero.QuadField →
+  CrossZero.Plane → (CrossZero.Plane → Prop) → ℝ → CrossZero.Plane → Prop :=
+fun X z S T w => 0 < T ∧ S w ∧ ∃ γ, CrossZero.Segment X γ T ∧ γ 0 = z ∧ γ T = w ∧ ∀ t ∈ Set.Ioo 0 T, ¬S (γ t)
+def CrossZero.Bottom : CrossZero.Plane → Prop :=
+fun z => z.1 = 0 ∧ CrossZero.q z < 1 / 2
+def CrossZero.Surrounds : CrossZero.Orbit → CrossZero.Plane → Prop :=
+fun Γ z => z ∉ Γ ∧ Bornology.IsBounded (connectedComponentIn Γᶜ z)
+def CrossZero.Transition.line : ℝ → ℝ → ℝ → ℝ → ℝ → CrossZero.Params :=
+fun k α b δ B => (B, k, α, b, δ)
+def CrossZero.Transition.μ : ℝ :=
+11 / 10
+def CrossZero.Transition.sweep : ℝ → ℝ → ℝ → CrossZero.Params :=
+fun h δ => CrossZero.Transition.line (-h ^ 2) h (-CrossZero.Transition.μ * h) δ
+def CrossZero.Transition.UpperSaddle : CrossZero.QuadField → CrossZero.Plane → Prop :=
+fun X z =>
+  4 < CrossZero.q z ∧
+    X.eval z = 0 ∧ (X.jacobian z).det < 0 ∧ ∀ (w : CrossZero.Plane), 4 ≤ CrossZero.q w → X.eval w = 0 → w = z
+def CrossZero.Transition.Homoclinic : CrossZero.QuadField → CrossZero.Plane → CrossZero.Orbit → Prop :=
+fun X z S =>
+  CrossZero.Transition.UpperSaddle X z ∧
+    ∃ γ,
+      (∀ (t : ℝ), HasDerivAt γ (X.eval (γ t)) t) ∧
+        CrossZero.Bottom (γ 0) ∧
+          Filter.Tendsto γ Filter.atBot (nhds z) ∧
+            Filter.Tendsto γ Filter.atTop (nhds z) ∧ Function.Injective γ ∧ z ∉ Set.range γ ∧ S = insert z (Set.range γ)
+def CrossZero.Transition.NearSet : CrossZero.Orbit → CrossZero.Orbit → ℝ → Prop :=
+fun S T ε => ∀ z ∈ S, ∃ w ∈ T, dist (CrossZero.poincareEmbed z) (CrossZero.poincareEmbed w) < ε
+def CrossZero.Transition.Mutual : CrossZero.Orbit → CrossZero.Orbit → ℝ → Prop :=
+fun S T ε => CrossZero.Transition.NearSet S T ε ∧ CrossZero.Transition.NearSet T S ε
+def CrossZero.Transition.Converges.{u_1} : {ι : Type u_1} → (ι → CrossZero.Orbit) → Filter ι → CrossZero.Orbit → Prop :=
+fun {ι} f F T => ∀ ε > 0, ∀ᶠ (i : ι) in F, CrossZero.Transition.Mutual (f i) T ε
+def CrossZero.Transition.Approaches : (ℝ → CrossZero.Orbit) → Filter ℝ → CrossZero.Orbit → Prop :=
+fun Γ F C => Filter.Tendsto (fun g => CrossZero.cycleHausdorffDist (Γ g) (CrossZero.poincareEmbed '' C)) F (nhds 0)
+structure CrossZero.Transition.Tracks (f : ℝ → CrossZero.Params) (Γ : ℝ → CrossZero.Orbit) (S : Set ℝ) : Prop
+number of parameters: 3
+fields:
+  CrossZero.Transition.Tracks.simple : ∀ g ∈ S,
+      CrossZero.IsLimitCycle (f g).field (Γ g) ∧ CrossZero.IsHyperbolic (f g).field (Γ g)
+  CrossZero.Transition.Tracks.smooth : ContDiffOn ℝ (↑⊤) (fun g => CrossZero.Qmax (Γ g)) S
+  CrossZero.Transition.Tracks.images : ∀ g ∈ S, CrossZero.Transition.Approaches Γ (nhdsWithin g S) (Γ g)
+constructor:
+  CrossZero.Transition.Tracks.mk {f : ℝ → CrossZero.Params} {Γ : ℝ → CrossZero.Orbit} {S : Set ℝ}
+    (simple : ∀ g ∈ S, CrossZero.IsLimitCycle (f g).field (Γ g) ∧ CrossZero.IsHyperbolic (f g).field (Γ g))
+    (smooth : ContDiffOn ℝ (↑⊤) (fun g => CrossZero.Qmax (Γ g)) S)
+    (images : ∀ g ∈ S, CrossZero.Transition.Approaches Γ (nhdsWithin g S) (Γ g)) : CrossZero.Transition.Tracks f Γ S
+def CrossZero.Transition.Nondegenerate : (ℝ → CrossZero.Params) → ℝ → CrossZero.Orbit → Prop :=
+fun F B Γ =>
+  CrossZero.IsLimitCycle (F B).field Γ ∧
+    CrossZero.limitCycleMultiplicity (F B).field Γ = 2 ∧
+      ∃ q,
+        CrossZero.bottomPt q ∈ Γ ∧
+          0 < ((F B).field.eval (CrossZero.bottomPt q)).1 ∧
+            ∃ D τ,
+              ContDiffAt ℝ (↑⊤) D (B, q) ∧
+                ContDiffAt ℝ (↑⊤) τ (B, q) ∧
+                  (∀ᶠ (z : ℝ × ℝ) in nhds (B, q),
+                      CrossZero.Bottom (CrossZero.bottomPt z.2) ∧
+                        CrossZero.FirstHit (F z.1).field (CrossZero.bottomPt z.2) CrossZero.Bottom (τ z)
+                          (CrossZero.bottomPt (z.2 + D z))) ∧
+                    D (B, q) = 0 ∧
+                      deriv (fun t => D (B, t)) q = 0 ∧
+                        deriv (deriv fun t => D (B, t)) q ≠ 0 ∧ deriv (fun t => D (t, q)) B < 0
+def CrossZero.Transition.Listed.{u_1} : {X : Type u_1} → ℝ → ℝ → ℝ → X → X → X → X → X → Prop :=
+fun {X} i j g l m u d Γ => Γ = l ∨ g < j ∧ Γ = m ∨ g ∈ Set.Ioo i j ∧ Γ = u ∨ g = j ∧ Γ = d
+structure CrossZero.Transition.Diagram (F : ℝ → CrossZero.Params) (ρ ξ e i j : ℝ) (L M U : ℝ → CrossZero.Orbit)
+  (D : CrossZero.Orbit) : Prop
+number of parameters: 10
+fields:
+  CrossZero.Transition.Diagram.birth : i ∈ Set.Ioo (-e) 0
+  CrossZero.Transition.Diagram.fold : j ∈ Set.Ioo 0 e
+  CrossZero.Transition.Diagram.inner : CrossZero.Transition.Tracks F L (Set.Icc (-e) e)
+  CrossZero.Transition.Diagram.middle : CrossZero.Transition.Tracks F M (Set.Ico (-e) j)
+  CrossZero.Transition.Diagram.outer : CrossZero.Transition.Tracks F U (Set.Ioo i j)
+  CrossZero.Transition.Diagram.first : ∀ g ∈ Set.Ico (-e) j, CrossZero.Qmax (L g) < CrossZero.Qmax (M g)
+  CrossZero.Transition.Diagram.next : ∀ g ∈ Set.Ioo i j, CrossZero.Qmax (M g) < CrossZero.Qmax (U g)
+  CrossZero.Transition.Diagram.last : CrossZero.Qmax (L j) < CrossZero.Qmax D
+  CrossZero.Transition.Diagram.coalesce : CrossZero.Transition.Approaches M (nhdsWithin j (Set.Iio j)) D ∧
+      CrossZero.Transition.Approaches U (nhdsWithin j (Set.Iio j)) D
+  CrossZero.Transition.Diagram.contact : CrossZero.Transition.Nondegenerate F j D
+  CrossZero.Transition.Diagram.exactly : ∀ (g : ℝ),
+      |g| ≤ e →
+        ∀ (Γ : Set (ℝ × ℝ)),
+          CrossZero.IsPeriodicOrbit (F g).field Γ ∧ CrossZero.InTube CrossZero.H ρ Γ ↔
+            CrossZero.Transition.Listed i j g (L g) (M g) (U g) D Γ
+  CrossZero.Transition.Diagram.near : ∀ (g : ℝ),
+      |g| ≤ e →
+        ∀ (Γ : Set (ℝ × ℝ)),
+          CrossZero.IsPeriodicOrbit (F g).field Γ →
+            CrossZero.InTube CrossZero.H ρ Γ → CrossZero.cycleHausdorffDist Γ CrossZero.H < ξ
+constructor:
+  CrossZero.Transition.Diagram.mk {F : ℝ → CrossZero.Params} {ρ ξ e i j : ℝ} {L M U : ℝ → CrossZero.Orbit}
+    {D : CrossZero.Orbit} (birth : i ∈ Set.Ioo (-e) 0) (fold : j ∈ Set.Ioo 0 e)
+    (inner : CrossZero.Transition.Tracks F L (Set.Icc (-e) e))
+    (middle : CrossZero.Transition.Tracks F M (Set.Ico (-e) j)) (outer : CrossZero.Transition.Tracks F U (Set.Ioo i j))
+    (first : ∀ g ∈ Set.Ico (-e) j, CrossZero.Qmax (L g) < CrossZero.Qmax (M g))
+    (next : ∀ g ∈ Set.Ioo i j, CrossZero.Qmax (M g) < CrossZero.Qmax (U g))
+    (last : CrossZero.Qmax (L j) < CrossZero.Qmax D)
+    (coalesce :
+      CrossZero.Transition.Approaches M (nhdsWithin j (Set.Iio j)) D ∧
+        CrossZero.Transition.Approaches U (nhdsWithin j (Set.Iio j)) D)
+    (contact : CrossZero.Transition.Nondegenerate F j D)
+    (exactly :
+      ∀ (g : ℝ),
+        |g| ≤ e →
+          ∀ (Γ : Set (ℝ × ℝ)),
+            CrossZero.IsPeriodicOrbit (F g).field Γ ∧ CrossZero.InTube CrossZero.H ρ Γ ↔
+              CrossZero.Transition.Listed i j g (L g) (M g) (U g) D Γ)
+    (near :
+      ∀ (g : ℝ),
+        |g| ≤ e →
+          ∀ (Γ : Set (ℝ × ℝ)),
+            CrossZero.IsPeriodicOrbit (F g).field Γ →
+              CrossZero.InTube CrossZero.H ρ Γ → CrossZero.cycleHausdorffDist Γ CrossZero.H < ξ) :
+    CrossZero.Transition.Diagram F ρ ξ e i j L M U D
+structure CrossZero.Transition.Scenario (F : ℝ → CrossZero.Params) (ρ ξ e i j : ℝ) (L M U : ℝ → CrossZero.Orbit)
+  (D S : CrossZero.Orbit) (z : CrossZero.Plane) : Prop
+number of parameters: 12
+parents:
+  CrossZero.Transition.Scenario.toDiagram : CrossZero.Transition.Diagram F ρ ξ e i j L M U D
+fields:
+  CrossZero.Transition.Diagram.birth : i ∈ Set.Ioo (-e) 0
+  CrossZero.Transition.Diagram.fold : j ∈ Set.Ioo 0 e
+  CrossZero.Transition.Diagram.inner : CrossZero.Transition.Tracks F L (Set.Icc (-e) e)
+  CrossZero.Transition.Diagram.middle : CrossZero.Transition.Tracks F M (Set.Ico (-e) j)
+  CrossZero.Transition.Diagram.outer : CrossZero.Transition.Tracks F U (Set.Ioo i j)
+  CrossZero.Transition.Diagram.first : ∀ g ∈ Set.Ico (-e) j, CrossZero.Qmax (L g) < CrossZero.Qmax (M g)
+  CrossZero.Transition.Diagram.next : ∀ g ∈ Set.Ioo i j, CrossZero.Qmax (M g) < CrossZero.Qmax (U g)
+  CrossZero.Transition.Diagram.last : CrossZero.Qmax (L j) < CrossZero.Qmax D
+  CrossZero.Transition.Diagram.coalesce : CrossZero.Transition.Approaches M (nhdsWithin j (Set.Iio j)) D ∧
+      CrossZero.Transition.Approaches U (nhdsWithin j (Set.Iio j)) D
+  CrossZero.Transition.Diagram.contact : CrossZero.Transition.Nondegenerate F j D
+  CrossZero.Transition.Diagram.exactly : ∀ (g : ℝ),
+      |g| ≤ e →
+        ∀ (Γ : Set (ℝ × ℝ)),
+          CrossZero.IsPeriodicOrbit (F g).field Γ ∧ CrossZero.InTube CrossZero.H ρ Γ ↔
+            CrossZero.Transition.Listed i j g (L g) (M g) (U g) D Γ
+  CrossZero.Transition.Diagram.near : ∀ (g : ℝ),
+      |g| ≤ e →
+        ∀ (Γ : Set (ℝ × ℝ)),
+          CrossZero.IsPeriodicOrbit (F g).field Γ →
+            CrossZero.InTube CrossZero.H ρ Γ → CrossZero.cycleHausdorffDist Γ CrossZero.H < ξ
+  CrossZero.Transition.Scenario.loop : CrossZero.Transition.Homoclinic (F i).field z S
+  CrossZero.Transition.Scenario.compact : IsCompact S
+  CrossZero.Transition.Scenario.excluded : ¬CrossZero.IsPeriodicOrbit (F i).field S
+  CrossZero.Transition.Scenario.included : CrossZero.InTube CrossZero.H ρ S
+  CrossZero.Transition.Scenario.loop_near : CrossZero.cycleHausdorffDist S CrossZero.H ≤ ξ
+  CrossZero.Transition.Scenario.birth_limit : CrossZero.Transition.Approaches U (nhdsWithin i (Set.Ioi i)) S
+  CrossZero.Transition.Scenario.birth_both : CrossZero.Transition.Converges U (nhdsWithin i (Set.Ioi i)) S
+constructor:
+  CrossZero.Transition.Scenario.mk {F : ℝ → CrossZero.Params} {ρ ξ e i j : ℝ} {L M U : ℝ → CrossZero.Orbit}
+    {D S : CrossZero.Orbit} {z : CrossZero.Plane} (toDiagram : CrossZero.Transition.Diagram F ρ ξ e i j L M U D)
+    (loop : CrossZero.Transition.Homoclinic (F i).field z S) (compact : IsCompact S)
+    (excluded : ¬CrossZero.IsPeriodicOrbit (F i).field S) (included : CrossZero.InTube CrossZero.H ρ S)
+    (loop_near : CrossZero.cycleHausdorffDist S CrossZero.H ≤ ξ)
+    (birth_limit : CrossZero.Transition.Approaches U (nhdsWithin i (Set.Ioi i)) S)
+    (birth_both : CrossZero.Transition.Converges U (nhdsWithin i (Set.Ioi i)) S) :
+    CrossZero.Transition.Scenario F ρ ξ e i j L M U D S z
+field notation resolution order:
+  CrossZero.Transition.Scenario, CrossZero.Transition.Diagram
+def CrossZero.Transition.Encloses : CrossZero.Orbit → CrossZero.Orbit → Prop :=
+fun Λ Γ => ∀ z ∈ Γ, CrossZero.Surrounds Λ z
+structure CrossZero.Transition.Arrangement (e i j : ℝ) (L M U : ℝ → CrossZero.Orbit) (D S : CrossZero.Orbit) : Prop
+number of parameters: 8
+fields:
+  CrossZero.Transition.Arrangement.first : ∀ B ∈ Set.Ico (-e) j, CrossZero.Transition.Encloses (M B) (L B)
+  CrossZero.Transition.Arrangement.next : ∀ B ∈ Set.Ioo i j,
+      CrossZero.Transition.Encloses (U B) (M B) ∧ CrossZero.Transition.Encloses (U B) (L B)
+  CrossZero.Transition.Arrangement.birth : CrossZero.Transition.Encloses S (M i) ∧ CrossZero.Transition.Encloses S (L i)
+  CrossZero.Transition.Arrangement.fold : CrossZero.Transition.Encloses D (L j)
+constructor:
+  CrossZero.Transition.Arrangement.mk {e i j : ℝ} {L M U : ℝ → CrossZero.Orbit} {D S : CrossZero.Orbit}
+    (first : ∀ B ∈ Set.Ico (-e) j, CrossZero.Transition.Encloses (M B) (L B))
+    (next : ∀ B ∈ Set.Ioo i j, CrossZero.Transition.Encloses (U B) (M B) ∧ CrossZero.Transition.Encloses (U B) (L B))
+    (birth : CrossZero.Transition.Encloses S (M i) ∧ CrossZero.Transition.Encloses S (L i))
+    (fold : CrossZero.Transition.Encloses D (L j)) : CrossZero.Transition.Arrangement e i j L M U D S
+def CrossZero.Transition.Physical : ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → Prop :=
+fun ρ ξ h δ e i j =>
+  (∀ (B : ℝ),
+      CrossZero.Y B (-h ^ 2) h (-(11 / 10) * h) δ - CrossZero.X_B B =
+        CrossZero.Y 0 (-h ^ 2) h (-(11 / 10) * h) δ - CrossZero.X_B 0) ∧
+    ∃ L M U D S z,
+      CrossZero.Transition.Scenario (CrossZero.Transition.sweep h δ) ρ ξ e i j L M U D S z ∧
+        CrossZero.Transition.Arrangement e i j L M U D S ∧
+          (∀ B ∈ Set.Icc (-e) i, CrossZero.N (CrossZero.Transition.sweep h δ B).field CrossZero.H ρ = 2) ∧
+            (∀ B ∈ Set.Ioo i j, CrossZero.N (CrossZero.Transition.sweep h δ B).field CrossZero.H ρ = 3) ∧
+              CrossZero.N (CrossZero.Transition.sweep h δ j).field CrossZero.H ρ = 3 ∧
+                ∀ B ∈ Set.Ioc j e, CrossZero.N (CrossZero.Transition.sweep h δ B).field CrossZero.H ρ = 1
+def CrossZero.Theorem3 : Prop :=
+∃ ρ > 0,
+  ∃ k α b δ e i j ξ,
+    Filter.Tendsto (fun n => (k n, α n, b n, δ n)) Filter.atTop (nhds 0) ∧
+      Filter.Tendsto e Filter.atTop (nhds 0) ∧
+        Filter.Tendsto i Filter.atTop (nhds 0) ∧
+          Filter.Tendsto j Filter.atTop (nhds 0) ∧
+            Filter.Tendsto ξ Filter.atTop (nhds 0) ∧
+              ∀ (n : ℕ),
+                k n < 0 ∧
+                  0 < ξ n ∧
+                    (∀ (B : ℝ),
+                        CrossZero.Y B (k n) (α n) (b n) (δ n) - CrossZero.X_B B =
+                          CrossZero.Y 0 (k n) (α n) (b n) (δ n) - CrossZero.X_B 0) ∧
+                      ∃ L M U D S z,
+                        CrossZero.Transition.Scenario (CrossZero.Transition.line (k n) (α n) (b n) (δ n)) ρ (ξ n) (e n)
+                            (i n) (j n) L M U D S z ∧
+                          (∀ B ∈ Set.Icc (-e n) (i n),
+                              CrossZero.N (CrossZero.Y B (k n) (α n) (b n) (δ n)) CrossZero.H ρ = 2) ∧
+                            (∀ B ∈ Set.Ioo (i n) (j n),
+                                CrossZero.N (CrossZero.Y B (k n) (α n) (b n) (δ n)) CrossZero.H ρ = 3) ∧
+                              CrossZero.N (CrossZero.Y (j n) (k n) (α n) (b n) (δ n)) CrossZero.H ρ = 3 ∧
+                                ∀ B ∈ Set.Ioc (j n) (e n),
+                                  CrossZero.N (CrossZero.Y B (k n) (α n) (b n) (δ n)) CrossZero.H ρ = 1
+CrossZero.theorem3 : CrossZero.Theorem3
+CrossZero.theorem3_path :
+  ∃ ρ > 0,
+    ∃ a ∈ Set.Ioc 0 (1 / 16),
+      ∃ C > 0,
+        ∀ ξ ∈ Set.Ioo 0 ρ,
+          ∀ᶠ (h : ℝ) in nhdsWithin 0 (Set.Ioi 0),
+            ∃ δ ∈ Set.Ioo 0 (C * h ^ 2), ∃ i j, CrossZero.Transition.Physical ρ ξ h δ (h ^ 2 * a) i j
+CrossZero.theorem3_orbits :
+  ∃ ρ > 0,
+    ∃ a ∈ Set.Ioc 0 (1 / 16),
+      ∃ C > 0,
+        ∃ δ i j ξ,
+          Filter.Tendsto (fun h => (-h ^ 2, h, -(11 / 10) * h, δ h)) (nhdsWithin 0 (Set.Ioi 0)) (nhds 0) ∧
+            Filter.Tendsto i (nhdsWithin 0 (Set.Ioi 0)) (nhds 0) ∧
+              Filter.Tendsto j (nhdsWithin 0 (Set.Ioi 0)) (nhds 0) ∧
+                Filter.Tendsto ξ (nhdsWithin 0 (Set.Ioi 0)) (nhds 0) ∧
+                  ∀ᶠ (h : ℝ) in nhdsWithin 0 (Set.Ioi 0),
+                    δ h ∈ Set.Ioo 0 (C * h ^ 2) ∧
+                      ξ h ∈ Set.Ioo 0 ρ ∧ CrossZero.Transition.Physical ρ (ξ h) h (δ h) (h ^ 2 * a) (i h) (j h)
+CrossZero.Transition.Nondegenerate.returns {Γ : CrossZero.Orbit} {F : ℝ → CrossZero.Params} {B : ℝ}
+  (h : CrossZero.Transition.Nondegenerate F B Γ) : CrossZero.ReturnOrder (F B).field Γ 2
+CrossZero.Transition.Diagram.returns {F : ℝ → CrossZero.Params} {L M U : ℝ → CrossZero.Orbit} {D : CrossZero.Orbit}
+  {ρ ξ e i j : ℝ} (d : CrossZero.Transition.Diagram F ρ ξ e i j L M U D) :
+  (∀ B ∈ Set.Icc (-e) e, CrossZero.ReturnOrder (F B).field (L B) 1) ∧
+    (∀ B ∈ Set.Ico (-e) j, CrossZero.ReturnOrder (F B).field (M B) 1) ∧
+      (∀ B ∈ Set.Ioo i j, CrossZero.ReturnOrder (F B).field (U B) 1) ∧ CrossZero.ReturnOrder (F j).field D 2
+structure CrossZero.Distance.Family.{u_1} {ι : Type u_1} (F : Filter ι) (D : ι → ℝ) (Y : ι → CrossZero.QuadField)
+  (Γ : ι → Fin 3 → CrossZero.Orbit) : Prop
+number of parameters: 5
+fields:
+  CrossZero.Distance.Family.positive : ∀ᶠ (i : ι) in F, 0 < D i
+  CrossZero.Distance.Family.small : Filter.Tendsto D F (nhds 0)
+  CrossZero.Distance.Family.field : Filter.Tendsto Y F (nhds (CrossZero.X_B 0))
+  CrossZero.Distance.Family.cycles : ∀ᶠ (i : ι) in F,
+      Function.Injective (Γ i) ∧ ∀ (j : Fin 3), CrossZero.IsLimitCycle (Y i) (Γ i j)
+  CrossZero.Distance.Family.near : ∀ ε > 0,
+      ∀ᶠ (i : ι) in F, ∀ (j : Fin 3), CrossZero.cycleHausdorffDist (Γ i j) CrossZero.H < ε
+constructor:
+  CrossZero.Distance.Family.mk.{u_1} {ι : Type u_1} {F : Filter ι} {D : ι → ℝ} {Y : ι → CrossZero.QuadField}
+    {Γ : ι → Fin 3 → CrossZero.Orbit} (positive : ∀ᶠ (i : ι) in F, 0 < D i) (small : Filter.Tendsto D F (nhds 0))
+    (field : Filter.Tendsto Y F (nhds (CrossZero.X_B 0)))
+    (cycles : ∀ᶠ (i : ι) in F, Function.Injective (Γ i) ∧ ∀ (j : Fin 3), CrossZero.IsLimitCycle (Y i) (Γ i j))
+    (near : ∀ ε > 0, ∀ᶠ (i : ι) in F, ∀ (j : Fin 3), CrossZero.cycleHausdorffDist (Γ i j) CrossZero.H < ε) :
+    CrossZero.Distance.Family F D Y Γ
+def CrossZero.Distance.coeffDist : ℝ → CrossZero.QuadField → ℝ :=
+fun d Y => ‖Y - CrossZero.X_B (-d)‖
+def CrossZero.Distance.setDist : ℝ → (Fin 3 → CrossZero.Orbit) → ℝ :=
+fun d γ =>
+  Finset.univ.sup' CrossZero.Distance.setDist._proof_1 fun j => CrossZero.cycleHausdorffDist (γ j) (CrossZero.chain d)
+def CrossZero.Distance.trade : ℝ → ℝ :=
+fun r => 1 - √((1 + √(2 * r ^ 2 - 1)) / 2)
+def CrossZero.Distance.Attains : ℝ → Prop :=
+fun r =>
+  ∃ Y Γ,
+    CrossZero.Distance.Family (nhdsWithin 0 (Set.Ioi 0)) id Y Γ ∧
+      (∀ᶠ (d : ℝ) in nhdsWithin 0 (Set.Ioi 0), ∀ (j : Fin 3), CrossZero.IsHyperbolic (Y d) (Γ d j)) ∧
+        Filter.Tendsto (fun d => CrossZero.Distance.coeffDist d (Y d) / d) (nhdsWithin 0 (Set.Ioi 0)) (nhds r) ∧
+          Filter.Tendsto (fun d => CrossZero.Distance.setDist d (Γ d) / √d) (nhdsWithin 0 (Set.Ioi 0))
+              (nhds (CrossZero.Distance.trade r)) ∧
+            (r = 1 →
+              Filter.Tendsto (fun d => CrossZero.Distance.setDist d (Γ d) / d) (nhdsWithin 0 (Set.Ioi 0)) (nhds 1))
+def CrossZero.Theorem4.{u} : Prop :=
+(∀ {ι : Type u} {F : Filter ι} {D : ι → ℝ} {Y : ι → CrossZero.QuadField} {Γ : ι → Fin 3 → CrossZero.Orbit},
+    CrossZero.Distance.Family F D Y Γ →
+      ↑(1 / √2) ≤ Filter.liminf (fun i => ↑(CrossZero.Distance.coeffDist (D i) (Y i) / D i)) F ∧
+        1 ≤ Filter.liminf (fun i => ↑(CrossZero.Distance.setDist (D i) (Γ i) / D i)) F ∧
+          ∀ r ∈ Set.Icc (1 / √2) 1,
+            Filter.Tendsto (fun i => CrossZero.Distance.coeffDist (D i) (Y i) / D i) F (nhds r) →
+              ↑(CrossZero.Distance.trade r) ≤
+                Filter.liminf (fun i => ↑(CrossZero.Distance.setDist (D i) (Γ i) / √(D i))) F) ∧
+  ∀ r ∈ Set.Icc (1 / √2) 1, CrossZero.Distance.Attains r
+CrossZero.theorem4.{u_1} : CrossZero.Theorem4
+CrossZero.theorem4_orbits.{u_1} :
+  ∃ ρ > 0,
+    ∀ {ι : Type u_1} {F : Filter ι} {D : ι → ℝ} {Y : ι → CrossZero.QuadField} {Γ : ι → Fin 3 → CrossZero.Orbit},
+      CrossZero.Distance.Family F D Y Γ → ∀ᶠ (i : ι) in F, CrossZero.CompleteList (Y i) CrossZero.H ρ 3 (Γ i)
+def CrossZero.upperTurn : ℝ → ℝ → CrossZero.Plane :=
+fun δ Q => (-δ / Q, Q - 1)
+def CrossZero.Reaches : CrossZero.QuadField → CrossZero.Plane → (CrossZero.Plane → Prop) → Prop :=
+fun X z S => ∃ u, CrossZero.FirstHit X z S u.1 u.2
+def CrossZero.hit : CrossZero.QuadField → CrossZero.Plane → (CrossZero.Plane → Prop) → ℝ × CrossZero.Plane :=
+fun X z S => if h : CrossZero.Reaches X z S then Exists.choose h else 0
+def CrossZero.Params.shot : CrossZero.Params → ℝ → ℝ → ℝ × CrossZero.Plane :=
+fun p σ Q => CrossZero.hit (σ • p.field) (CrossZero.upperTurn p.δ Q) CrossZero.Bottom
+def CrossZero.Params.arrival : CrossZero.Params → ℝ → ℝ → ℝ :=
+fun p σ Q => CrossZero.q (p.shot σ Q).2
+def CrossZero.Params.FL : CrossZero.Params → ℝ → ℝ :=
+fun p => p.arrival 1
+def CrossZero.Params.FR : CrossZero.Params → ℝ → ℝ :=
+fun p => p.arrival (-1)
+def CrossZero.Params.regular : CrossZero.Params → ℝ → Prop :=
+fun p Q => 0 < Q ∧ p.Gq Q < 0
+def CrossZero.Params.passes : CrossZero.Params → ℝ → Prop :=
+fun p Q =>
+  CrossZero.Reaches p.field (CrossZero.upperTurn p.δ Q) CrossZero.Bottom ∧
+    CrossZero.Reaches (-1 • p.field) (CrossZero.upperTurn p.δ Q) CrossZero.Bottom
+def CrossZero.Params.f : CrossZero.Params → ℝ → ℝ :=
+fun p Q => p.FL Q - p.FR Q
+def CrossZero.Params.D : CrossZero.Params → ℝ → ℝ → ℝ :=
+fun p d Q => d * Real.log (deriv p.FL Q / deriv p.FR Q)
+def CrossZero.Params.openTurn : CrossZero.Params → ℝ → Prop :=
+fun p Q => p.regular Q ∧ p.transShot 1 Q ∧ p.transShot (-1) Q
+def CrossZero.Mixed.chosen : CrossZero.Mixed.Space → ℝ → ℝ → CrossZero.Params :=
+fun x b δ => (x.1, x.2.1, x.2.2, b, δ)
+def CrossZero.Cusp.Triple : CrossZero.Params → ℝ → Prop :=
+fun p Q => p.openTurn Q ∧ p.f Q = 0 ∧ p.D 1 Q = 0 ∧ deriv (p.D 1) Q = 0
+def CrossZero.Cusp.Solves : CrossZero.Mixed.Space → CrossZero.Mixed.Space → Prop :=
+fun x y => CrossZero.Cusp.Triple (CrossZero.Mixed.chosen x y.1 y.2.1) y.2.2
+def CrossZero.Cusp.InRange : ℝ → ℝ → CrossZero.Mixed.Space → CrossZero.Mixed.Space → Prop :=
+fun ε M x y => ‖CrossZero.Mixed.chosen x y.1 y.2.1‖ < ε ∧ M < y.2.2 ∧ CrossZero.Cusp.Solves x y
+def CrossZero.Cusp.Nearby : CrossZero.Mixed.Space → CrossZero.Mixed.Space → Prop :=
+fun x y =>
+  ∀ η > 0,
+    ∃ b δ,
+      dist (b, δ) (y.1, y.2.1) < η ∧
+        CrossZero.Realizes (CrossZero.Mixed.chosen x b δ).field
+          (CrossZero.poincareEmbed '' (CrossZero.Mixed.chosen x y.1 y.2.1).rootOrbit y.2.2) 3 η
+def CrossZero.Cusp.Cycle : CrossZero.Mixed.Space → CrossZero.Mixed.Space → Prop :=
+fun x y =>
+  have p := CrossZero.Mixed.chosen x y.1 y.2.1;
+  have Q := y.2.2;
+  have Γ := p.rootOrbit Q;
+  CrossZero.IsLimitCycle p.field Γ ∧
+    CrossZero.limitCycleMultiplicity p.field Γ = 3 ∧ CrossZero.Qmax Γ = Q ∧ CrossZero.Cusp.Nearby x y
+def CrossZero.Cusp.Approaches : (CrossZero.Mixed.Space → CrossZero.Mixed.Space) → Prop :=
+fun g =>
+  ∀ η > 0,
+    ∀ᶠ (x : CrossZero.Mixed.Space) in nhds 0,
+      CrossZero.bound x.1 x.2.1 x.2.2 = 3 →
+        have p := CrossZero.Mixed.chosen x (g x).1 (g x).2.1;
+        have Q := (g x).2.2;
+        ‖p‖ < η ∧ Q⁻¹ < η ∧ CrossZero.cycleHausdorffDist (p.rootOrbit Q) CrossZero.H < η
+def CrossZero.Cusp.Physical : ℝ → ℝ → CrossZero.Mixed.Space → CrossZero.Plane × CrossZero.Orbit → Prop :=
+fun ε M x w =>
+  have p := CrossZero.Mixed.chosen x w.1.1 w.1.2;
+  ‖p‖ < ε ∧
+    M < CrossZero.Qmax w.2 ∧ CrossZero.IsLimitCycle p.field w.2 ∧ 3 ≤ CrossZero.limitCycleMultiplicity p.field w.2
+def CrossZero.Cusp.imageAt : CrossZero.Mixed.Space → CrossZero.Mixed.Space → CrossZero.Plane × CrossZero.Orbit :=
+fun x y => ((y.1, y.2.1), (CrossZero.Mixed.chosen x y.1 y.2.1).rootOrbit y.2.2)
+def CrossZero.Cusp.chartD : CrossZero.Params → ℝ → (ℝ → ℝ) → ℝ → ℝ :=
+fun p d χ z => d * Real.log (deriv (p.FL ∘ χ) z / deriv (p.FR ∘ χ) z)
+def CrossZero.Cusp.PassageEquations : CrossZero.Params → (ℝ → ℝ) → ℝ → ℝ → Prop :=
+fun p χ d z =>
+  p.regular (χ z) ∧
+    p.passes (χ z) ∧
+      (p.FL ∘ χ) z - (p.FR ∘ χ) z = 0 ∧ CrossZero.Cusp.chartD p d χ z = 0 ∧ deriv (CrossZero.Cusp.chartD p d χ) z = 0
+def CrossZero.Theorem21 : Prop :=
+∃ ε > 0,
+  ∃ M ≥ 256,
+    ∃ g,
+      CrossZero.Cusp.Approaches g ∧
+        ∀ᶠ (x : CrossZero.Mixed.Space) in nhds 0,
+          CrossZero.bound x.1 x.2.1 x.2.2 = 3 →
+            CrossZero.Cusp.InRange ε M x (g x) ∧
+              (∀ (y : CrossZero.Mixed.Space), CrossZero.Cusp.InRange ε M x y → y = g x) ∧
+                AnalyticAt ℝ g x ∧ CrossZero.Cusp.Cycle x (g x)
+CrossZero.theorem21 : CrossZero.Theorem21
+CrossZero.theorem21_orbits :
+  ∃ ε > 0,
+    ∃ M ≥ 256,
+      ∃ g,
+        CrossZero.Cusp.Approaches g ∧
+          ∀ᶠ (x : CrossZero.Mixed.Space) in nhds 0,
+            CrossZero.bound x.1 x.2.1 x.2.2 = 3 →
+              CrossZero.Cusp.InRange ε M x (g x) ∧
+                (∀ (y : CrossZero.Mixed.Space), CrossZero.Cusp.InRange ε M x y → y = g x) ∧
+                  AnalyticAt ℝ g x ∧
+                    CrossZero.Cusp.Cycle x (g x) ∧
+                      ∀ (w : CrossZero.Plane × CrossZero.Orbit),
+                        CrossZero.Cusp.Physical ε M x w ↔ w = CrossZero.Cusp.imageAt x (g x)
+CrossZero.Cusp.triple_coordinate {p : CrossZero.Params} {χ : ℝ → ℝ} {z d : ℝ} (hd : 0 < d)
+  (hχ : ∀ᶠ (t : ℝ) in nhds z, 0 < deriv χ t) :
+  CrossZero.Cusp.Triple p (χ z) ↔
+    p.openTurn (χ z) ∧
+      (p.FL ∘ χ) z - (p.FR ∘ χ) z = 0 ∧ CrossZero.Cusp.chartD p d χ z = 0 ∧ deriv (CrossZero.Cusp.chartD p d χ) z = 0
+CrossZero.Cusp.Cycle.returns {x y : CrossZero.Mixed.Space} (h : CrossZero.Cusp.Cycle x y) :
+  CrossZero.ReturnOrder (CrossZero.Mixed.chosen x y.1 y.2.1).field (CrossZero.Cusp.imageAt x y).2 3
+CrossZero.theorem21_passages :
+  ∃ ε > 0,
+    ∃ M ≥ 256,
+      ∃ g,
+        CrossZero.Cusp.Approaches g ∧
+          ∀ᶠ (x : CrossZero.Mixed.Space) in nhds 0,
+            CrossZero.bound x.1 x.2.1 x.2.2 = 3 →
+              AnalyticAt ℝ g x ∧
+                CrossZero.Cusp.Cycle x (g x) ∧
+                  (∀ (w : CrossZero.Plane × CrossZero.Orbit),
+                      CrossZero.Cusp.Physical ε M x w ↔ w = CrossZero.Cusp.imageAt x (g x)) ∧
+                    ∀ (b δ : ℝ) (χ : ℝ → ℝ) (d z : ℝ),
+                      0 < d →
+                        (∀ᶠ (t : ℝ) in nhds z, 0 < deriv χ t) →
+                          (‖CrossZero.Mixed.chosen x b δ‖ < ε ∧
+                              M < χ z ∧ CrossZero.Cusp.PassageEquations (CrossZero.Mixed.chosen x b δ) χ d z ↔
+                            (b, δ, χ z) = g x)
+def CrossZero.Radius.z₀ : CrossZero.Radius.Z :=
+(0, -1, 0, 1, 1)
+def CrossZero.Radius.sym : ℝ → CrossZero.Radius.Z → CrossZero.QuadField :=
+fun β z =>
+  { p00 := z.p, p10 := 0, p01 := z.l, p20 := -β, p11 := 0, p02 := z.v, q00 := 0, q10 := z.r, q01 := 0, q20 := 0,
+    q11 := z.t, q02 := 0 }
+def CrossZero.Radius.psi : ℝ → CrossZero.Radius.Z → ℝ :=
+fun β z => z.v * (z.p * z.t ^ 2 - z.l * z.r * z.t + z.v * z.r ^ 2) - β * (z.t + β) * (z.l ^ 2 - 4 * z.p * z.v)
+def CrossZero.Radius.dot : CrossZero.Radius.Z → CrossZero.Radius.Z → ℝ :=
+fun x y => x.p * y.p + x.l * y.l + x.v * y.v + x.r * y.r + x.t * y.t
+def CrossZero.Radius.grad : ℝ → CrossZero.Radius.Z → CrossZero.Radius.Z :=
+fun β z =>
+  (z.v * z.t ^ 2 + 4 * β * (z.t + β) * z.v, -z.v * z.r * z.t - 2 * β * (z.t + β) * z.l,
+    z.p * z.t ^ 2 - z.l * z.r * z.t + 2 * z.v * z.r ^ 2 + 4 * β * (z.t + β) * z.p, z.v * (-z.l * z.t + 2 * z.v * z.r),
+    z.v * (2 * z.p * z.t - z.l * z.r) - β * (z.l ^ 2 - 4 * z.p * z.v))
+def CrossZero.Radius.Equations : ℝ → CrossZero.Radius.Z → ℝ → Prop :=
+fun β z μ => z - CrossZero.Radius.z₀ = μ • CrossZero.Radius.grad β z ∧ CrossZero.Radius.psi β z = 0
+def CrossZero.Radius.foot : ℝ → CrossZero.Radius.Z :=
+fun β => (CrossZero.Radius.back (CrossZero.Radius.target β)).2.1
+def CrossZero.Radius.multiplier : ℝ → ℝ :=
+fun β => (CrossZero.Radius.back (CrossZero.Radius.target β)).2.2
+def CrossZero.Radius.square : CrossZero.Radius.Z → ℝ :=
+fun z => CrossZero.Radius.dot (z - CrossZero.Radius.z₀) (z - CrossZero.Radius.z₀)
+def CrossZero.Radius.root : ℝ → ℝ :=
+fun D => (CrossZero.Radius.free (CrossZero.Radius.target D)).1
+def CrossZero.Radius.closest : ℝ → CrossZero.QuadField :=
+fun β => CrossZero.Radius.sym β (CrossZero.Radius.foot β)
+def CrossZero.Radius.Rfix : ℝ → ℝ :=
+fun β => √(CrossZero.Radius.square (CrossZero.Radius.foot β))
+def CrossZero.Radius.Rall : ℝ → ℝ :=
+fun D => √((D - CrossZero.Radius.root D) ^ 2 + CrossZero.Radius.Rfix (CrossZero.Radius.root D) ^ 2)
+def CrossZero.Radius.scalar : ℝ → ℝ :=
+fun β => β + 1 / 2 * deriv (fun b => CrossZero.Radius.Rfix b ^ 2) β
+def CrossZero.Radius.eligible : Bool → ℝ → CrossZero.QuadField → Prop :=
+fun fixed D Y => fixed = true → Y.p20 = -D
+def CrossZero.Radius.three : Bool → ℝ → ℝ → Set CrossZero.QuadField :=
+fun fixed ρ D => {Y | CrossZero.Radius.eligible fixed D Y ∧ CrossZero.N Y CrossZero.H ρ = 3}
+def CrossZero.Radius.Nearest : Bool → ℝ → ℝ → CrossZero.QuadField → ℝ → Prop :=
+fun fixed ρ D W R =>
+  W ∈ closure (CrossZero.Radius.three fixed ρ D) ∧
+    W ∉ CrossZero.Radius.three fixed ρ D ∧
+      ‖W - CrossZero.X_B (-D)‖ = R ∧
+        ∀ Y ∈ closure (CrossZero.Radius.three fixed ρ D), Y ≠ W → R < ‖Y - CrossZero.X_B (-D)‖
+def CrossZero.Radius.Maximum : Bool → ℝ → ℝ → ℝ → ℕ → Prop :=
+fun fixed ρ D e m =>
+  (∀ (Y : CrossZero.QuadField),
+      CrossZero.Radius.eligible fixed D Y → ‖Y - CrossZero.X_B (-D)‖ ≤ e → CrossZero.N Y CrossZero.H ρ ≤ ↑m) ∧
+    ∃ Y,
+      CrossZero.Radius.eligible fixed D Y ∧
+        ‖Y - CrossZero.X_B (-D)‖ ≤ e ∧ CrossZero.Realizes Y CrossZero.H m ρ ∧ CrossZero.N Y CrossZero.H ρ = ↑m
+def CrossZero.Radius.Threshold : Bool → ℝ → ℝ → ℝ → ℝ → Prop :=
+fun fixed ρ D e R => CrossZero.Radius.Maximum fixed ρ D e (if e ≤ R then 2 else 3)
+def CrossZero.Radius.Exact : Prop :=
+∃ r > 0,
+  ∀ ρ ∈ Set.Ioc 0 r,
+    ∃ η > 0,
+      ∀ D ∈ Set.Ioo 0 η,
+        CrossZero.Radius.Nearest true ρ D (CrossZero.Radius.closest D) (CrossZero.Radius.Rfix D) ∧
+          CrossZero.Radius.Nearest false ρ D (CrossZero.Radius.closest (CrossZero.Radius.root D))
+              (CrossZero.Radius.Rall D) ∧
+            ∀ e ∈ Set.Ioo 0 η,
+              CrossZero.Radius.Threshold true ρ D e (CrossZero.Radius.Rfix D) ∧
+                CrossZero.Radius.Threshold false ρ D e (CrossZero.Radius.Rall D)
+def CrossZero.Radius.Winner : Bool → ℝ → ℝ → ℝ → ℝ → Prop :=
+fun fixed ρ D e R =>
+  have m := if e ≤ R then 2 else 3;
+  ∃ Y,
+    CrossZero.Radius.eligible fixed D Y ∧ ‖Y - CrossZero.X_B (-D)‖ ≤ e ∧ ∃ γ, CrossZero.CompleteList Y CrossZero.H ρ m γ
+def CrossZero.Theorem25 : Prop :=
+CrossZero.Radius.foot 0 = CrossZero.Radius.z₀ ∧
+  CrossZero.Radius.multiplier 0 = 0 ∧
+    CrossZero.Radius.root 0 = 0 ∧
+      AnalyticAt ℝ CrossZero.Radius.foot 0 ∧
+        AnalyticAt ℝ CrossZero.Radius.multiplier 0 ∧
+          AnalyticAt ℝ CrossZero.Radius.root 0 ∧
+            (∀ᶠ (β : ℝ) in nhds 0,
+                CrossZero.Radius.Equations β (CrossZero.Radius.foot β) (CrossZero.Radius.multiplier β)) ∧
+              (∀ᶠ (x : CrossZero.Radius.Space) in nhds CrossZero.Radius.seed,
+                  CrossZero.Radius.Equations x.1 x.2.1 x.2.2 →
+                    x.2.1 = CrossZero.Radius.foot x.1 ∧ x.2.2 = CrossZero.Radius.multiplier x.1) ∧
+                (∀ᶠ (D : ℝ) in nhds 0, CrossZero.Radius.scalar (CrossZero.Radius.root D) = D) ∧
+                  (∀ᶠ (β : ℝ) in nhds 0, CrossZero.Radius.root (CrossZero.Radius.scalar β) = β) ∧
+                    CrossZero.Radius.Exact ∧
+                      ((fun d => CrossZero.Radius.Rfix d - (d - 3 / 2 * d ^ 3)) =O[nhdsWithin 0 (Set.Ioi 0)] fun d =>
+                          d ^ 4) ∧
+                        (fun d =>
+                            CrossZero.Radius.Rall d / (d / √2) - (1 - 3 / 16 * d ^ 2)) =O[nhdsWithin 0 (Set.Ioi 0)]
+                          fun d => d ^ 3
+CrossZero.theorem25 : CrossZero.Theorem25
+CrossZero.theorem25_orbits :
+  ∃ r > 0,
+    ∀ ρ ∈ Set.Ioc 0 r,
+      ∃ η > 0,
+        ∀ D ∈ Set.Ioo 0 η,
+          ∀ e ∈ Set.Ioo 0 η,
+            CrossZero.Radius.Winner true ρ D e (CrossZero.Radius.Rfix D) ∧
+              CrossZero.Radius.Winner false ρ D e (CrossZero.Radius.Rall D)
+CrossZero.main_theorems.{u} :
+  CrossZero.Theorem1 ∧
+    CrossZero.Theorem2 ∧ CrossZero.Theorem3 ∧ CrossZero.Theorem4 ∧ CrossZero.Theorem21 ∧ CrossZero.Theorem25

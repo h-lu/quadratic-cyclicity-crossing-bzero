@@ -1,0 +1,55 @@
+name: Lean
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    env:
+      LEAN_NUM_THREADS: "2"
+      LAKE_ARTIFACT_CACHE: "false"
+    defaults:
+      run:
+        shell: bash
+        working-directory: formalization
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Check the source snapshot and dependency pins
+        run: sha256sum --check --strict --quiet reports/lean-sources.sha256
+
+      - name: Install Lean from lean-toolchain
+        uses: leanprover/lean-action@v1
+        with:
+          lake-package-directory: formalization
+          auto-config: "false"
+          build: "false"
+          test: "false"
+          lint: "false"
+          use-github-cache: "false"
+          use-mathlib-cache: "false"
+
+      - name: Fetch only the imported Mathlib modules and their dependencies
+        run: |
+          set -euo pipefail
+          lean --version | grep -F 'version 4.36.0,'
+          imports=$(grep -rhE --include='*.lean' '^(public )?import Mathlib\.' CrossZero.lean CrossZero vendor/FourCycles |
+                    awk '{print $NF}' | sort -u)
+          mapfile -t modules <<< "$imports"
+          lake exe cache get "${modules[@]}"
+          git diff --exit-code -- lean-toolchain lakefile.toml lake-manifest.json
+
+      - name: Verify vendor and placeholders, build, audit the six theorems and replay CrossZero
+        run: |
+          set -euo pipefail
+          ./check.sh --clean
+          git diff --exit-code -- lean-toolchain lakefile.toml lake-manifest.json
