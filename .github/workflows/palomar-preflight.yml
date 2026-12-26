@@ -1,0 +1,17 @@
+name: Palomar full mechanical preflight
+on:
+  push:
+    branches: [palomar-bzero-preflight-20261226]
+permissions:
+  contents: read
+jobs:
+  palomar-preflight:
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@e6254aed82dfc3bace3b4a7109c2c29a1cca56e8
+    with:
+      repository: h-lu/quadratic-cyclicity-crossing-bzero
+      commit: 29f95b58f5d655845a1e112fce42a30732a2ceca
+      pipeline_commit: e6254aed82dfc3bace3b4a7109c2c29a1cca56e8
+      request_id: bzro20261226
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: '{"comparator_config_path":"formalization/submission.json","authorization_relationship":"I am a responsible author or maintainer","project_path":"formalization"}'
