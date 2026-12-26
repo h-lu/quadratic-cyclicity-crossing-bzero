@@ -1,0 +1,225 @@
+\section{A finite upper saddle, including the invariant triangle}\label{sec:negative}
+
+We take $K=-1$ and $s-\tau\to0$ in \eqref{negfeet}.
+To compare \eqref{D} with Huzak's derivative equation
+\cite[(13)]{Huzak}, let $\chi$ be the ratio of the absolute values
+of the stable and unstable eigenvalues in forward time.
+Since \eqref{tchart} reverses time, $\chi=\lambda_+/\lambda_-=p_L/p_R$
+by \eqref{pq}. Following the right arc backwards from $p=0$ to a
+regular incoming section gives a distance $\zeta\asymp(s-\tau)^{p_R}$
+from the stable separatrix by Lemma~\ref{saddle}.
+Write $\epsilon_H=\delta_H^2$ for Huzak's small parameter
+\cite[(3), Section~3.1]{Huzak}. On the path in Section~\ref{onepath},
+$\epsilon_H=\kappa d$ with $\kappa\to1$. After division of
+the derivative equation by $\kappa$, the saddle term satisfies
+\[
+ d(\chi-1)\log\zeta=d(p_R-p_L)z+O(d)
+                  =d\log(u_L/u_R)+O(d)
+\]
+by \eqref{rates} and \eqref{negfeet}, with $z=-\log(s-\tau)$.
+
+Here the estimates must remain valid as $\chi\to1$.
+The two bottom passages may be near their stops at the same time.
+In order to compare their derivatives we keep the two signed values
+\begin{equation}\label{RL}
+ R=\PP_R(r_*),\qquad L=\PP_L(l_*).
+\end{equation}
+A negative value locates the endpoint foot beyond a stop.
+At each actual turn the whole test \eqref{domain} holds, so in
+particular $\PP_R(r),\PP_L(l)>0$ by \eqref{Pexact}.
+Write $p=p_R$, $q_1=p_L$ and $\lambda=p-q_1$ in this section.
+Both $p,q_1$ stay in a compact subset of $(0,\infty)$.
+
+\subsection{The case \texorpdfstring{$|\bc|=O(a)$}{of bounded |c-bar|/a}}\label{comparable}
+Suppose first that $|\bc|=O(a)$, including $m=1$.
+Since $M_{\rm ph}>0$, we have $a>0$. Here $|\delta|=o(a)$ and
+$\eps c=hH_b\bc=o(a)$, so $A(\tau)\sim a$ by \eqref{HA}
+and $\lambda\asymp a$ by \eqref{pq}. For bounded $c,g$,
+\eqref{Papprox}, \eqref{starfeet} and \eqref{lvfeet} give
+\begin{equation}\label{Rdiff}
+ \begin{pmatrix}R\\L\end{pmatrix}
+ =
+ \left[\begin{pmatrix}-r_\infty&1\\ l_\infty&1\end{pmatrix}+o(1)\right]
+ \begin{pmatrix}A_0\\\Delta\end{pmatrix}+O(|\delta|).
+\end{equation}
+For bounded $c,g$ integrate the parameter derivatives.
+Neither $A_0,\Delta$ nor $c,a$ need be comparable.
+In particular $R,L$ both positive require $\Delta>0$,
+and both negative require $\Delta<0$. This uses
+$|\delta|=o(|A_0|+|\Delta|)$ and the strictly positive two entries of
+the second row of the inverse limiting matrix. We will also need
+\begin{equation}\label{Rodd}
+ M\asymp |R-L|+a|L| .
+\end{equation}
+In fact the coefficient of $\Delta$ in $R-L$ is $o(a)$ if we subtract
+first in $c$ and then along $c=aq_0$ in $g$. It vanishes at $a=0$
+by reflection and its mixed derivative tends to zero, since the
+limiting difference on that line vanishes for all $g$. This and
+\eqref{Rdiff} prove \eqref{Rodd}. In the large scale \eqref{large},
+$R,L\to1$ and $\Delta>0$.
+
+\begin{lem}\label{threeterms}
+For all sufficiently large fixed $z_0$ and $z\ge z_0$, the expression
+$\calN$ in \eqref{N} has the sign and zeros, with orders, of
+\begin{equation}\label{three}
+ L e^{-\lambda z} A_1(z)-R+d\lambda R L e^{q_1 z} C_1(z).
+\end{equation}
+Here $A_1,C_1$ are positive and bounded away from zero and infinity,
+$A_1=1+O(a)$, and for some $\nu>0$
+\[
+ |A_1'|+|A_1''|\le C a e^{-\nu z},\qquad
+ |C_1'|+|C_1''|\le C e^{-\nu z}.
+\]
+Primes in this section denote $z$ derivatives.
+\end{lem}
+\begin{proof}
+Put $x=e^{-p z}$, $y=e^{-q_1z}$. By \eqref{negfeet} we can write
+\[
+ \begin{gathered}
+ \PP_R(r)=R+xP_R^*,\quad \PP_L(l)=L+yP_L^*,\quad u_R=xU,\quad u_L=yV,\\
+ W=\partial_z\log(u_L/u_R)=\lambda+O(a e^{-\nu z}).
+ \end{gathered}
+\]
+The difference quotients $P_R^*,P_L^*$ and the factors $U,V$
+are constants in $z$ up to exponentially decreasing errors with
+two derivatives, and $U,V$ have positive limits. The estimates
+are joint in the scaled parameters. In particular $U-V,P_R^*-P_L^*$ are
+$O(a)$, with errors after subtraction of their limits bounded by
+$O(a e^{-\nu z})$, by reflection. This proves also the estimate for
+$W$, including its first two derivatives. Substitution in \eqref{N}
+gives exactly
+\begin{align}
+ \calN &=x L (U+d W P_R^*)-y R(V-d W P_L^*)+dW R L+xy E,\label{Nexp}\\
+ E&=U P_L^*-V P_R^*+d W P_R^* P_L^* .\nonumber
+\end{align}
+On \eqref{lv} both $R,L$ vanish and the two arrivals agree. Thus
+$E=0$ identically there. It also vanishes for $\alpha=b=\delta=0$.
+For the latter assertion the equality follows directly by symmetry
+even beyond a stop. The same parameter differences as in
+Lemma~\ref{delta} give $|E|+|E'|+|E''|\le C M$ for bounded $c,g$.
+For instance $P_R^*$ is $(r-r_*)/x$ times the mean of
+$\PP_R'$ between $r_*$ and $r$. Two $z$ and two parameter
+derivatives of this mean use at most the five derivatives in
+\eqref{Papprox}. The other factors are controlled by \eqref{negfeet},
+and the same argument applies to $P_L^*$. Two derivatives of $W$ use at most four
+$z$ derivatives of the errors in \eqref{negfeet}. Parameter
+differentiation of the decaying terms adds only powers of $z$.
+In \eqref{large} the bound on $E$ is $O(a)$ by symmetry.
+
+By \eqref{Rodd} we may write $E=(R-L)E_1+a L E_2$ with $E_i$ and
+their two derivatives bounded. We divide by the larger of
+$|R-L|$ and $a|L|$, retaining its coefficient's sign. This choice
+is fixed throughout the interval since $R,L$ are endpoint values.
+In \eqref{large} use just $aL$. We combine this remainder with the
+first two terms of \eqref{Nexp}, replacing their factors by
+\[
+ \widetilde U=U+d W P_R^*-y E_1+a y E_2,\qquad
+ \widetilde V=V-d W P_L^*-x E_1 .
+\]
+They remain positive for $z_0$ large. Their difference, after
+subtraction of its limit, is $O(a e^{-\nu' z})$ with two derivatives.
+Indeed $E_1$ is multiplied by $x-y$, bounded with these derivatives
+by $C\lambda(1+z)e^{-\min(p,q_1)z}$. Decreasing the exponent absorbs
+the polynomial. Division by $y\widetilde V$ gives \eqref{three}
+with $A_1=\widetilde U/\widetilde V$ and
+$C_1=W/(\lambda\widetilde V)$, using $\lambda\asymp a$.
+\end{proof}
+
+The derivative of \eqref{three} is
+\begin{equation}\label{threeder}
+ \lambda L\left[-e^{-\lambda z}(A_1-A_1'/\lambda)
+             +d R e^{q_1 z}(q_1 C_1+C_1')\right].
+\end{equation}
+The factors in parentheses are positive and their logarithmic
+derivatives tend to zero uniformly as $z_0$ increases. For $R>0$
+the ratio of the positive to the negative term in the square bracket
+has logarithmic derivative $p+o(1)>0$. We obtain the following
+possibilities, where parts of a sequence of signs may be absent.
+\begin{itemize}
+\item For $R,L>0$, $D_z$ has signs $+,-,+$. The middle interval
+can shrink to a double zero, with positive sign on either side.
+\item For $R,L<0$, $D_z$ has signs $-,+$ with at most one simple
+zero, since \eqref{threeder} is positive.
+\item For $R\ge0,L\le0$ the sign is negative, and for
+$R\le0,L\ge0$ it is positive, excluding $R=L=0$.
+In the latter case feasibility gives $|R|\le C e^{-p z}$ if $R<0$.
+Thus the last term of \eqref{three} costs at most
+$C d\lambda L e^{-\lambda z}$, strictly less than the first term
+if $L>0$.
+\end{itemize}
+The case $R=L=0$ is excluded by \eqref{Rodd} and $M_{\rm ph}>0$.
+To pass from $D_z$ to $D$, take the cut \eqref{cut} in this chart.
+For $K=-1$ the limiting relation is $e=z+\log s$.
+When $R,L>0$ we have $\Delta>0$. If $D_z$ starts positive, then
+$D>0$ at the cut by \eqref{prefixrule}. Thus the first increasing
+piece and its right end contain no zero of $D$. In particular a
+double zero of $D_z$ cannot give a third-order contact of $D$.
+Any zero at the change from decreasing to increasing is a double
+minimum by the strict ratio derivative in \eqref{threeder}.
+For $R,L<0$, $\Delta<0$, a decreasing initial piece likewise starts
+with $D<0$, so any crossing is ascending. When $D_z$ has constant
+sign, including a zero endpoint coefficient, \eqref{prefixrule}
+permits only a crossing of sign $-\sgn\Delta$ for $\Delta\ne0$.
+For $\Delta=0$ the two signs at the cut agree and there is no zero.
+
+\subsection{The case \texorpdfstring{$a=o(|\bc|)$}{of large |c-bar| relative to a}}\label{dominant}
+It remains to consider $a=o(|\bc|)$. For this argument only, we may
+reflect so that $\bc>0$, allowing either sign of $a$. The comparison
+changes sign under reflection. In particular all zeros keep their
+orders. Here $\lambda=o(\bc)$, with no sign assumption.
+
+\begin{lem}\label{domlem}
+In this regime any zero with $z\to\infty$ has $D_z<0$ in the reflected
+coordinates and requires $\Delta>0$.
+\end{lem}
+\begin{proof}
+First let $c=\bc$ be bounded. Uniformly for $z\to\infty$,
+$r-l=o(c)$ and the same holds for their first derivatives. Indeed,
+at $h=0$ the upper feet are independent of $c$, and the estimates
+in \eqref{negfeet} are differentiable also in the parameters. At
+a fixed large $y_0$ the difference $J_R(y_0)-J_L(y_0)$ is at least
+a positive constant times $c$ by \eqref{action}, symmetry and
+parameter convergence. The bound still holds with an $o(c)$ shift
+of one argument. Compare the integrals of \eqref{J} over translated
+intervals by pairing $u$ on the left with $u+r-l$ on the right.
+On this compact range away from zero,
+\[
+ u\PP_L(u)-(u+r-l)\PP_R(u+r-l)=2c u^2+o(c).
+\]
+For $c\to0$ this relative estimate uses reflection and $C^1$
+convergence in \eqref{Papprox}. All the denominators are positive
+by \eqref{domain}. On a fixed small segment from the feet they are
+bounded above by a constant times their initial value plus the
+distance traversed. Consequently
+\begin{equation}\label{domineq}
+ J_R(r)-J_L(l)\ \ge\
+ c_1 c\left(1+\log^+\frac1{\PP_R(r)}
+                 +\log^+\frac1{\PP_L(l)}\right).
+\end{equation}
+For example, bounding one denominator by a constant and integrating
+the reciprocal of the other gives either logarithm.
+In \eqref{large}, $\PP_i$ at the feet stay away from zero, and the
+same estimate with $\bc$ in place of $c$ follows from
+Lemma~\ref{largelem}. Here $r-l=o(\bc)$ by the same smooth dependence.
+
+By \eqref{negfeet},
+$\log(u_L/u_R)=\lambda z+O(\bc)$ with derivative
+$\lambda+O(\bc e^{-\nu z})$. At a zero, \eqref{D} and
+\eqref{domineq} imply $\lambda<0$, $d|\lambda|z\ge c_2\bc$ and
+$\log^+(1/\PP_i(r_i))\le C d|\lambda|z/\bc=o(z)$.
+On the other hand
+$|\PP_i(r_i)-\PP_i(r_{i,*})|\le C e^{-\nu z}$
+by \eqref{negfeet} and \eqref{Pexact}. Thus $R,L>0$ and
+$\Delta>0$ by \eqref{Rdiff} or \eqref{large}.
+Subtracting the first two terms of \eqref{N}
+by symmetry, their absolute difference is bounded by
+$C\bc(1+z)e^{-\nu z}$, with a possibly smaller $\nu$.
+Division by the product of the denominators gives
+$D_z=d\lambda+o(\bc/z)<0$.
+\end{proof}
+
+On this scale $a=o(|\bc|)$ excludes an ordinary zero by
+\eqref{normlimit} or \eqref{largediff}. Simultaneous contact at
+two simple roots would require $c\asymp a$ before reflection by
+Lemma~\ref{twostop}. We check persistence of the size condition
+under a change of scale in the proof of Proposition~\ref{orientation}.

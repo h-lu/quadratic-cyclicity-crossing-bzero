@@ -1,0 +1,225 @@
+\section{Local flow estimates with parameters}\label{sec:tools}
+
+We give the estimates on projections and on saddle transitions in the
+finite differentiability form used above. A smooth estimate below
+means an estimate to any preassigned finite order after choosing
+sufficiently small neighborhoods. The vector fields in the applications
+are analytic. The coordinate changes only need finite differentiability.
+
+\subsection{One strong direction}\label{strong}
+We need a projection that preserves time in three charts.
+In \eqref{bottom1} the limiting graph $V=0$ consists of equilibria,
+with normal rate $-1$. In \eqref{tchart} at $a=1$, $K=0$ in the
+limit, the eigenvalues at the origin are $0,-1$ and the weak
+coordinate is $t$. In reversed \eqref{direction} near
+$(P,t,\lambda)=(1,0,2)$ the invariant graph $t=0$ is already
+known. The normal eigenvalue there tends to $-1$ and we retain
+the exact scalar flow on the graph in \eqref{sync}.
+
+\begin{lem}\label{fiber}
+Consider a smooth family of smooth vector fields in base variables
+$y$ and one normal variable $v$. At the limiting parameter suppose
+that a compact piece of $v=0$ consists of equilibria with strictly
+negative normal eigenvalue. Alternatively, take a planar equilibrium
+with one zero and one strictly negative eigenvalue, with the
+base coordinate nondegenerate on the weak eigenspace. Work locally
+in this coordinate.
+There is a locally invariant graph, a time-preserving smooth projection
+onto it, and a normal coordinate in which the equation is linear with
+rate depending on the projected point. These objects can be chosen
+smoothly in nearby parameters. If the base velocity has the form
+$Z_0(y)D(y,v)$ with a fixed smooth vector field $Z_0$ and scalar
+$D$, projection changes the base by flowing along $Z_0$ for a smooth
+bounded time. A given smooth invariant graph tangent to the weak
+space at the limit may be used with its own flow.
+\end{lem}
+\begin{proof}
+For the graph construction normalize the limiting normal rate to
+$-1$. At a single point this takes a constant time change.
+On an equilibrium manifold with normal eigenvalue $-\lambda_*(y)$
+divide the field by a positive smooth extension of $\lambda_*(y)$
+bounded away from zero. This preserves the invariant graphs.
+We return to the original time for the projection.
+Extend the equations a short distance, use smooth cutoffs, and
+include the parameters as constant base variables.
+In scaled variables the equations for the graph construction can be
+written
+\[
+ \dot y=F(y,v),\qquad \dot v=-v+G(y,v)
+\]
+with the first derivatives of $F,G$ as small as desired. Indeed,
+on a compact piece one first shrinks the scale of $v$ to make
+$F_v$ small and then the parameter range. At a single point shrink
+the weak box after diagonalizing. Cut off nonlinear terms outside
+the enlarged boxes, with parameters rescaled to a unit box. These
+operations leave all derivatives up to each fixed order bounded.
+For $y(0)=y_0$ solve on $t\le0$
+\[
+ y(t)=y_0-\int_t^0 F(y,v)\,\dd s,\qquad
+ v(t)=\int_{-\infty}^t e^{-(t-s)}G(y,v)\,\dd s .
+\]
+In the norm $\sup_{t\le0} e^{\omega t}(|y|+|v|)$ the Lipschitz
+constant is bounded by the derivative bound times
+$1/\omega+1/(1-\omega)$. For any fixed $j$ choose
+$0<(2j+2)\omega<1$ and the derivative bound sufficiently small for
+all the weights $\omega,2\omega,\ldots,(2j+2)\omega$.
+The fixed point gives the invariant graph $v(0)$. For the differentiability
+assertion, the linear integral operator in each differentiated equation
+has the same contraction bound. A product of variations of weights
+$k_i\omega$ belongs to weight $\sum k_i\omega$.
+Induction gives order-$k$ variations in weight $k\omega$, starting
+at $k=1$. Difference quotients converge to these variations in a
+slightly larger weight by Taylor's formula on finite intervals and
+the additional exponential factor on the tail. This proves the
+claimed smooth dependence at $t=0$. In \eqref{bottom1} take
+$H_b^3\delta$ first as an independent forcing coefficient.
+At zero forcing the graph is $V=0$ by uniqueness. Integration in
+this coefficient gives divisibility, and integration along the
+graph gives the factors displayed after \eqref{pispeed}.
+
+In original time subtract this graph and call the deviation $w$.
+Write $\phi_t$ for the flow on the graph. The base velocity on
+the graph and its first derivative are arbitrarily small under
+the preceding scalings. Indeed multiplying back by the bounded rate
+adds to the differential a term bounded by the small base velocity
+times the derivative of that rate. Extend the equations keeping
+this bound and the uniform normal gap
+$\dot w=(-\lambda(y)+O(w))w$, $\lambda\ge\lambda_0>0$.
+The limit
+\begin{equation}\label{projlimit}
+ y_*=\lim_{t\to\infty}\phi_{-t}(y(t))
+\end{equation}
+exists by integration of
+\[
+ \frac{\dd}{\dd t}\phi_{-t}(y(t))=D\phi_{-t}(y(t))O(w(t)).
+\]
+We justify differentiation of this integral. For any $\theta>0$ small relative to
+$\lambda_0/(j+1)$, reduce the boxes so
+$\|D\phi_{\pm t}\|\le C e^{\theta t}$. Higher variations through order
+$j+2$ are bounded by $C_k e^{2k\theta t}$, by differentiation of
+the flow equation and integration. In the base and deviation equations
+the first variation has diagonal rates at most $\theta,-3\lambda_0/4$,
+a bounded coupling into the base and a coupling of size $O(|w|)$
+into the deviation. Variation of constants, or a constant small
+rescaling of $w$ followed by shrinking the box, bounds the full
+order-$k$ variations by $C_k e^{3k\theta t}$. Differentiating
+$w(t)=w(0)\exp(\int_0^t[-\lambda(y)+O(w)]\,\dd s)$ then gives
+$C_k e^{(-\lambda_0/2+4k\theta)t}$ for its variations. In these
+estimates the inhomogeneous terms at order $k$ are products of
+lower variations of total order $k$. In the integrand for
+\eqref{projlimit} at least one factor is $w$ or one of its
+variations. The remaining factors, including the differentiated
+inverse flow, grow at most as $C_j e^{C(j)\theta t}$ through order
+$j+1$. Choose $C(j)\theta<\lambda_0/4$, increasing $C(j)$ to
+include the loss on the decaying factor. The integral then converges
+with these derivatives. Translating the initial time by $s$ gives
+the projected point $\phi_s(y_*)$.
+
+If $\dot y=Z_0(y)D(y,w)$, take a cutoff preserving this
+direction and put $D_0(y)=D(y,0)$. The variational equation
+gives, also at zeros of $Z_0$,
+\[
+ D\phi_s(y) Z_0(y)
+   =Z_0(\phi_s(y))\exp\left(
+       \int_0^s (\partial_{Z_0}D_0)(\phi_v(y))\,\dd v\right).
+\]
+Indeed the two sides agree at $s=0$ and their derivatives
+are the differential of $Z_0D_0$ applied to the respective
+vectors. At a limiting equilibrium $\partial_{Z_0}D_0=0$,
+since either $Z_0=0$ or $D_0=0$ and the differential of the
+base field vanishes. Hence the exponential rate can be made
+arbitrarily small and its variations have the same growth
+bounds as those of the base flow. At $s=-t$, $y=y(t)$,
+integrate this scalar factor times $D(y(t),w(t))-D_0(y(t))$
+over $t\ge0$. The result is the smooth time shift along $Z_0$
+from $y(0)$ to $y_*$ in \eqref{projlimit}. In \eqref{bottom1}
+this preserves $u\chi/(1-\chi)$ for $\chi<1$ and changes $u$
+by a smooth multiplicative factor.
+The estimates just given also show that $y(t)-\phi_t(y_*)$ decreases
+exponentially with the required derivatives. Consequently
+\[
+ v_*=\lim_{t\to\infty} w(t)
+        \exp\left(\int_0^t\lambda(\phi_s(y_*))\,\dd s\right)
+\]
+is smooth. Indeed after inserting the equation for $w$, the
+integrand in the combined exponent is
+$\lambda(\phi_s(y_*))-\lambda(y(s))+O(w(s))$.
+It decays exponentially with its variations by the same estimates.
+Thus $v_*$ has normal derivative one on the graph, and time translation
+gives the linear equation $\dot v_*=-\lambda(\phi_t(y_*))v_*$.
+Together with the projection this gives local coordinates.
+Cutoffs can be chosen equal on reflected charts. A given graph
+requires only the projection part of the proof.
+\end{proof}
+
+\subsection{A hyperbolic saddle}\label{hyperbolic}
+At a genuine saddle the entry point may also approach the saddle along
+a line oblique to both eigendirections. The power then changes by one.
+
+\begin{lem}\label{saddle}
+Let the eigenvalues of a smooth family of plane saddles be $b_+,-b_-$
+with $b_\pm$ in a compact subset of $(0,\infty)$. From a regular
+incoming section at transverse distance $u$ from the stable separatrix
+the outgoing distance is $C u^{b_-/b_+}(1+E)$.
+From a line through the saddle transverse to both directions, with
+parameter $u$ vanishing simply at the saddle, the power is
+$1+b_-/b_+$. The positive factor $C$ depends smoothly on parameters.
+For some $\nu>0$, $E=O(u^\nu)$ also after any prescribed finite
+number of $u\partial_u$ and parameter differentiations.
+\end{lem}
+\begin{proof}
+The two local invariant curves are smooth with parameters.
+For completeness, use coordinates in which the linear part is
+diagonal, and cut off the nonlinearities $f_1,f_2$ on a small
+box so their Lipschitz constant is small. The stable curve is
+given by the initial values of
+\[
+ \begin{aligned}
+ x(t)&=-\int_t^\infty e^{b_+(t-s)} f_1(x(s),y(s))\,\dd s,\\
+ y(t)&=e^{-b_-t}y_0+\int_0^t e^{-b_-(t-s)} f_2(x(s),y(s))\,\dd s .
+ \end{aligned}
+\]
+These equations are a contraction in the supremum norm weighted
+by $e^{\theta t}$ on $t\ge0$, with $0<2\theta<\min b_\pm$.
+The operator is smooth in the functions, $y_0$ and the parameters
+in this norm. Derivatives of the kernels introduce only powers
+of $|t-s|$ and the nonlinearities vanish at zero for all parameters.
+Thus the fixed point is smooth. Time reversal gives the other curve.
+
+Straighten the two curves and change time to give the increasing
+coordinate the equation $x'=x$. Write $y'=-y(\beta+F(x,y))$,
+where $\beta=b_-/b_+$ and $F(0,0)=0$. First use the coordinate
+\[
+ Y=y\exp\int_0^x F(u,0)\frac{\dd u}{u}.
+\]
+Its equation is $Y'=-Y(\beta+G(x,Y))$ with $G(x,0)=0$.
+To linearize also on $x=0$ use
+\[
+ \widetilde Y=Y\exp\left(-\int_0^Y
+                \frac{G(0,v)}{\beta+G(0,v)}\frac{\dd v}{v}\right).
+\]
+Both integrands extend smoothly across zero.
+Writing $y$ again for this coordinate we get
+$y'=-y(\beta+xy f(x,y))$, since the nonlinear part in the
+factor vanishes on both axes.
+For $x=x_i e^t$ stop at a fixed $x_f$, at time
+$L=\log(x_f/x_i)$. The logarithm of $y(t)/(y_i e^{-\beta t})$
+has derivative $-xy f$. Since $|y(t)|\le C|y_i|e^{-\beta t/2}$,
+we have
+\[
+ \int_0^L |xy|\,\dd t\le C\int_0^L
+ e^{-(L-t)}e^{-\beta t/2}\,\dd t
+ \le C L e^{-\min(1,\beta/2)L}.
+\]
+This is $O(e^{-\nu L})$ for some uniform $\nu>0$, also after
+multiplication by a fixed polynomial in $L$ if we decrease $\nu$.
+In the equation for this logarithm, derivatives of the right
+hand side with respect to the logarithm itself have the same
+$O(|xy|)$ bound. Parameter and logarithmic entry derivatives add
+polynomials in $t$ from the exponential. Induction and Gronwall's
+inequality give the same estimate at $L$, including the upper-limit
+terms. Now $x_i$ is a positive smooth unit times $u$ and $y_i$
+either tends to a nonzero value or is a positive smooth unit times
+$u$. Smooth section changes give the formulas. No nonresonance
+condition was used.
+\end{proof}

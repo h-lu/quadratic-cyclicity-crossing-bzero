@@ -1,0 +1,403 @@
+\section{Arrival at the bottom with a possible obstruction}\label{sec:bottom}
+
+A large upper arc enters each almost horizontal passage close to a
+contracting fast fiber. We use its projection as the initial point of
+a scalar slow equation. This separates the question of reaching the
+bottom from the size of the derivative of the arrival.
+
+\subsection{Two scales}\label{scales}
+In Sections~\ref{sec:bottom}--\ref{sec:corner} we take the joint limit
+\[
+ (B,k,\alpha,b,\delta)\longrightarrow 0,\qquad Q\longrightarrow\infty .
+\]
+On an interval of turns we require its infimum in height to tend to
+infinity. All turns on one such interval belong to the same field.
+We fix any requested order of differentiation or power of decay
+before choosing the coefficient neighborhood and the height cutoff.
+
+The scale of the upper arc controls its turning height and the
+coefficients in the limiting equation. The horizontal passage can
+require a larger scale. For a turn $Q$ fix $h$ comparable to
+\begin{equation}\label{h}
+ h_Q=\max\{Q^{-1/2},\sqrt{|k|},\alpha\}.
+\end{equation}
+When working on a neighborhood of a turn, or differentiating at it,
+we keep the same $h$. Define
+\begin{equation}\label{fast}
+ \begin{gathered}
+ X=h x,\quad Y=h^2 q,\quad T=h^2Q,\quad s=1/T,\quad \eps=h^2,\\
+ a=\alpha/h,\quad K=k/h^2,\quad c=-b/h,\quad g=B/h^2.
+ \end{gathered}
+\end{equation}
+Here $X,Y$ are rescaled plane coordinates.
+With time divided by $h$, the equations are
+\begin{equation}\label{scaled}
+ X'=Y(-1+aX-KY)+\eps(1-cX+gX^2),\qquad Y'=XY+h^3\delta.
+\end{equation}
+In \eqref{h}, $a,K,s$ are bounded and $T$ is bounded away from zero.
+We can also use a fixed scale in \eqref{fast} when these last conditions
+hold without comparability in \eqref{h}.
+
+The bottom may have a larger coefficient scale $H_b$. Set
+\begin{equation}\label{d}
+ d=H_b^2,\qquad m=h/H_b,\qquad \bc=-b/H_b,\quad \bg=B/d .
+\end{equation}
+For bounded $c,g$ take $H_b=h$. Otherwise start with
+$H_b=\max(h,|b|,\sqrt{|B|})$. After passing to a subsequence,
+$m\to0$ in this second case. We will see that whenever both passages
+exist in this case one can use $H_b=\sqrt B$ and $\bg=1$.
+Constants in an estimate can depend on the compact ranges of the
+scaled coefficients.
+
+\subsection{Projection and the domain of arrival}\label{project}
+To resolve the nearly horizontal motion we keep the ratio of the
+two scales in the coordinates. On side $\sigma$ put
+\[
+ u=\frac{1}{H_b|x|},\qquad
+ \chi=\frac m{m+u},\qquad V=\frac{H_b q}{|x|}(m+u).
+\]
+Thus $u=m/|X|$, $\chi=|X|/(1+|X|)$ and $V=Y(|X|+1)/X^2$.
+Travel from the turn towards the line, with differentiation given by
+$-\sigma |x|^{-1}$ times the original differentiation. Directly,
+\begin{align}
+ u'&=uW,\qquad \chi'=-\chi(1-\chi)W,\label{bottom1}\\
+ V'&=V[-1+(2-\chi)W]-\sigma H_b^3\delta u^2(m+u),\nonumber\\
+ W&=d(u^2-\sigma\bc u+\bg)
+       -V[1-\chi-\sigma a\chi+K\chi^2 V].\nonumber
+\end{align}
+We keep $\chi$ as a variable, so the coefficients are smooth at
+$m=u=0$ as well. The relation $\chi=m/(m+u)$ is preserved.
+
+Choose a large constant $U_0$ and a small constant $V_0>0$.
+On a slightly enlarged box $0\le u\le U_0$, $0\le\chi\le1$,
+$|V|\le 2V_0$, Lemma~\ref{fiber} gives coordinates $(U,C,v)$ with
+\begin{equation}\label{linear}
+ U'=U\pi,\qquad C'=-C(1-C)\pi,\qquad v'=-\Lambda v .
+\end{equation}
+Both rates $\pi(U,C)$ and $\Lambda(U,C)$ depend also on the field
+and the fixed scales, and are independent of $v$. In fact the
+projection intertwines the flows in the time of \eqref{bottom1}.
+On the graph $v=0$ we have $U=u$, $C=\chi$. In the original variables
+its equation is $V=H_b^3\delta u^2(m A+u B_1)$ with bounded smooth
+$A,B_1$. On the physical surface $m A+u B_1=(m+u)(\chi A+(1-\chi)B_1)$.
+Thus with bounded smooth factors in the resolved coordinates we get
+\begin{align}
+ \pi&=d\{U^2-\sigma\bc U+\bg+H_b\delta U^2(m+U)O(1)\},
+ \label{pispeed}\\
+ \Lambda&=1-(2-C)\pi+O(H_b^3|\delta|\,U^2(m+U)).\nonumber
+\end{align}
+Here is the factorization at the corner. Write $Z_0=u\partial_u-
+\chi(1-\chi)\partial_\chi$ and $V=\Gamma(u,\chi)$ on the graph.
+The graph is zero at zero forcing. In its backward integral the
+forcing at time $t\le0$ is proportional to
+\[
+ H_b^3\delta\,u^2\bigl(m e^{2J(t)}+u e^{3J(t)}\bigr),\qquad
+ J(t)=\int_0^t W|_\Gamma\,\dd s .
+\]
+Indeed $u(t)=u e^{J(t)}$. One can cut off the base speed and
+forcing by smooth functions on the enlarged box while keeping
+the base direction $Z_0$. Since $W|_\Gamma=O(d)$, the kernel
+from the $V$ equation decays at least as $C e^{t/2}$.
+The variation bounds of Lemma~\ref{fiber} allow a loss
+$C_j e^{\theta_j|t|}$ with $\theta_j<1/4$ at each required order.
+Consequently the two factors in parentheses integrate to
+$m A+u B_1$ with smooth bounded coefficients, even off the physical
+surface. The same factors persist under $Z_0$. In particular
+\[
+ \Lambda=1-(2-C)\pi-
+ \bigl((2-C)\Gamma-Z_0\Gamma\bigr)\partial_V W|_\Gamma .
+\]
+We choose the boxes small enough for the required finite orders
+of differentiation, say twelve.
+
+Projection follows $Z_0$ for a bounded smooth time, say $\theta$.
+Thus $U=u e^\theta$ and $C/(1-C)=e^{-\theta}\chi/(1-\chi)$.
+In particular $C=m/(m+U)$ on the physical surface.
+
+We call the projected coordinate $r_i=U/m$ of the entry $V=V_0$
+the \emph{foot} on side $i=R,L$. Write $r=r_R$, $l=r_L$ and
+use a star for a foot in the limit as the turn approaches an endpoint
+at fixed field. Before projection $u/m=1/|X|$. At the entry,
+$r_i=(u/m)e^\theta$ with the factor close to one in $C^1$ on
+compact intervals of $u/m$, since $\chi=1/(1+u/m)$ there.
+This relation stays invertible at $m=0$ in these ratio coordinates.
+Hence the transverse entry value $v_i(r_i)$ is smooth and bounded
+away from zero even on a compact interval including $r_i=0$.
+We choose $U_0$ larger than twice all required values of $mr_i$,
+using the bounds in Section~\ref{sec:upper}.
+
+For $m>0$ put $y=r_i$ and evaluate the rates at $C=m/(m+U)$.
+The projected motion reaches $U_0$ from the entry precisely under
+\eqref{domain}. Its transverse exit value is then \eqref{exit}.
+\begin{align}
+ &0<my<U_0,\qquad \pi(U)>0\quad (my\le U\le U_0),\label{domain}\\
+ &v_e(y)=v_i(y)\exp\left(-\int_{my}^{U_0}
+                \frac{\Lambda(U)}{U\pi(U)}\,\dd U\right).
+ \label{exit}
+\end{align}
+In particular $y=0$ gives $U\equiv0$ even when $\pi(0)>0$.
+From a positive entry, if positivity fails anywhere on the interval,
+the scalar trajectory stays short of $U_0$ by uniqueness at zeros
+of $U\pi(U)$. It stays in the enlarged box since $v$ decreases,
+so it cannot reach $x=0$.
+In particular the presence of a second allowed component beyond a
+zero of $\pi$ does not give another passage.
+
+If $m\to0$, positivity on every fixed $0<U\le U_0$ on both sides
+requires the two limiting polynomials
+$U^2\mp \bc U+\bg$ to be nonnegative there. By the original choice of
+$H_b$, $\max(|\bc|,|\bg|)=1$, and $U_0$ can be arbitrarily large.
+It follows that $\lim\bg>0$ on the chosen subsequence. Rescaling gives
+\begin{equation}\label{large}
+ H_b=\sqrt B,\qquad m\longrightarrow0,\qquad
+ \bg=1,\qquad |\bc|\le2+o(1).
+\end{equation}
+
+\subsection{The last part to \texorpdfstring{$x=0$}{x=0}}\label{central}
+Let $\Phi_i(v)$ be the arrival height at $x=0$ from $U=U_0$ with
+coordinate $v$ on side $i$. Define
+\begin{equation}\label{arrival}
+ F_i^0=\Phi_i(0),\qquad
+ T_i(y)=\Phi_i(v_e(y))-\Phi_i(0),\qquad F_i=F_i^0+T_i(y).
+\end{equation}
+The subscript on a tail $T_i$ specifies the side. We extend $T_i$
+by zero at $y=0$ and at positive entries blocked by a zero of $\pi$.
+This gives auxiliary values of \eqref{arrival} for parameter
+comparisons and endpoint matching. An arrival represents a passage
+from a regular turn only under \eqref{domain}. In particular an
+equality of extended values alone does not give a cycle.
+
+\begin{lem}\label{last}
+There is a function $L_0$ tending to $\sqrt{2\pi}$ with
+\begin{equation}\label{shift}
+ F_L^0-F_R^0=\delta L_0,\qquad
+ \partial_\delta(F_L^0-F_R^0)=\sqrt{2\pi}+o(1).
+\end{equation}
+On \eqref{domain} the tails $T_i$ are positive. Fix $N$ first.
+For sufficiently small $H_b$ their extensions are $O_N(h^N y^N)$
+on the compact entry intervals, also after up to five derivatives
+in $y,a,K,\bc,\bg,\delta$ at fixed scales. The neighborhood can
+depend on $N$.
+\end{lem}
+\begin{proof}
+\textbf{The central passage.}
+At $v=0$ the initial absolute abscissa is $x_0=1/(H_b U_0)$ and the
+height is $O(H_b|\delta|)$. For $u_1=|x|$ decreasing from $x_0$ to
+zero, the scalar equation is
+\begin{equation}\label{centralode}
+ \frac{\dd q}{\dd u_1}=
+ \frac{u_1 q+\sigma\delta}{W_0(u_1)-q(1-\sigma\alpha u_1)-kq^2},
+ \qquad W_0=1+\sigma b u_1+B u_1^2 .
+\end{equation}
+Take $U_0$ large so $3/4<W_0<5/4$. For small $q$ the denominator
+lies between $1/2$ and $2$. Integration towards zero, using the
+coefficient of $q$ along the solution, gives
+\[
+ |q(u_1)|\le C H_b|\delta|e^{-(x_0^2-u_1^2)/4}
+     +2|\delta|\int_{u_1}^{x_0}e^{-(t^2-u_1^2)/4}\,\dd t
+ \le C|\delta|/(1+u_1).
+\]
+This closes the small-height condition. The same proof works with
+an additional initial error of any sufficiently high power of $H_b$.
+The derivative of the right hand side in $q$ along this graph is
+$u_1/W_0+O(|\delta|)$, so its inward fundamental solution is bounded
+by $C\exp(-(t^2-u_1^2)/8)$ for $t\ge u_1$. In the $\delta$ variation
+the forcing tends on compact intervals to $\sigma$ and remains
+bounded. Dominated convergence gives
+$\partial_\delta\Phi_i(0)\to-\sigma\int_0^\infty e^{-t^2/2}\dd t$.
+At zero drift both graph arrivals are zero. This proves \eqref{shift}.
+
+We also need derivatives at the moving section $U=U_0$.
+In original coordinates the derivative of initial height
+with respect to $v$ is a positive factor comparable to $H_b^{-2}$,
+and the derivative of initial abscissa is $O(H_b^{-1})$.
+After subtracting the slope in \eqref{centralode} times the motion
+of that abscissa, the transverse derivative is still positive and
+comparable to $H_b^{-2}$. Thus
+\begin{equation}\label{centraljet}
+ \Phi_i'>0,\qquad
+ -d\log\Phi_i'(0)=
+       \int_{U_0}^{\infty}\frac{\dd U}{U(U^2-\sigma\bc U+\bg)}+o(1).
+\end{equation}
+Indeed the logarithm contains the negative integral of
+$u_1/W_0+O(|\delta|)$, besides $O(1+|\log H_b|)$ from the section.
+Use $U=1/(H_b u_1)$. The error is $o(1)$ also with up to three
+derivatives in the bounded parameters. To see this, differentiating
+\eqref{centralode} successively gives graph variations bounded by
+$C/(1+u_1)$, since the scaled derivatives of $W_0,\alpha u_1,k$
+are bounded and the inhomogeneous terms are bounded. Each variation
+uses the same Gaussian estimate. The error in the integrand and these
+derivatives are therefore $O(1)$. For variations in $v$, each derivative
+of the initial section costs at most a fixed power of $H_b^{-1}$.
+The logarithm of the transverse derivative is the logarithm of its
+initial factor minus the integral of the $q$ derivative in
+\eqref{centralode}. Differentiating this formula shows that derivatives
+of $\log\Phi_i'$ of any of the fixed orders used here cost at most
+powers of $H_b^{-1}$, including derivatives in $v$. These estimates
+hold for $|v|\le H_b^M$ with a sufficiently large fixed $M$.
+
+\textbf{Contraction up to a stop.}
+Write $I$ for the integral in \eqref{exit}, and $P=\pi/d$.
+On the open domain,
+\[
+ I\ge \frac{c_1}{d}\log\frac{U_0}{my}.
+\]
+The same integral controls inverse powers of $\min P$. In the coordinate
+$\log U$, $P$ has bounded first derivative, and $P(U_0)$ is bounded
+below. Integrating $|\partial_{\log U}P|/P$ from a minimum to $U_0$
+gives $\log^+(1/\min P)\le C+C d I$. Derivatives of $I$ of each
+fixed order cost powers of $1/d,1/(my),1/\min P$ and $1+I$, by
+\eqref{pispeed} and $\partial_{\log U}C=-C(1-C)$. For any fixed
+loss exponent $j$ the logarithm of
+$\{(1+I)/(d\,my\min P)\}^j$ is at most
+\[
+ C_j\bigl(1+|\log d|+\log(1+I)+dI\bigr)=o(I).
+\]
+Indeed $I\ge c/d$ since $my\le U_0/2$, and $d\to0$ in the
+joint limit. The same losses cover composition with $\Phi_i$ by the
+preceding variation bounds. For the finitely many derivatives in
+question, we can therefore fix a small upper bound on $d$ so that
+the logarithmic loss is at most $I/2$ throughout the open domain.
+The differentiated tails are then $O(e^{-I/2})$.
+At a stop $I\to\infty$ even for a double root, so the derivatives
+through the stated order tend to zero at the boundary. Extension
+by zero is of that class by successive one-variable mean value
+estimates. Finally, for each prescribed $N$ we take $d$ small enough that
+\[
+ e^{-I/2}\le (my/U_0)^{c_1/(2d)}
+ \le (my/U_0)^N 2^{N-c_1/(2d)}
+ \le (hy)^N,\qquad h=m\sqrt d .
+\]
+At fixed $d>0$ the first inequality gives only a fixed power of $my$.
+Positivity follows from \eqref{centraljet}.
+\end{proof}
+
+\subsection{A reciprocal derivative without a pole}\label{recip}
+Taking reciprocals allows us to compare logarithmic slopes even
+when both passages approach stops. A dot denotes $y\partial_y$.
+\begin{lem}\label{reciplem}
+On the open domain \eqref{domain} put
+\begin{equation}\label{J}
+ J_i(y)=-d\log(y T_i'(y)),\qquad \PP_i(y)=-1/\dot J_i(y).
+\end{equation}
+Then $T_i'>0$. Only $\PP_i$ extends by the formula below across
+stops, with the sign and zeros of the \emph{entry} speed $\pi(my)$.
+Positivity there does not test the rest of \eqref{domain}.
+On compact $y$ intervals including zero,
+\begin{equation}\label{Papprox}
+ \PP_i(y)=m^2 y^2-\sigma\bc m y+\bg+o(1),\qquad
+ \PP_i(0)=\frac{B}{d(1-B)} .
+\end{equation}
+The approximation holds with five derivatives in $y$ and the bounded
+parameters. For bounded $c,g$ the following limits hold on compact
+sets with $y>0$ and $P_i(u)>0$ for every $u\ge y$,
+\begin{equation}\label{action}
+ J_i(y),\ -d\log T_i(y)\ \longrightarrow\
+ I_i(y)=\int_y^\infty \frac{\dd u}{u P_i(u)},\qquad
+ P_i(u)=u^2-\sigma c u+g
+\end{equation}
+with two such derivatives. If there is a limiting zero of $P_i$
+on $[y,\infty)$, both quantities diverge to $+\infty$ as the stop
+is approached from the allowed side.
+\end{lem}
+\begin{proof}
+With $L=\Lambda+\pi(\log v_i)^{\cdot}$ evaluated at $U=my$,
+\eqref{exit} gives
+\begin{align}
+ yT_i'&=\Phi_i'(v_e)v_e L/\pi,\label{Tder}\\
+ \PP_i&=\frac{\pi/d}
+ {L-\dot\pi+\pi\dot L/L+L v_e\Phi_i''(v_e)/\Phi_i'(v_e)}.\label{Pexact}
+\end{align}
+Here $L=1+o(1)$ with its derivatives of positive order tending to
+zero. For five derivatives in \eqref{Pexact} the two dotted
+terms require at most seven derivatives of the smooth entry data.
+In the last term use $\Phi_i''/\Phi_i'=\partial_v\log\Phi_i'$.
+Its derivatives cost only powers of $H_b^{-1}$ by the variation
+estimates after \eqref{centraljet}. Each differentiated product
+still has a factor $v_e$ or a derivative of it, bounded by
+$O(e^{-I/2})$ in Lemma~\ref{last}. Thus the term is $O_N(h^N)$ for
+each preassigned $N$, and
+\eqref{Pexact} with $v_e=0$ past a stop gives the extension. At $y=0$ we have $C=1$, $\pi=B$ and
+$\Lambda=1-B$. Both dotted terms vanish there. This proves
+\eqref{Papprox}. To verify \eqref{action}, integrate $\Phi_i'$
+between $0$ and $v_e$. The bounds on $\log\Phi_i'$ and Lemma~\ref{last}
+give $T_i=\Phi_i'(0)v_e(1+O_N(h^N))$ with the required derivatives.
+Thus, for $m=1$ and strict limiting positivity, both logarithms
+in \eqref{action} equal
+\[
+ \int_y^{U_0}\frac{\Lambda(U)}{U P(U)}\,\dd U
+ +\int_{U_0}^\infty\frac{\dd U}{U P_i(U)}+o(1),
+ \qquad P=\pi/d,
+\]
+by \eqref{exit}, \eqref{centraljet} and \eqref{Tder}.
+The first integral converges with two derivatives to the corresponding
+part of $I_i$. At a limiting zero it diverges by comparison with
+the nonintegrable limiting integrand. In $J_i$ the possible loss
+$d\log^+(1/\min P)$ is at most $O(d)+O(d^2 I)$ by Lemma~\ref{last},
+hence negligible compared with $dI$.
+\end{proof}
+
+When $m\to0$, the two actions $J_R(r)$ and $J_L(l)$ contain a
+common large part. We subtract before taking the limit.
+For $|b_1|<2$ put
+\begin{equation}\label{calL}
+ \LL(b_1)=\int_0^\infty\frac{2b_1\,\dd u}
+ {(u^2+1)^2-b_1^2u^2}=\frac{\pi b_1}{\sqrt{4-b_1^2}} .
+\end{equation}
+Indeed, averaging the integral with its transform under $u\mapsto1/u$
+gives the integral of $b_1/(t^2+4-b_1^2)$ on $\R$ in $t=u-1/u$.
+In particular $\LL'(0)=\pi/2$.
+
+\begin{lem}\label{largelem}
+In \eqref{large}, on compact subsets of $|\bc|<2$ and
+$0<r,l<\infty$,
+\begin{equation}\label{largediff}
+ J_R(r)-J_L(l)=\LL(\bc)-\log(r/l)+o(1).
+\end{equation}
+The same formula holds for $d\log(T_L(l)/T_R(r))$. The errors tend
+to zero with two derivatives in $a,K,\bc,\delta$ and in $r,l$, keeping
+$\bg=1$.
+For $\bc\to\pm 2$ through allowed passages the differences tend to
+$\pm\infty$. For $r,l\to0$ with bounded $r/l$ and $l/r$,
+the statements remain valid with logarithmic derivatives in $r,l$.
+\end{lem}
+\begin{proof}
+First take $r=l=1$. Use \eqref{centraljet} and subtract the two
+integrals in \eqref{exit} before taking limits. In \eqref{pispeed}
+the term $-d(2-C)$ in $d\Lambda/\pi$ cancels. The remaining
+difference divided by $U$ is bounded at zero with the indicated
+parameter derivatives, since the common constant term is one and
+the drift corrections are $O(H_b|\delta| U^2)$ on the bounded box.
+The integral tends to \eqref{calL}. The entry and exit factors outside
+the exponent give $o(1)$ in the difference after multiplication by
+$d$. For $\bc\to2$ the integral on the right diverges at $U=1$
+and the other is bounded there. The argument at $-2$ interchanges
+sides. For variable lower bounds use \eqref{J} and \eqref{Papprox}.
+Both $\PP_i$ have the same value $1/(1-B)$ at zero and
+$\PP_i(y)-\PP_i(0)=o(1)y$ on bounded intervals. Integrating gives
+\eqref{largediff}, since $B\log(r/l)=o(1)$. For the undifferentiated
+tails one uses \eqref{Tder} and
+$T_i=\Phi_i'(0)v_e(1+O(h^N))$ for any fixed $N$.
+\end{proof}
+
+Finally, for an increasing coordinate $z$ write
+\begin{equation}\label{rates}
+ u_R=-r_z/r,\qquad u_L=-l_z/l.
+\end{equation}
+They are positive on the upper passages in Section~\ref{sec:upper}.
+At fixed field, scales, projection and sections the maps compose as
+\[
+ Q\longmapsto(r,l)\ \xrightarrow{\ \eqref{domain}\ }\ (F_R,F_L)
+ \longmapsto f,\qquad -(F_i)_z=u_i r_i T_i'(r_i).
+\]
+The last identity uses the independence of $F_i^0$ from the turn.
+By \eqref{shoot} and \eqref{J},
+\begin{align}
+ D&=J_R(r)-J_L(l)+d\log(u_L/u_R),\label{D}\\
+ \calN&=\PP_R(r)\PP_L(l)D_z \nonumber\\
+ &=u_R\PP_L(l)-u_L\PP_R(r)
+   +d\PP_R(r)\PP_L(l)\,\partial_z\log(u_L/u_R).\label{N}
+\end{align}
+We extend $\calN$ past a stop by the last line of \eqref{N}
+for parameter differences. Its zeros detect zeros of
+$D_z$ only where both passages exist.

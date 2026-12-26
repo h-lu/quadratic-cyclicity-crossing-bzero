@@ -1,0 +1,196 @@
+\section{Passage from the upper saddle to infinity}\label{sec:corner}
+
+The remaining limit has $K\to0$, $s\to0$ and $a=1$.
+For $K<0$ it includes an upper saddle whose eigenvalue ratio
+is unbounded. For $K\ge0$ the turn can go to infinity. The same
+flight in \eqref{etadef} treats both, with $w$ decreasing. Write
+$v=w-\tau$, so $v>0$.
+
+\subsection{A scalar derivative test}\label{scalar}
+To locate the zeros of $D_z$ we compare the rates of change of the
+two feet. By \eqref{etadef} and \eqref{zerofeet} there are smooth
+positive functions $U,V$ with
+\[
+ u_R=\eta U,\qquad u_L=vV,\qquad
+ E=\partial_z\log(u_L/u_R)=1+o(1).
+\]
+Here $U$ is a smooth function of $\eta$ and $V$ tends to one, since
+$V=j(w)(1+w C_L'/C_L)$. Explicitly
+$E=1-wj(w)-wvj(w)V_w/V+\eta U_\eta/U$.
+All these functions have bounded derivatives in $w$ up to the fixed
+orders used below. Put
+\begin{equation}\label{cornerN}
+ \rho=\PP_R(r_*),\quad \PP_R(r)=\rho+\eta P,\quad
+ Q_1=\PP_L(l),\quad G=vV-d Q_1 E.
+\end{equation}
+Then \eqref{N} takes the exact form
+\begin{equation}\label{cornerNeq}
+ \calN=-\rho G+\eta H_1,\qquad H_1=UQ_1-PG.
+\end{equation}
+We have $G_w=1+o(1)$ with $G_{ww}$ bounded. At an actual passage
+$\PP_R(r)>0$, hence $\rho\ge-C\eta$.
+
+We first give the uniform division needed if the two terms both
+vanish on a family of centers. For bounded $c,g$,
+\begin{equation}\label{rhoeq}
+ \rho=(-1+o(1))A_0+(1+o(1))\Delta+O(|\delta|),\qquad
+ H_1=\rho H_2+\Delta H_3+\delta H_4,
+\end{equation}
+where the $H_i$ are bounded with two $w$ derivatives, and
+$H_3$ is bounded away from zero and positive. Indeed
+$r_*\to1$ and $\partial_c\rho\to-1$, $\partial_g\rho\to1$.
+On \eqref{lv}, $\rho=0$, and \eqref{cornerNeq} vanishes on every
+regular turn. Hence $H_1=0$ there even at the limiting endpoint
+by continuity. Subtract first at $\rho=0$ by varying $c$, then
+at $\delta=0$ and $\Delta=0$. If the root $\tau$ moves, use
+$w-\max(0,\tau)$ in these subtractions. The derivatives are bounded
+by the flat estimate after \eqref{zerofeet}. At $h,K,w=0$ the
+limiting $H_1$ at $\rho=0$ is $U(0)g$, with $U(0)>0$ independent
+of $c,g$, since all dependence on $c,g$ in the upper equation is
+multiplied by $\eps$. Also $\Bs(k)/\eps\to0$. Thus at $\rho=0$
+the limiting $\Delta$ difference quotient is $U(0)>0$.
+
+By \eqref{rhoeq} and $|\delta|=o(M)$ we have $M\asymp|\rho|+|\Delta|$.
+To absorb $\delta H_4$, divide by whichever of $\rho,\Delta$
+is larger in absolute value. It is constant in $w$, so the change in
+its coefficient is $o(1)$ in $C^2$. We obtain
+\begin{equation}\label{signcorner}
+ \calN=-\rho Z+\eta\Delta J,\qquad
+ Z=G-\eta\widetilde H_2,\qquad
+ Z_w=1+o(1),\quad J>c_1>0 ,
+\end{equation}
+where $Z,J$ have bounded second derivatives. In \eqref{large},
+$\rho\to1$ and $Q_1\to1$. One can instead use
+$\calN=-\rho(G-\eta H_1/\rho)$, where $G-\eta H_1/\rho$ increases
+strictly in $w$.
+
+For $\Delta\le0$ a lower bound on $Z$ will exclude an extra zero
+of $D_z$ by controlling the derivative of $\eta J/Z$.
+\begin{lem}\label{Zpos}
+For bounded $c,g$ and $\Delta\le0$ one has $Z\ge v/2$ on the
+actual passages as $w,\tau\to0$.
+\end{lem}
+\begin{proof}
+If $\tau\le0$, $g\le\Bs/\eps=O(|\tau|)$, including $g\le0$
+at $\tau=0$. By \eqref{Papprox} at zero and bounded derivatives,
+$Q_1\le C(|\tau|+w)\le C v$.
+For $\tau>0$ estimate $Q_1$ first at $w=\tau$. At the center
+\eqref{lv} it vanishes by \eqref{lvfeet}. Its derivative at fixed $K$ with respect to
+$g$, along $\rho=0$ and $\delta=0$, is $1+o(1)$.
+The derivative in $\rho$ at fixed $g,\delta$ is
+$-\tau(C_L(0)+o(1))$. In fact
+$\PP_L(0)=g/(1-B)$ is independent of $c,\delta$ and
+$\partial_c\PP_L'(0)\to1$. The derivatives in $c$ of $\tau$
+and $C_L$ are $o(\tau)$ and $o(1)$, respectively, by
+\eqref{HA} and \eqref{zerofeet}. Also the $\delta$ derivative
+of $Q_1(\tau)$ at fixed $\rho,g$ is $O(\tau)$.
+These estimates follow by differentiating at the moving endpoint,
+so no division by $w-\tau$ occurs. Integrating first on $\rho=\delta=0$,
+then varying $\delta$ at $\rho=0$, and finally varying $\rho$, gives
+\begin{equation*}\tag{\ref*{signcorner}a}\label{Qend}
+ Q_1(\tau)=(1+o(1))\Delta
+    -\tau(C_L(0)+o(1))\rho+O(\tau|\delta|).
+\end{equation*}
+In the second term $\tau$ can be taken at the final parameters,
+since $\tau/(-K)\to1$ uniformly. Now $\Delta\le0$ and
+$|\delta|=o(|\Delta|+|\rho|)$ give $Q_1(\tau)\le C\tau\max(0,-\rho)$.
+On the physical interval $\max(0,-\rho)\le C\eta$. Hence
+$Q_1(w)\le C(v+\tau\eta)$. Since $\eta=o(v)$ and $V\to1$,
+\eqref{cornerN} and \eqref{signcorner} give the result.
+\end{proof}
+
+For $Z>0$ the only variable ratio in the zero equation
+\eqref{signcorner} is $\eta J/Z$. The sign of its $w$ derivative
+is the sign of
+\begin{equation}\label{dercorner}
+ Z-wvj(w)Z_w+wvj(w) Z J_w/J .
+\end{equation}
+The derivative of \eqref{dercorner} in $w$ is $1+o(1)$.
+Thus in the increasing $z$ direction the ratio decreases and then
+may increase, with at most one simple critical point.
+If $Z\ge v/2$ the expression is positive.
+If $\Delta>0$ and $\rho\le0$, the condition $\rho\ge-C\eta$
+will also be used when $Z<0$.
+
+\subsection{Ordering the signs}\label{cornersigns}
+The following estimates include very small $\Delta$. Choose a large fixed cut as in Section~\ref{prefix}.
+The cut lies in this chart by first taking its limiting reciprocal
+height sufficiently small.
+
+\textbf{Case 1. $|\rho|/|\Delta|\to0$, $\Delta\ne0$.}
+By \eqref{rhoeq}, $A_0/\Delta\to1$.
+In the limiting upper problem $K=0$, $a=1$, and $S$ increases
+to one. Thus $D,D_z$ have the sign of $\Delta$ at the cut
+by \eqref{leading} or \eqref{normlimit}.
+Indeed, for $\Delta$ with nonzero limit we have $c\to1+\lim g$.
+The limiting left polynomial must be nonnegative down to zero
+and the right one down to one. The latter factors as
+$(r-1)(r-\lim g)$, so $0\le\lim g\le1$ and neither polynomial
+has an earlier interior double root.
+
+If $\Delta<0$, Lemma~\ref{Zpos} and \eqref{dercorner} show that
+$D_z$ is negative or changes once from negative to positive.
+All zeros of $D$ then have positive derivative. If $\Delta>0$ and
+$\rho>0$, on $Z>0$ the possible signs of $D_z$ are $+,-,+$,
+by \eqref{dercorner}. On $Z\le0$ its sign is positive.
+As in Section~\ref{comparable} the only possible zeros of $D$
+are a descending and then an ascending zero, or a single double
+minimum. If $\Delta>0$ and $\rho\le0$, the sign is positive
+throughout. For $Z\ge0$ this follows from \eqref{signcorner}.
+For $Z<0$ use $|\rho|\le C\eta$ and the exact expression
+$\calN=\eta UQ_1-\PP_R G$. If $G\le0$ this gives positivity
+immediately. If $G>0$ and $Z<0$, then $G=O(\eta)$ and
+$dQ_1 E\sim v V$. Thus $\PP_R=O(\eta)$ and
+$\PP_R G=O(\eta^2)=o(\eta Q_1)$ since $\eta=o(v)$.
+
+\textbf{Case 2. $|\Delta|\le C|\rho|$, $\rho\ne0$.}
+Here $\calN=-\rho(Z-\eta\Delta J/\rho)$ and
+$\partial_w(Z-\eta\Delta J/\rho)=1+o(1)$.
+For $\rho>0$, $D_z$ can change only from negative to positive.
+If also $\Delta\le0$, then $Z-\eta\Delta J/\rho>0$
+by Lemma~\ref{Zpos}. In this case $D$ at the cut is negative.
+Indeed $A_0=\Delta-\rho+o(|\rho|)$ and $S<1$ there.
+An earlier left double root, if present, gives the same negative sign.
+
+For $\rho<0$, the necessary condition $\rho\ge-C\eta$ gives
+$|\Delta|+|\rho|=O(\eta)$ at the actual turns.
+For $\tau>0$, comparison
+to \eqref{lv} at fixed $w-\tau$ gives $Q_1\le C(v+|\Delta|+|\rho|)$,
+since the left value on \eqref{lv} vanishes at $w=\tau$.
+For $\tau\le0$ use $Q_1(0)=g/(1-B)$ and $|\Bs|/\eps=O(|\tau|)$.
+Thus $Z\sim v$ and $D_z>0$. If $\Delta\ge0$ the value at
+the cut is already positive since $A_0=\Delta-\rho+o(|\rho|)$.
+For $\Delta=0$ these statements exclude any zero. In \eqref{large}
+only the pattern from negative to positive is possible, since
+$\rho\to1$.
+
+\subsection{The equality of the exponents}\label{expo}
+For $K\ge0$ the endpoint has $w=0$. We determine when $D_z$
+can return to positive values after being negative, as required
+for an ascending zero of $D$ after a descending one. Put
+\[
+ m_-=\frac{1-\sqrt{1-4(1-B)K}}{2(1-B)},\qquad
+ \Lambda_0=\sqrt{1-4(1-B)K}.
+\]
+These are the value of the center graph at $t=0$ and the absolute
+strong eigenvalue there in \eqref{tchart}. At $w=0$,
+$V(0)=j(0)$ and $-\tau W(0)=m_-$ by \eqref{centralnf}.
+Thus $vV=m_-/\Lambda_0$, $\eta=0$ and $E=1$. Also
+$dQ_1(0)=B/(1-B)$ by \eqref{Papprox}. Therefore
+\begin{equation}\label{G0}
+ Z(0)=G(0)=\frac{m_-}{\Lambda_0}-\frac B{1-B}.
+\end{equation}
+The expressions $Z-\eta\Delta J/\rho$ in Case 2 and
+$G-\eta H_1/\rho$ in \eqref{large} likewise equal $G(0)$ at zero.
+Since $h=\alpha$,
+\[
+ G(0)<0\ \Longleftrightarrow\ (1+2B)\Lambda_0>1
+ \ \Longleftrightarrow\ B>0,\quad 0\le k<\kb(B,\alpha).
+\]
+If $G(0)\ge0$, then $Z(w)\ge w/2$ and \eqref{dercorner}
+is strictly positive for $w>0$, even at equality in \eqref{G0}.
+Thus in Case 1 with $\Delta>0$ only a descending zero is possible.
+Both other expressions increase strictly from $G(0)$, so $D_z$
+has constant sign there. Again \eqref{prefixrule} allows only
+a descending zero for $\Delta>0$. Hence for $K\ge0$ a second
+zero of $D$, including a double minimum, requires $G(0)<0$.

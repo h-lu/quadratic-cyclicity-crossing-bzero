@@ -1,0 +1,268 @@
+\section{Attaining the bounds in a single field}\label{sec:realize}
+
+We prescribe $B,k,\alpha$ along a sequence and use $b$ to choose
+the sign of the comparison at two ordinary turns. We then fix one
+drift for the whole field. To keep track of very small asymmetries
+we first give a relative estimate for the comparison with an endpoint.
+
+\subsection{Matching at a later turn}\label{match}
+We compare an earlier ordinary turn with a later position $E$.
+Use one choice of $h,H_b,V_0,U_0$, projections and maps $\Phi_i$
+for the two positions. Write $T_i(T)$ for the tail on side $i$ at
+the foot of the turn of scaled height $T$, and similarly at $E$.
+Use the extensions of \eqref{arrival} at $E$. We consider the
+following choices as the coefficients tend to zero.
+\begin{itemize}
+\item At a later ordinary turn fix its scaled height and use
+$h\asymp h_{Q(E)}$.
+\item For $k<0$ take the upper saddle, with
+$h=\max(\sqrt{|k|},\alpha)$, $s=\tau$, $Q(E)=1/(h^2\tau)$.
+For $K$ bounded away from zero we use \eqref{negfeet} after a bounded
+rescaling. For $K\to0^-$ use $w=\tau$ in \eqref{zerofeet}.
+\item For $k\ge0$, $h_\infty=\max(\sqrt k,\alpha)>0$, take
+$Q(E)=\infty$. Use $h=\alpha$, $w=0$ if $k/h_\infty^2\to0$.
+Otherwise, after extraction take $h=\sqrt k\asymp h_\infty$
+and $s=0$ in Section~\ref{uppos}.
+\end{itemize}
+In the last case put $H(\infty)=\max(h_\infty,|b|,\sqrt{|B|})$.
+Use either bounded $c,g$ or \eqref{large} with $\limsup|\bc|<2$.
+In particular the upper position $E$ is prescribed even if a bottom
+passage fails.
+
+\begin{lem}\label{matchlem}
+Along the sequences just specified there is a unique small solution
+$\delta_e$ of the extended equation $f(E)=0$. It satisfies the bound
+$|\delta_e|\le h_{Q(E)}^{2/H(Q(E))}M_{\rm ph}$ of \eqref{deltaest},
+with $h_{Q(E)}=h_\infty$ at infinity. In the same scale let $T$ be an
+earlier ordinary turn with $0<\lim T<\infty$ and both limiting
+feet strictly larger than at $E$.
+If $M_{\rm ph}>0$, the sign of $f(T)$ at $\delta_e$ is that of
+the normalized limit in \eqref{normlimit}, or in \eqref{largediff}
+after division by $|\bc|+a$, provided the limit is nonzero.
+\end{lem}
+\begin{proof}
+At $E$ the equation is $\delta L_0+T_L(E)-T_R(E)=0$.
+Hold the specified scaled height, $s-\tau=0$, $w-\max(0,\tau)=0$
+or $s=0$ fixed. We need two parameter derivatives of the endpoint
+feet for the differences in Lemma~\ref{delta}.
+
+For $K=1$ the left foot at infinity is zero. With $\lambda<2$
+the right one is zero too, since the flight at $t=0$ crosses the
+entry section in finite time for each fixed field. With $\lambda>2$
+separated from two use \eqref{posfeet}. Near two hold $\lambda$
+fixed in the parameter differences. For $\lambda\ge2$ take
+$Z\to\infty$ in Step 2 of Lemma~\ref{bottle}. In its smooth
+expression for $r$ set
+\[
+ s=0,\qquad y=(\lambda+\sqrt{\lambda^2-4})/2 .
+\]
+This is the limit in \eqref{auto}, including $y=1$ at equality.
+The two derivatives in the remaining parameters stay bounded.
+For $\lambda<2$ the zero limit also follows from $v=0$ in Step 3.
+No derivative across $\lambda=2$ is needed. For the other choices
+of $E$ the same bounds follow from Sections~\ref{finite},
+\ref{upneg} and \ref{upzero}.
+
+Thus the tails and their first drift derivatives are flat by
+Lemma~\ref{last}. The derivative of the extended difference
+tends to $\sqrt{2\pi}$ by \eqref{shift}, and its value at zero is
+flat. This proves existence and uniqueness. Steps 1 and 2 of the
+proof of Lemma~\ref{delta} use only the extended equality at $E$
+and the indicated bounds on the feet. Since $h\asymp h_{Q(E)}$
+and $H(Q(E))\to0$, they give the stated estimate even when $E$
+is not a regular turn.
+
+At this one drift let $R_i=T_i(E)/T_i(T)$. The constants
+$\Phi_i(0)$ cancel exactly,
+\[
+ f(T)=f(T)-f(E)=T_L(T)(1-R_L)-T_R(T)(1-R_R).
+\]
+Thus when $R_i<1$,
+\begin{equation}\label{matchformula}
+ \sgn f(T)=
+ \sgn\left[d\log\frac{T_L(T)}{T_R(T)}
+           +d\log\frac{1-R_L}{1-R_R}\right].
+\end{equation}
+If the later foot is zero or blocked then $R_i=0$. Otherwise by
+\eqref{arrival} the factor $\Phi_i'(0)$ cancels in the ratio.
+Up to a smooth positive entry factor and a factor $1+O_N(h^N)$
+with derivatives, $R_i$ is the exponential of minus the integral
+in \eqref{exit} between the two feet. In the variable $U=my$ the
+logarithmic length has a positive lower bound. At its upper end
+$P=\pi/d$ stays bounded below since $T$ is ordinary. Thus the
+minimum estimate of Lemma~\ref{last} on this shorter interval
+gives $R_i=O(e^{-c_1/d})$, with two bounded-parameter derivatives,
+including across stops. For $m\to0$ differentiation after $U=my$
+costs inverse powers of the smaller $y$, with no loss in $m$,
+by \eqref{pispeed}.
+
+For the sign assertion assume $M_{\rm ph}>0$.
+At zero drift both ratios agree at symmetry and on \eqref{lv}
+by closure and $F_i^0=0$, using limits of the ovals at $E$.
+When $M\to0$ subtract as in \eqref{normlimit}. Near coalescence
+vary $g$ along $c=aq_0$ with $a=\lambda\sqrt{1-\eps g}$ as in
+Lemma~\ref{delta}. The feet stay separated on
+the interpolation segments. Indeed for $a\to0$ the limiting upper
+feet are independent of the interpolated $g$, and positivity at
+$T$ holds along the segment as in Lemma~\ref{regular}. For $a$
+bounded away from zero the changes tend to zero. The mixed
+derivative bound therefore supplies the factor $a|\Delta|$ even
+at symmetry. In \eqref{large} subtract at symmetry when
+$|\bc|+a\to0$. Together with \eqref{deltaest}, this gives
+$o(M)$ or $o(|\bc|+a)$ for the second term of \eqref{matchformula}.
+Apply Lemma~\ref{regular} to the first.
+\end{proof}
+
+\subsection{The ordinary pair of signs}\label{twosigns}
+We first choose two ordinary heights giving opposite signs at matching.
+For bounded $c,g$ and $a\Delta\ne0$ take a small constant
+$\theta>0$ and set
+\begin{equation}\label{choose}
+ c=aq_0+\theta a\Delta .
+\end{equation}
+The weighted mean of $S_1$ in \eqref{normlimit} up to $e$ is
+$2e/5+o(e)$ at zero. Indeed $W\sim 2\sqrt{2e}$ and
+$S_1\sim2e/3$ uniformly for bounded coefficients.
+Since $e\sim T$, the ordinary trial heights $T^{(1)}=\theta$,
+$T^{(2)}=5\theta$ give signs $\sgn\Delta,-\sgn\Delta$.
+We may take $T^{(3)}=8\theta$ as an additional ordinary height
+with the second sign. The estimates are uniform for $\theta$ sufficiently
+small on a compact scaled coefficient set. Although the signs can
+be arbitrarily small before normalization, they are strict in
+\eqref{normlimit} after division by $M$.
+
+In \eqref{large} with $a>0$, take $\bc=\mu a$ with $\mu>0$ small.
+Since $\log(r/l)/a$ tends to zero at $T=0$ and is strictly positive
+at small fixed $T>0$ by \eqref{largep}, we can take
+$0<T^{(1)}<T^{(2)}$ with signs $+,-$ in \eqref{largediff}.
+First fix $T^{(2)}$, then $\mu$, then $T^{(1)}$.
+The assertion remains strict after division by
+$a$ when $a\to0$.
+
+\subsection{Opening the two outer passages}\label{opening}
+Assume one of the first two rows of Theorem~\ref{projectionth}.
+Take $h=\max(\sqrt{|k|},\alpha)$, so $a>0$. When $k<0$ there is
+an upper saddle. When $k\ge0$, \eqref{binf} gives $h=\alpha$,
+$K\to0$ and $B>0$. In both cases $\Delta>0$.
+Use \eqref{choose} or the large-scale choice in
+Section~\ref{twosigns}, and match at the upper endpoint $E$
+by Lemma~\ref{matchlem}.
+
+We verify the domain test, including when the opening tends to zero.
+For $K<0$ bounded away from zero the limiting endpoint feet are
+the positive roots of $r^2-ar+K$ and $l^2+a l+K$, respectively.
+For $K\to0$ they tend to one and zero. In the bounded case
+the right slow value there is
+\[
+ \PP_R(r_*)=\Delta(1-\theta a r_*+o(1)).
+\]
+For $K<0$ the left one is
+$\PP_L(l_*)=\Delta(1+\theta a l_*+o(1))$, with $l_*$ as in
+\eqref{negfeet} or $l_*=l(\tau)$ in \eqref{zerofeet}. These are parameter differences from the
+exact zero values in \eqref{lvfeet}. The derivative limits follow
+from \eqref{Papprox}, \eqref{negfeet} and \eqref{zerofeet}.
+They hold even for $\Delta$ smaller than every power of $h$,
+by \eqref{deltaest}. For $K\ge0$, $\PP_L(0)=g/(1-B)>0$.
+Before the shift in $c$, the derivatives $2r_*-c,2l_*+c$ at
+the feet tend to $\sqrt{a^2-4K}$ for $K<0$ and to one for
+$K\to0$. They stay positive for small $\theta$.
+The limiting derivatives increase beyond the feet. Hence the speeds
+stay positive up to $U_0$ by \eqref{Pexact} and \eqref{pispeed}.
+In \eqref{large} use $|\bc|<2$ with a strict margin.
+For $K<0$ both endpoint feet are positive and \eqref{domain} holds.
+For $K\ge0$ the left foot is zero at $E$, so \eqref{domain} holds
+only on the approach to $E$ on that side. These strict speed
+inequalities persist for nearby drifts in each fixed field.
+By Lemma~\ref{matchlem},
+\begin{equation}\label{pair}
+ f(T^{(1)})>0,\qquad f(T^{(2)})<0,\qquad f(E)=0
+ \quad\text{at }\delta=\delta_e.
+\end{equation}
+
+\textbf{An upper saddle.}
+When $K<0$, $A(\tau)>0$. In the bounded case this follows from
+$c=O(a)$ and \eqref{deltaest}, and in \eqref{large} from
+$\eps c=h\sqrt B\,\mu a$. Hence $p_R>p_L$ by \eqref{pq}.
+For $K$ bounded away from zero we use \eqref{negfeet}.
+When $K\to0^-$ we first fix the field, then apply
+Lemma~\ref{saddle} at its hyperbolic saddle with initial line
+$p=0$. This gives the same powers, without uniform remainder
+constants as a weak eigenvalue tends to zero.
+The two bottom continuations have positive foot derivatives.
+With $t_1=s-\tau$ we get
+\begin{equation}\label{pulse}
+ f-f(E)=A_L t_1^{p_L}(1+o(1))
+             -A_R t_1^{p_R}(1+o(1)),\qquad A_L,A_R>0.
+\end{equation}
+Here we take $t_1\downarrow0$ after fixing the field. In particular
+$f>0$ just before the endpoint in \eqref{pair}.
+
+\textbf{Unbounded height.}
+When $K\ge0$ the right foot is regular at $r_*$ and the left
+foot tends to zero in \eqref{zerofeet}. By \eqref{exit} and
+$\pi(0)=B$, $\Lambda(0)=1-B$, the left tail is a positive
+constant times $w^{(1-B)/B}(1+o(1))$. The change of right tail
+from its limit is a positive constant times $\eta(w)(1+o(1))$.
+For $K>0$, \eqref{etadef} gives $\eta$ of order
+$w^{\Lambda_0/m_-}$ with positive leading coefficient.
+For $K=0$ it is flat in $w$. Thus $G(0)<0$ in \eqref{G0}
+means precisely that the left term decays more slowly.
+Again $f>0$ just before $E$.
+
+Choose a regular turn $T^{(+)}$ between $T^{(2)}$ and $E$ with
+$f(T^{(+)})>0$. Decrease $\delta$ slightly, retaining all three
+strict signs. Then $f(E)<0$ by the positive derivative in
+Lemma~\ref{matchlem}. Taking a last regular turn sufficiently close
+to this field's endpoint gives signs $+,-,+,-$ at four actual turns.
+All four lie above $Q_c$ since $T^{(1)}/h^2\to\infty$.
+By \eqref{highcount} with $n=3$ the three roots are simple.
+By \eqref{return} they are repelling, attracting and repelling
+in order of increasing height. Lemma~\ref{unique} gives convergence
+to $H$.
+For each fixed field at matching, one can take $T^{(+)}$ arbitrarily
+close to $E$ and still have $f(T^{(+)})>0$. Thus as $\delta$ increases
+back to $\delta_e$ the outer root tends to $E$. When $K<0$ the
+limit orbit consists of the two separatrices of the upper saddle
+and their common endpoint. When $K\ge0$ the height is unbounded.
+In either case the other two roots stay separated from $E$,
+by retaining one fixed choice of $T^{(+)}$.
+
+\subsection{One and two cycles}\label{oneandtwo}
+For the third row of Theorem~\ref{projectionth} take
+$h=\max(\sqrt{|B|},\sqrt{|k|},\alpha)$ and \eqref{choose}.
+All three turns in Section~\ref{twosigns} are ordinary.
+Match at the actual turn $T^{(3)}$ by Lemma~\ref{matchlem}.
+The opposite signs at $T^{(1)},T^{(2)}$ give one cycle and the
+equality at $T^{(3)}$ gives another.
+Both are simple by \eqref{highcount} with $n=2$.
+
+For the fourth row take $h=\sqrt{|k|}$, so $K=-1$, and
+$c=\theta\Delta$ in bounded scales, or $\bc=\mu$ in \eqref{large},
+both positive with small constants. The two slow passages at the
+upper saddle are open by the endpoint calculation of
+Section~\ref{opening}, now with coefficients $1-\theta r_*$
+and $1+\theta l_*$. At the matching drift a fixed small ordinary
+turn has positive $f$ by \eqref{normlimit} or \eqref{largediff}.
+Here $A(\tau)<0$, since the $\delta$ term is flat relative to $c$
+or $\bc$. The powers in \eqref{pulse} have the opposite order,
+so $f<0$ just before $E$. Increasing the drift slightly gives
+the signs $+,-,+$ at regular turns and two simple cycles by
+\eqref{highcount} with $n=2$.
+
+For the last row take $h\to0$ with $|B|+|k|+\alpha^2=o(h^2)$
+and fix small positive $c,T$. Both passages are regular.
+The equation $\delta L_0+T_L(T)-T_R(T)=0$ has a unique small
+solution by \eqref{shift} and the flat tail and derivative estimates
+of Lemma~\ref{last}. In the limit $a=K=g=0$, so integrating
+\eqref{leading} gives $D^0=\int_0^e c W(t)\,\dd t>0$.
+Thus $D>0$ and this cycle is hyperbolic by \eqref{return}.
+In all three rows the smallest height tends to infinity, giving
+convergence by Lemma~\ref{unique}.
+
+If some fixed accuracy in coefficients and Hausdorff distance
+were unattainable for arbitrarily small prescribed $(B,k,\alpha)$,
+a sequence in one row would have a subsequence covered by
+its construction. This contradiction gives the sequential
+assertion of Theorem~\ref{projectionth} by taking accuracies
+tending to zero. Taking $(B,k,\alpha)=(0,-h^2,h)$ proves
+sharpness at $X_0$ in Theorem~\ref{main} with $B$ fixed.

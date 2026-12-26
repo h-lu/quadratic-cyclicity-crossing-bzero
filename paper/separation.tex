@@ -1,0 +1,475 @@
+\section{Distances to the finite chain}\label{sec:separation}
+
+For three distinct cycles the comparison of the arrival derivatives
+between the second and third turns restricts the position of the
+outer cycle. We use this fact for the lower bounds of
+Theorem~\ref{metric}. To prove sharpness we construct three cycles
+arbitrarily close to a triangle at a fixed field near $X_0$.
+Throughout this section $D$ denotes the positive parameter of $F(D)$.
+
+\subsection{The position of the outer cycle}\label{outerloc}
+Normalize the sequence in Theorem~\ref{metric} as in
+Section~\ref{slice}, reflecting if needed. The reflection fixes
+$F(D)$ and $H$ as sets. Write $Q_3$ for the largest of the three
+turn heights in the normalized coordinates. The changes back to the
+original coordinates act on the hemisphere by linear homogeneous
+lifts followed by normalization. Apart from the possible reflection,
+they tend to the identity. In particular they multiply the spherical
+height $Z$ by $1+o(1)$ uniformly, even at points arbitrarily near
+the equator.
+
+By \eqref{rolle} there is a zero of
+$\log((F_L)_Q/(F_R)_Q)$ between consecutive turns.
+Proposition~\ref{orientation} gives one descending crossing between
+the first two and one ascending crossing between the last two.
+In particular $\Delta>0$ and $\alpha>0$ after reflection.
+Step 1 of its proof excludes a finite interior ascending crossing
+and Step 2 excludes $K=1$. The case of Lemma~\ref{domlem} cannot
+coexist with the earlier zero. This leaves two possibilities after
+extraction.
+\begin{enumerate}
+\item In \eqref{negfeet} take $h=\sqrt{|k|}$, $K=-1$, with $a$
+bounded. We have $h^2 Q_3\to1$, since this holds at the ascending
+zero and the upper restriction is $1/(h^2 Q_3)>\tau\to1$.
+In particular the right foot of the third turn satisfies
+$r=r_\infty+o(1)\ge 1-o(1)$ by \eqref{starfeet}.
+\item In \eqref{zerofeet} take $h=\alpha$ and $K\to0$.
+Then $h^2 Q_3\to\infty$ and $r\to1$.
+\end{enumerate}
+
+We record how to read this foot in the original disc. Fix
+$0<\phi<\pi/2$. On the right arc between $V=V_0$ and $U=U_0$
+take a point with $q=1+x\tan\phi$. There is such a point since
+$q/x\to\infty$ at entry and $q=o(1)$ at exit. At that point
+$V=H_b(m+u)(\tan\phi+1/x)=o(1)$, so $u/U=1+o(1)$ by the projection
+of Section~\ref{project}. As $U$ is increasing, $U\ge mr$. Hence
+the point has spherical height
+\begin{equation}\label{angular}
+ Z=(1+o(1))H_b U\cos\phi\ \ge\ (1-o(1))h r\cos\phi .
+\end{equation}
+This estimate still holds after returning to the original coordinates.
+The limiting direction is $(\pm\cos\phi,\sin\phi,0)$.
+
+If $H_b=h$ and $c,g$ are bounded, \eqref{angular} is an asymptotic
+equality. Indeed $r$ is bounded above and away from zero, and at
+the point in question $V\asymp h$ while the graph height is $O(h^3)$.
+The elapsed time in \eqref{linear} is $O(1+|\log h|)$ by the
+normal equation. Therefore $U/r=1+O(h^2(1+|\log h|))$.
+
+The parabolic part of $F(D)$ has equation
+\begin{equation}\label{spherepar}
+ Z=D Y+\sqrt{D^2Y^2+D(1+2D)X^2}
+\end{equation}
+in spherical coordinates $(X,Y,Z)$, by \eqref{chain}.
+Any point of $F(D)$ tending to the limiting direction in
+\eqref{angular} must be on this part, since $\sin\phi>0$.
+Its height is $(1+o(1))\sqrt D\cos\phi$.
+
+\subsection{Lower bounds in both metrics}\label{metriclow}
+Suppose first that the third cycle is at Hausdorff distance at most
+$(1-\xi)D$ from $F(D)$ for some fixed $\xi>0$. At the upper turn
+the original spherical coordinates have $Y=1+o(1)$ and
+$Z=(1+o(1))/Q_3$. A nearest point of $F(D)$ there has
+$Z\ge(2-o(1))D$ by \eqref{spherepar}. Since the absolute difference
+of heights is bounded by spherical distance,
+\[
+ 1/Q_3\ge (1+\xi-o(1))D .
+\]
+At the oblique point in \eqref{angular} a nearest point of $F(D)$
+has the same limiting direction. Thus \eqref{spherepar} gives
+\[
+ (1-o(1))hr\cos\phi\le(1+o(1))\sqrt D\cos\phi+O(D).
+\]
+Hence $hr\le(1+o(1))\sqrt D$ for fixed $\phi$. In the first
+possibility of Section~\ref{outerloc} we have $h^2 Q_3\to1$ and
+$r\ge1-o(1)$, a contradiction. In the second one $h^2 Q_3\to\infty$
+and $r\to1$, again impossible. This proves the distance assertion
+in \eqref{metricmin}, even for the outer cycle alone.
+
+For the coefficient assertion it suffices to consider $e_D=O(D)$.
+Denote by $p_{20},p_{02}$ the coefficients of $x^2,y^2$ in the
+first component of $Y_D-X_{-D}$. The infinitesimal affine and time
+action in Section~\ref{slice} has neither term. Thus the normalized
+coefficients satisfy
+\begin{equation}\label{linearcoeff}
+ B=-D+p_{20}+O(D^2),\qquad k=-p_{02}+O(D^2),
+ \qquad \alpha=O(D).
+\end{equation}
+Theorem~\ref{projectionth} requires $B>\Bs(k)$, whence
+$p_{20}+p_{02}\ge D-O(D^2)$. This proves the other assertion in
+\eqref{metricmin}.
+
+Let $e_D/D\to r_b<1$. Passing to a subsequence write
+$-B/D\to\beta$, $-k/D\to\kappa$. By \eqref{linearcoeff} we have
+$0<\beta\le\kappa<1$ and
+\[
+ (1-\kappa)^2+\kappa^2\le (1-\beta)^2+\kappa^2\le r_b^2,\qquad
+ \kappa\le v_b:=\frac{1+\sqrt{2r_b^2-1}}2 .
+\]
+In particular we are in the first possibility of
+Section~\ref{outerloc} with $a\to0$, $r\to1$ and bounded $c,g$,
+so \eqref{angular} is an asymptotic equality.
+The nearest point of $F(D)$ tends to the same direction, because
+both sets converge to $H$. The difference of heights gives
+\[
+ \liminf s_D/\sqrt D\ \ge\ (1-\sqrt{\kappa})\cos\phi .
+\]
+Taking $\phi\downarrow0$ proves \eqref{tradeoff}. For $r_b=1$ the
+right side of that inequality is zero.
+
+\subsection{Three cycles at a fixed triangle}\label{triangle}
+The upper bounds require approximation at a fixed triangle.
+Consider the field
+\begin{equation}\label{trifield}
+ Z_D\qquad \dot x=-y-Dx^2+D y^2,\qquad \dot y=x(1+y).
+\end{equation}
+The period annulus of $Z_D$ has as its outer boundary the triangle
+$\calT_D$ with sides on $y=-1$ and $\sqrt{D(1+D)}\,|x|+D y=1$.
+To see this, take in \eqref{lv}
+\[
+ B=-D,\quad k=-D(1+D)/(1+2D)^2,\quad \alpha=0 .
+\]
+Then $\Bs(k)=-D$, and the change $x=\sqrt{2-q_0}\,\tilde x$,
+$q=q_0(1+\tilde y)$ with time multiplied by $\sqrt{2-q_0}$
+gives \eqref{trifield} in the new variables. The lines in
+Section~\ref{slice} give the stated triangle.
+
+To compare with the system of Xiong, Han and Xiao
+\cite[(1.3)]{XHX21}, take $A_D=\sqrt{D(1+D)}$ and
+\[
+ u=\frac{1-Dy-A_Dx}{2(1+D)},\qquad
+ v=\frac{1-Dy+A_Dx}{2(1+D)},\qquad
+ w=1-u-v=\frac{D(1+y)}{1+D}.
+\]
+In time $2A_D t$ the equations become
+\[
+ u'=u(\beta_1 w-v),\qquad v'=v(u-\alpha_1 w),\qquad
+ \alpha_1=\beta_1=\frac1{2D}.
+\]
+For fixed $D>0$ this affine change preserves quadratic perturbations.
+The base lies on the reversible diagonal excluded from the generic
+ranges in \.Zo\l\k{a}dek \cite[(3.1)--(3.3), pp.~575--576]{ZLV}.
+At $(\alpha_1,\beta_1)=(1,1)$ he also refers explicitly to the
+boundary studied in \cite{Z} (see \cite[p.~593, after Theorem~2]{ZLV}).
+
+As recalled in \cite[pp.~141--142]{XHX21}, Xiong, Han and Xiao
+\cite{XHX} considered $\alpha_1>0$, $\beta_1=\alpha_1+\lambda_1$
+with $\lambda_1>0$ small and a small multiple of a quadratic
+perturbation with bounded coefficients. At $\alpha_1=1/(2D)$ the
+unperturbed fields approach \eqref{trifield} as $\lambda_1\downarrow0$.
+In discussing Proposition~3.3 of \cite{XHX}, they report that
+for $\alpha_1\ne1$ the four coefficients in \cite[(1.4)]{XHX21}
+are linearly dependent and that their 2016 proof of the lower
+bound fails.
+In \cite[Section~2]{XHX21} they take $\alpha_1=1$, $\beta_1=1+\lambda_1$,
+so the limiting Hamiltonian triangle corresponds to $D=1/2$.
+For small $D>0$ we have $\Div Z_D=(1-2D)x\not\equiv0$. We give
+an independent construction at each such fixed triangle.
+
+\begin{prop}\label{tricyc}
+For every sufficiently small fixed $D>0$, the cyclicity of
+$\calT_D$ at $Z_D$ is three. One can take three hyperbolic cycles
+tending to the whole triangle.
+\end{prop}
+\begin{proof}
+The upper bound follows from Theorem~\ref{main}, since
+$\calT_D\to H$ by the equations of its sides. For the construction
+we work in \eqref{Y} at the indicated fixed $k$, using
+$h=\sqrt{|k|}$ and $K=-1$. Our local parameters are
+$a,A_0,\Delta,\delta$ from \eqref{fast} and \eqref{defect}, all
+zero at the triangle. We first express each tail in terms of two
+distances. We then choose two regular turns and a common drift.
+
+\textbf{Step 1. The two small distances.}
+For $\delta=0$, let $\bar r_i$ be the positive zero of the
+corresponding slow speed, and set
+\[
+ b_i=r_{i*}-\bar r_i,\qquad
+ x_i=r_i-r_{i*}=C_i e^{-p_i z}(1+e_i),\qquad
+ z=-\log(s-\tau).
+\]
+The $\bar r_i$ are simple roots. At $A_0=\Delta=0$ both $b_i$
+vanish for every $a$ by \eqref{lvfeet}. At $a=A_0=\Delta=0$ we have
+\begin{equation}\label{trider}
+ (b_L)_{A_0}=-(b_R)_{A_0}>0,\qquad
+ (b_L)_\Delta=(b_R)_\Delta>0,\qquad
+ (p_R-p_L)_a>0 .
+\end{equation}
+For the first two identities use symmetry and \eqref{Rdiff},
+dividing by the positive derivatives of $\PP_i$ at the roots.
+The signs are strict for all small fixed $D$, by derivative
+convergence as $D\to0$. The last sign follows from \eqref{pq}
+since the derivative of $A(\tau)$ in \eqref{HA} along
+$c=aq_0$ is $1-\eps q_0\tau>0$.
+
+As in \eqref{fixedtail}, in terms of the distance of the foot to
+its root the exact tails satisfy
+\begin{equation}\label{tritail}
+ T_i=C_i^0(r_i)\,(b_i+x_i)^{n_i},\qquad
+ n_i=\frac{\Lambda(\bar r_i)}{\bar r_i\pi'(\bar r_i)}.
+\end{equation}
+The positive factors $C_i^0$ have two bounded derivatives in their
+argument and parameters up to the root. The pole subtraction used
+for \eqref{fixedtail} gives this assertion since $n_i>3$.
+At the origin of the parameters put $n=n_L=n_R=1/(2D)$,
+$C=C_L=C_R$ and $p=p_L=p_R$.
+
+\textbf{Step 2. Two signs arbitrarily near the upper saddle.}
+For each finite sufficiently large $z$ the logarithm
+$L(z)=\log(T_L/T_R)$ is smooth near the parameter origin.
+At that origin define $P(z)=L_{A_0}$ and $J(z)=L_{a\Delta}$.
+As $z\to\infty$ we have
+\begin{align}
+ e^{-pz}P(z)&\longrightarrow
+       \frac n C\big((b_L)_{A_0}-(b_R)_{A_0}\big)>0,\label{triasymp}\\
+ z^{-1}e^{-pz}J(z)&\longrightarrow
+       -\frac n C (b_L)_\Delta (p_R-p_L)_a<0.\nonumber
+\end{align}
+Indeed at $A_0=\Delta=0$ a derivative of $\log(b_i+x_i)$
+in $A_0$ or $\Delta$ equals the corresponding derivative of
+$\log x_i$ plus $(b_i)_{A_0}/x_i$ or $(b_i)_\Delta/x_i$.
+The derivatives of $\log x_i$ cost only powers of $1+z$ by
+\eqref{negfeet}. Differentiating $(b_i)_\Delta/x_i$ along the
+center family in $a$ gives the term
+$(b_i)_\Delta(p_i)_a z/x_i$ and an $O(1/x_i)$ remainder.
+The smooth factors in \eqref{tritail} and the derivatives of
+$n_i$ give only lower orders. This proves \eqref{triasymp}.
+
+Choose $z_1$ arbitrarily large, then $t>0$ with
+$tP(z_1)+J(z_1)>0$, then $z_2>z_1$ with
+$tP(z_2)+J(z_2)<0$. These choices are possible since
+$J(z)/P(z)\to-\infty$ by \eqref{triasymp}.
+For the two fixed turns let
+\[
+ a\downarrow0,\qquad \Delta=a,\qquad A_0=t a^2,\qquad\delta=0 .
+\]
+By symmetry $L=0$ for $a=A_0=0$ and by \eqref{lv} for
+$\Delta=A_0=0$. Consequently $L(z)/a^2\to tP(z)+J(z)$ by
+Taylor's formula. At both fixed turns the symmetric tail is
+strictly positive. Thus the two values of $f$ have signs $+,-$
+and magnitudes comparable to $a^2$, with constants depending on
+the turns and on $D$.
+
+\textbf{Step 3. One drift.}
+At the upper endpoint both $b_i$ are positive of order $a$ by
+\eqref{trider}. Thus the passages are open, and the endpoint tails
+are $o(a^2)$ by \eqref{tritail}. To match there, choose $D$
+small first. In Lemma~\ref{last} with $N=1$ the drift derivatives
+of the two tails at the moving saddle are $O(h)$ by the bounded
+foot derivatives in \eqref{negfeet}. By \eqref{shift} the derivative
+of $f(E)$ is therefore bounded below by a positive constant.
+Keep $D$ fixed as $a\downarrow0$. Matching costs $o(a^2)$ in
+drift, and the foot distances to the moving roots change by
+$o(a^2)$. Both strict signs persist by smoothness at the fixed
+turns. The inequality $p_R>p_L$ persists as well,
+by \eqref{pq} and \eqref{trider}. Hence \eqref{pulse} gives positive
+values just before the endpoint. Decrease the matching drift by
+a sufficiently small amount, still $o(a^2)$, to get a negative
+endpoint value. Taking the last test turn just inside the endpoint
+gives three sign changes in the same field. Since $s$ is near one
+and $h^2=|k|$ is small, the turns lie above $Q_c$. By
+\eqref{highcount} all three cycles are simple.
+
+Finally let $z_1\to\infty$, choosing $t,z_2$ and then $a$ at
+each step with $a\to0$. All three turns approach the upper saddle.
+The two upper arcs converge to the corresponding separatrix arcs
+by the local coordinates in Lemma~\ref{saddle} and continuous
+dependence away from the saddle. Both feet approach the slow roots.
+As in Section~\ref{fixed}, the two bottom passages converge to the
+saddle connections and the straight segment between the roots.
+In the original plane this is convergence to the whole $\calT_D$.
+\end{proof}
+
+\subsection{Sharpness of the distances}\label{metsharp}
+We finish the proof of Theorem~\ref{metric} by comparing boundaries
+in the same polar direction. Let $\theta$ be the polar angle of
+$(x,y)$ and let $u=1/\sqrt{x^2+y^2}$. In that meridian the spherical
+distance is the absolute difference of the two values of $\arctan u$.
+Put $A_D=\sqrt{D(1+D)}$. By the equations of the two boundaries,
+\begin{align*}
+ u_{F(D)}&=\max\{-\sin\theta,\ D\sin\theta+
+                \sqrt{A_D^2\cos^2\theta+D^2}\},\\
+ u_{\calT_D}&=\max\{-\sin\theta,\ D\sin\theta+
+                       A_D|\cos\theta|\}.
+\end{align*}
+Both curves meet each ray just once. The left panel of
+Figure~\ref{fig:distances} shows the distance between points on
+the same meridian, divided by $D$, for $0\le\theta\le\pi/2$.
+The two reciprocals differ by at most $D$. Matching along each
+ray in both directions therefore gives $\dH(F(D),\calT_D)\le D$.
+For $1/2\le v\le1$ this also gives
+\[
+ \dH(F(D),\calT_{vD})\le (1-\sqrt v)\sqrt D+O(D).
+\]
+In the original coefficient norm,
+$\|Z_{vD}-X_{-D}\|=D\sqrt{(1-v)^2+v^2}$.
+Take $v=v_b$ from Section~\ref{metriclow} with $r_b$ the prescribed
+ratio, including $v=1$ at $r_b=1$. For each $D$,
+Proposition~\ref{tricyc} gives a field within $D^2$ of $Z_{vD}$
+with three hyperbolic cycles each at Hausdorff distance less than
+$D^2$ from $\calT_{vD}$. The lower bounds now give equality in
+\eqref{tradeoff}, and $s_D\sim D$ for $v=1$.
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{../figures/distances.pdf}
+\caption{The meridian comparison and the sharp lower bound
+in \eqref{tradeoff}. The curve on the right is attained.}
+\label{fig:distances}
+\end{figure}
+
+\subsection{The exact radius in coefficient space}\label{radii}
+We now keep $D>0$ fixed. The first inequality in \eqref{metricmin}
+concerns an asymptotic ratio. The distance to a smooth hypersurface
+gives a threshold for each sufficiently small $D$. We first fix
+the coefficient of $x^2$ in the original first equation, then
+minimize over that coefficient.
+
+In the original coordinates, write the fields fixed by reflection
+with time reversal as
+\[
+ \dot x=p+\ell y-\beta x^2+v y^2,\qquad \dot y=x(r+t y).
+\]
+Here $z=(p,\ell,v,r,t)$ and $z_0=(0,-1,0,1,1)$ corresponds to
+$X_{-\beta}$. For $\beta>0$ the normalized condition
+$B=\Bs(k)$ will give a triangle and read $\Psi_\beta(z)=0$, where
+\begin{equation}\label{psiproj}
+ \Psi_\beta(z)=
+ v(p t^2-\ell r t+v r^2)-\beta(t+\beta)(\ell^2-4pv).
+\end{equation}
+For small $\beta\ge0$ let $z(\beta),\lambda(\beta)$ solve
+\begin{equation}\label{projroot}
+ z=z_0+\lambda\nabla_z\Psi_\beta(z),\qquad \Psi_\beta(z)=0
+\end{equation}
+near $(z_0,0)$. The solution is unique and analytic, since
+$\nabla_z\Psi_0(z_0)$ is the unit vector in the $v$ direction.
+Define
+\begin{equation}\label{radiiEQ}
+ \begin{aligned}
+ R_{\rm fix}(\beta)&=\|z(\beta)-z_0\|,\\
+ R_{\rm all}(D)&=\sqrt{(D-\beta_D)^2+R_{\rm fix}(\beta_D)^2},\\
+ D&=\beta_D+\tfrac12(R_{\rm fix}^2)'(\beta_D).
+ \end{aligned}
+\end{equation}
+The last equation specifies the root near zero.
+
+\begin{thm}\label{radius}
+For a sufficiently thin fixed tube $U_\rho$ and all sufficiently
+small $D,e>0$, consider the fields $\|Y-X_{-D}\|\le e$.
+The maximum number of cycles in $U_\rho$, with multiplicity,
+is two for $e\le R_{\rm all}(D)$ and three for $e>R_{\rm all}(D)$.
+If the coefficient of $x^2$ in the first component of $Y$ is
+fixed at $-D$, the same assertion holds with $R_{\rm fix}(D)$.
+All maxima can be attained by distinct hyperbolic cycles. The radii
+satisfy
+\begin{align}
+ R_{\rm fix}(D)&=D-\tfrac32 D^3+O(D^4),\label{expanr}\\
+ R_{\rm all}(D)&=\tfrac{D}{\sqrt2}
+      \left(1-\tfrac{3}{16}D^2+O(D^3)\right).\nonumber
+\end{align}
+In either problem consider the closure, in the specified coefficient
+space, of the fields with total multiplicity three in $U_\rho$.
+Its unique point nearest to $X_{-D}$ is
+\begin{equation}\label{symfield}
+ \dot x=p+\ell y-\beta x^2+v y^2,\qquad \dot y=x(r+t y),
+ \qquad z=z(\beta),
+\end{equation}
+where $\beta=D$ in the fixed problem and $\beta=\beta_D$ otherwise.
+\end{thm}
+\begin{proof}
+We first find a necessary strict inequality, then approximate its
+nearest boundary point and minimize over the free coefficient.
+
+\textbf{Step 1. The separating hypersurface.}
+Denote the normalized coefficients of $Y$ by $B(Y),k(Y)$.
+By Theorem~\ref{projectionth}, three cycles with multiplicity require
+\[
+ \mathcal B(Y)=B(Y)-\Bs(k(Y))>0.
+\]
+We choose the tube as in Section~\ref{slice} so this implication
+holds before normalization. At $X_0$ the differential of $\mathcal B$
+is the sum of the two quadratic coefficient functionals in
+\eqref{linearcoeff}. Near $X_0$ the equation $\mathcal B=0$
+therefore defines a smooth hypersurface also when the $x^2$ coefficient
+in the first component is fixed at $-\beta$. At $X_{-\beta}$ itself
+$\mathcal B=-\beta$.
+
+For $\beta>0$ small, in that affine subspace there is a unique
+nearest point of the hypersurface to $X_{-\beta}$. Indeed a point
+at distance $O(\beta)$ exists by the implicit function theorem.
+A minimum in a small closed neighborhood must be interior and tend
+to $X_0$. The normal equations for such a minimum have invertible
+derivative at $\beta=0$, since the restricted gradient is nonzero.
+This proves uniqueness. A field in the positive region is strictly
+farther away, by taking the straight segment to $X_{-\beta}$.
+
+The isometry $Y(x,y)\mapsto (Y_1(-x,y),-Y_2(-x,y))$ fixes the base
+and the specified coefficient. In the slice it leaves $B,k$ unchanged
+and negates $\alpha,b,\delta$. Conjugating an affine normalization
+by the reflection again gives one near the identity. Uniqueness of
+the slice in Section~\ref{slice} therefore implies invariance of
+$\mathcal B$ under the isometry. The nearest field must be fixed
+by it, hence has form \eqref{symfield}.
+
+\textbf{Step 2. The nearest triangle.}
+For \eqref{symfield} put
+\[
+ C=p-\ell r/t+v(r/t)^2,\qquad L=\ell-2vr/t,\qquad u=\sqrt{C/t}.
+\]
+Set $x=u\tilde x$, $y+r/t=-C\tilde q/L$ and multiply time by $tu$.
+The normalized field has
+\[
+ B=-\beta/t,\qquad k=-vC/L^2,\qquad \alpha=b=\delta=0.
+\]
+Now $B=\Bs(k)$ is equivalent to $k=B(1-B)/(1-2B)^2$. Substitution
+and $L^2-4vC=\ell^2-4pv$ give precisely $\Psi_\beta=0$.
+The restricted Euclidean distance is $\|z-z_0\|$, proving
+\eqref{projroot} and the first formula in \eqref{radiiEQ}.
+
+Here $B<0$, so the boundary is a triangle affinely equivalent to
+the one in Proposition~\ref{tricyc} with parameter $-B$.
+The triangles tend to $H$ as $\beta\downarrow0$.
+For each small fixed $\beta$ pull back the fields with three
+hyperbolic cycles from that proposition, keeping this affine map
+fixed. If the resulting $x^2$ coefficient is $b_{20}$, then
+$b_{20}\to-\beta<0$ for this fixed $\beta$. Multiplying the field
+by $-\beta/b_{20}>0$ preserves the cycles and gives the required
+coefficient exactly. This factor tends to one. All three cycles
+lie in the fixed tube for sufficiently close approximations.
+Thus $R_{\rm fix}(\beta)$ is the infimum for total multiplicity
+three and the nearest point in the closure is unique. At equality
+and below, Step 1 excludes multiplicity three. Section~\ref{fixed}
+gives two hyperbolic cycles within every positive radius, preserving
+the specified coefficient.
+
+\textbf{Step 3. Expansion and free coefficient.}
+Equations \eqref{projroot} give $\lambda=\beta+O(\beta^2)$,
+$v=\beta+O(\beta^2)$ and the other four components of $z-z_0$
+are $O(\beta^2)$. Along this solution
+\[
+ (\Psi_p,\Psi_\ell,\Psi_r,\Psi_t)=(\beta,\beta,\beta,0)+O(\beta^2).
+\]
+Thus $(p,\ell+1,r-1,t-1)=(\beta^2,\beta^2,\beta^2,0)+O(\beta^3)$.
+In the constraint the quadratic terms $v^2-\beta^2$ cancel to
+second order, so $v=\beta+O(\beta^3)$. Keeping the cubic terms
+then gives $0=v-\beta+3\beta^3+O(\beta^4)$. Consequently
+\[
+ R_{\rm fix}(\beta)^2=\beta^2-3\beta^4+O(\beta^5).
+\]
+
+For the unrestricted problem take $\beta=D/2$ to obtain three
+hyperbolic cycles at distance $D/\sqrt2+o(D)$.
+Thus it suffices to consider candidates at distance less than $D$,
+for which $0<\beta<2D$. Orthogonality of the fixed coefficient
+direction to its affine slice gives the squared infimum on the slice
+as $(D-\beta)^2+R_{\rm fix}(\beta)^2$. This function has second
+derivative $4+O(D^2)$, with the derivative estimates following from
+analyticity of the squared distance. The unique minimum occurs at
+the solution of \eqref{radiiEQ}, namely
+$\beta_D=D/2+3D^3/8+O(D^4)$. This proves \eqref{expanr}.
+The minimizer is interior. On its slice the necessary strict
+inequality from Step 1 again excludes total multiplicity three
+at the radius itself. On every other slice the infimum is larger.
+Step 2 on the minimizing slice supplies the unique nearest point
+in the closure and three hyperbolic cycles within every larger
+radius. The two cycles from Section~\ref{fixed} are still available.
+\end{proof}

@@ -1,0 +1,486 @@
+\section{Fixed bases and three cycles continuing through zero}\label{sec:path}
+
+We first let the perturbation tend to zero with $B$ fixed on each
+side. The two bottom saddles determine the stopping heights on the negative
+side. On the positive side one must compare finite turns with the
+turn at infinity on a smaller scale. We then keep four perturbation
+coefficients fixed and let $B$ change sign.
+
+\subsection{The finite chain at a fixed negative base}\label{fixed}
+Fix $B=-d<0$ small, take $h=\sqrt d$ and $k=0$. Let $a>0$ tend
+to zero, with $c$ to be chosen below. At $a=c=\delta=0$ the last
+turn $T_0=(1+2d)/2$ in \eqref{chain} reaches both bottom saddles.
+The slow roots are simple, and so are the intersections of the feet
+with them as functions of $T$, by convergence to \eqref{invol}
+as $d\downarrow0$. For fixed small $d$ denote the nearby stopping
+heights by $E_R,E_L$.
+
+For $\delta=0$ the derivatives at $a=c=0$ satisfy
+\begin{equation}\label{splitfixed}
+ (E_L-E_R)_c=1+o(1),\qquad (E_L-E_R)_a=-2/3+o(1)
+                      \qquad(d\downarrow0).
+\end{equation}
+In fact at $d=0$ in the scaled equations the two limiting feet are
+$(2T)^{-1/2}\pm a/3+O(a^2)$, by \eqref{invol} at $K=0$.
+The two roots are $1\pm c/2+O(c^2)$, and both feet have derivative
+$-1$ at $T=1/2$. Smooth dependence gives \eqref{splitfixed}.
+Choose $c=c(a)$ by $E_L-E_R=a^2$ at zero drift.
+Then $c/a\to\beta(d)$ with $\beta(d)\to2/3$.
+
+At a turn $T<E_i$ near $E_i$, integration in \eqref{exit} gives
+\begin{equation}\label{fixedtail}
+ T_i(T)=C_i(T)(E_i-T)^{n_i},\qquad
+ n_i=\frac{\Lambda(\bar r_i)}{\bar r_i\pi'(\bar r_i)} ,
+\end{equation}
+where $\bar r_i$ is the corresponding zero of $\pi$ and the derivative
+uses $U$. The positive $C_i$ extend with one derivative in the
+turn and parameters to the stop. Indeed, subtract the simple pole
+from the integrand of \eqref{exit} and use
+$\Phi_i(v)-\Phi_i(0)=v\int_0^1\Phi_i'(tv)\,\dd t$.
+The powers here exceed three. At symmetry $n_i=n=1/(2d)$,
+and $C_i(T_0)=C_*>0$. On the chosen path
+\[
+ n_L-n_R=\beta_1(d)a+o(a),\qquad \beta_1(d)>0.
+\]
+To check the sign, at $\delta=0$ the graph is $q=0$,
+$\Lambda=1$ at the root, and
+$\bar r_R-\bar r_L=c$, $\pi'(\bar r_i)=d\sqrt{4+c^2}$.
+Thus the difference is $c/(d\sqrt{4+c^2})$ since
+$\bar r_R\bar r_L=1$.
+
+Let $\ell_d>0$ be the $\delta$ derivative in \eqref{shift} at
+symmetry, with this fixed $d$, and use the single drift
+\[
+ \delta=-2C_*a^{2n}/\ell_d .
+\]
+Both stops move by $O_d(a^{2n})$, so now
+$E_L-E_R=a^2+O_d(a^{2n})$. In \eqref{fixedtail},
+$n_i=n+O_d(a)$ and $a^{2(n_i-n)}\to1$.
+Using the new $E_R$ and the shift $(-2+o(1))C_*a^{2n}$ gives
+\begin{align*}
+ f(E_R)&=(-1+o(1))C_*a^{2n},\\
+ f(E_R-a^2)&=(2^n-3+o(1))C_*a^{2n},\\
+ \log(T_L/T_R)(E_R-\sqrt a)&=
+       \tfrac12\beta_1(d)a\log a+o(a|\log a|).
+\end{align*}
+For the last line the difference of the logarithms of the smooth
+factors is $O(a)$ by symmetry. The displacement of the two stops
+relative to $\sqrt a$ costs $O(a^{3/2})$. Thus $f<0$ at
+$E_R-\sqrt a$. Since $2^n>3$ we have $f(E_R-a^2)>0$.
+The value at $E_R$ uses the zero extension. By continuity choose
+$0<\eps<a^2$ with $f(E_R-\eps)<0$. All three test turns now
+have both passages. Their heights exceed $Q_c$ for small $d$
+and then small $a$, since $Q=T/d$. By \eqref{highcount} in
+the third row of Theorem~\ref{projectionth} the two cycles are simple.
+
+The upper arcs tend to the parabolic connection away from its two
+ends by continuous dependence. In the two boxes \eqref{linear} the
+entry coordinates tend to their respective simple roots. Before the
+slow coordinate leaves any fixed neighborhood of a root, the
+normal coordinate has tended to zero by \eqref{exit}. This gives
+the two saddle passages and convergence to the intervening straight
+segment, including at the endpoints. Hence the convergence is to
+\eqref{chain} in Hausdorff distance. For small $d$ this chain lies
+in $U_{\rho/2}$. For all quadratic perturbations sufficiently close
+to this fixed base the slice satisfies $B<\Bs(k)$ by continuity,
+and maps a sufficiently thin tube of the chain into $U_\rho$.
+Thus Theorem~\ref{projectionth} bounds the cyclicity by two.
+
+\subsection{Three cycles for a fixed positive base}\label{posfixed}
+The preceding construction ends at a slow root. For $B=d>0$ small
+we use the endpoint of unbounded height instead. In order to let $b$
+tend to zero with $d$ fixed, take a second small parameter $h$ with
+\begin{equation}\label{twoposs}
+ 0<h<d,\qquad k=0,\qquad \alpha=h^2,\qquad b=-\mu\sqrt d\,h .
+\end{equation}
+We prove the three sign changes for every sufficiently small $d$
+and all such $h$. It suffices to verify them along arbitrary
+sequences $d\to0$, $0<h<d$.
+
+At two ordinary turns use scale $h$, so $a=h$, $\bc=\mu a$ and
+$m=h/\sqrt d\to0$. Choose $\mu>0$ and $T^{(1)}<T^{(2)}$ as in
+Section~\ref{twosigns}. At zero drift the differences
+$T_L(T^{(j)})-T_R(T^{(j)})$ for $j=1,2$ have signs $+,-$ and
+absolute values at least $c_0 h T_R(T^{(j)})$ with $c_0>0$.
+Indeed the two values of
+$d\log(T_L/T_R)$ divided by $h$ have nonzero limits of opposite
+signs, by \eqref{largediff} and symmetry. At the infinite endpoint
+$E$ use scale $\alpha$, so the new $a$ equals one and
+$m_e=\alpha/\sqrt d=hm$. This is \eqref{zerofeet} with $\tau=0$.
+Since $\bc=\mu h$, both speeds are positive and the passages are
+open for turns approaching $E$. At $E$ the left foot is zero.
+
+The two scales use different projections. We compare tails across
+scales only at $\delta=0$, where $F_i^0=0$ in both charts.
+Uniformly there for $y$ in a fixed compact subset of $(0,\infty)$,
+\begin{equation}\label{powerlarge}
+ d\log T_i(y)=(1-2d)\log m+O(1).
+\end{equation}
+Indeed in \eqref{exit}, with $P=U^2-\sigma\bc U+1$,
+\[
+ \frac{d\Lambda}{\pi}=1-2d+(1/P-1)+d C,\qquad C=m/(m+U).
+\]
+The integrals of $|1/P-1|$ and $C$ against $\dd U/U$ from $my$
+to $U_0$ are bounded independently of $m$, since $|1/P-1|\le C_1 U$
+and the latter integral is at most $\log(1+1/y)$.
+The remaining factors contribute $O(1)$ to the scaled logarithm
+by \eqref{centraljet} and the bounds on $v_i$. This also
+proves \eqref{powerlarge} with $m_e$ at the right endpoint foot,
+which tends to one. The left endpoint tail vanishes. Therefore
+\[
+ \frac{T_R(E)}{T_R(T^{(j)})}
+ \le \exp\left(\frac{(1-2d)\log h+O(1)}{d}\right)=o(h)
+\]
+at zero drift. By \eqref{shift} and Lemma~\ref{last} with $N=1$
+the drift derivative at $E$ is bounded below by a positive constant,
+and those at the two ordinary turns are bounded.
+Hence $|\delta_e|\le C T_R(E)|_{\delta=0}$, and the changes
+at the ordinary turns are $o(h T_R(T^{(j)}))$ relative to the
+zero-drift values of the tails. Both strict signs persist.
+
+At the matching drift $f>0$ just before $E$ by the $K=0$ case of
+Section~\ref{opening}. Decreasing the drift by a sufficiently small
+amount, less than $|\delta_e|/2$, gives three sign changes at
+regular turns as in Section~\ref{opening}. All turns have height
+at least $T^{(1)}/h^2$, so \eqref{highcount} with $n=3$ gives
+three simple cycles. A failure for arbitrarily small $d$ and some
+$0<h<d$ would contradict the preceding argument along a sequence
+with $d\to0$.
+
+We now fix such a small $d>0$ and let $h\downarrow0$. Uniformly
+for $Q\ge T^{(1)}/h^2$ we have $h_Q=O(h)$ and eventually
+$H(Q)=\sqrt d$. For $N>2/\sqrt d$ the ratio
+$h_Q^{2/H(Q)}/h_Q^N$ tends to infinity. Here a single positive
+power suffices. By \eqref{powerlarge} at $m_e$ we have
+\[
+ |\delta_e|\le C_d m_e^{(1-2d)/d}\longrightarrow0 .
+\]
+The same limit holds for the slightly decreased drift.
+The high-orbit proof of Lemma~\ref{unique}
+applies also with limit field $X_d$, since all its orbits through
+$q>0$ off the center are ovals by \eqref{energy}, and $1+d x^2>0$
+on $q=0$. Hence the three cycles converge to $H$. This proves
+the fixed positive assertion and completes Theorem~\ref{main}.
+
+\subsection{A path with just \texorpdfstring{$B$}{B} varying}\label{onepath}
+We next follow three cycles in a single family with fixed perturbation
+in the original plane. Take
+\begin{equation}\label{pathcoeff}
+ d=h^2,\quad k=-d,\quad \alpha=h,\quad b=-11h/10,\quad B=d g .
+\end{equation}
+We choose a single $\delta=\delta(h)$ below. In the original plane
+the field is then
+\[
+ X_B+\bigl(h^2(1+y)^2+h(y-1/10)x,\ \delta(h)\bigr).
+\]
+We vary $g$ near zero.
+Here $a=1$, $c=11/10$, $K=-1$. Put
+$r_0=(\sqrt5+1)/2$, $l_0=(\sqrt5-1)/2$.
+The limiting end actions are
+\[
+ I_R^*(g)=\int_{r_0}^\infty\frac{\dd u}{u(u^2-cu+g)},\qquad
+ I_L^*(g)=\int_{l_0}^\infty\frac{\dd u}{u(u^2+cu+g)}.
+\]
+Both passages are open with a strict margin for $g$ close to zero.
+At $g=0$,
+\begin{equation}\label{Iineq}
+ c^2(I_R^*-I_L^*)=
+ \log\frac{1+c/l_0}{1-c/r_0}-c\sqrt5<0 .
+\end{equation}
+For example the fraction is less than nine and $e^{c\sqrt5}>9$
+by the terms through degree four of its series.
+At sufficiently small ordinary $T$ the comparison is positive
+since $c>1$. By \eqref{leading} it has exactly one interior zero,
+which is simple. Choose two fixed ordinary turns on its opposite
+sides. At the endpoint matching value \eqref{pair} holds by
+Lemma~\ref{matchlem}.
+
+At the upper saddle write $F_e(g,\delta)=f(E)$ and
+\[
+ \mathcal T_i(g,\delta)=T_i(r_{i,*}),\qquad
+ \mathcal A_i(g,\delta)=C_i T_i'(r_{i,*}),\qquad
+ r_{R,*}=r_*,\quad r_{L,*}=l_* ,
+\]
+with $C_i$ from \eqref{negfeet}. Thus $\mathcal A_i$ is the
+coefficient on side $i$ in \eqref{pulse}. A $g$ derivative here
+holds $\delta$ fixed and follows the moving saddle $s=\tau(g,\delta)$
+and its feet.
+
+Let $F_e(0,\delta_0)=0$. Evaluate $T_i^*=\mathcal T_i(0,\delta_0)$,
+$A_i^*=\mathcal A_i(0,\delta_0)$ and the powers $P=p_R$, $Q_1=p_L$
+at this base point. Their limiting powers are
+$P_0=1+r_0/l_0>Q_{10}=1+l_0/r_0$. Define
+\begin{align}
+ t_c&=(A_L^*/A_R^*)^{1/(P-Q_1)},&
+ M_c&=A_L^* t_c^{Q_1}=A_R^* t_c^P,\label{tipscale}\\
+ m_c&=\max_{u>0}(u^{Q_{10}}-u^{P_0}),&
+ L_c&=-(I_R^*)'(0)>0 .\nonumber
+\end{align}
+The function $u^{Q_{10}}-u^{P_0}$ has maximum $m_c>0$ at
+$u_m=(Q_{10}/P_0)^{1/(P_0-Q_{10})}$. Its second derivative there is
+$-Q_{10}(P_0-Q_{10})u_m^{Q_{10}-2}<0$.
+The width of interest is determined by
+\begin{equation}\label{vary}
+ \delta=\delta_0-\frac{m_c M_c}{2\partial_\delta F_e(0,\delta_0)},
+ \qquad
+ g=\lambda\,\frac{d M_c}{L_c T_R^*}.
+\end{equation}
+All quantities on the right of \eqref{tipscale} are evaluated
+before varying $\lambda$. For fixed $h$ the only varying coefficient
+in the field is $B$, with
+\[
+ \frac{\dd B}{\dd\lambda}=\frac{d^2 M_c}{L_c T_R^*}>0 .
+\]
+The separation in $\lambda$ is $m_c+o(1)$ by Step~2 of the proof
+of Theorem~\ref{pathth}. Hence
+\[
+ B_f-B_h\sim\frac{m_c d^2 M_c}{L_c T_R^*}\qquad(h\to0).
+\]
+The ratio $M_c/T_R^*$ is exponentially small in $1/d$ by the proof
+of Proposition~\ref{window}. A mesh with step $d^p$ for fixed $p>0$
+can miss the entire interval shown schematically in Figure~\ref{fig:path}.
+
+We locate the outer two cycles by putting $u=(s-\tau)/t_c$.
+Figure~\ref{fig:profile} shows the limiting function divided by
+$m_c$ and its zeros. On the right the $u$ axis is reversed so that
+height increases upwards. The inner cycle is outside this scale.
+\begin{prop}\label{window}
+For \eqref{pathcoeff}--\eqref{vary}, on compact intervals of $\lambda$
+and compact subintervals of $0<u<\infty$,
+\begin{equation}\label{profile}
+ \frac{f(s=\tau+t_c u)}{M_c}
+ \ \longrightarrow\
+ -m_c/2-\lambda+u^{Q_{10}}-u^{P_0}
+\end{equation}
+with up to two $u$ derivatives and one $\lambda$ derivative,
+including mixed derivatives. Separately, $F_e/M_c$ tends in
+$C^1$ to $-m_c/2-\lambda$.
+\end{prop}
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{../figures/profile.pdf}
+\caption{The limit in \eqref{profile} and its zeros. Convergence is
+$C^2$ in $u$ on compact subintervals of $(0,\infty)$. The open circle
+at $u=0$ marks $\lambda=-m_c/2$, the zero of the separate limit of
+$F_e/M_c$.}
+\label{fig:profile}
+\end{figure}
+
+\begin{proof}
+Both endpoint feet are in the open bottom domain with a uniform
+margin. By \eqref{action}, \eqref{negfeet} and \eqref{Tder},
+\begin{equation}\label{acts}
+ -d\log\mathcal T_i,\ -d\log\mathcal A_i\ \longrightarrow I_i^*(g),
+ \qquad \mathcal A_i\asymp\mathcal T_i/d .
+\end{equation}
+The limits hold with one $g$ derivative near zero as $h,\delta\to0$.
+Indeed the entry factors and $C_i$ have bounded logarithmic
+derivatives, and \eqref{Tder} contributes the factor of order $1/d$.
+In particular, setting $J=I_L^*(0)-I_R^*(0)>0$,
+\[
+ d\log t_c\to-J/(P_0-Q_{10}),\qquad
+ d\log(M_c/T_R^*)\to-P_0 J/(P_0-Q_{10}).
+\]
+At the base point, $\partial_g\mathcal T_R=(L_c+o(1))T_R^*/d$
+and $\partial_g\mathcal T_L=o(T_R^*/d)$.
+By \eqref{shift} and \eqref{Iineq},
+$\delta_0\sim T_R^*/\sqrt{2\pi}$. The $g$ derivative of the shift
+is $O(|\delta|)$ by \eqref{centralode}. Consequently
+\[
+ (F_e)_g=-(L_c+o(1))T_R^*/d,\qquad
+ (F_e)_\delta=\sqrt{2\pi}+o(1)
+\]
+throughout the rectangle between the base point and \eqref{vary}
+for bounded $\lambda$. Indeed the parameter changes are exponentially
+small in $1/d$, whereas derivatives of the logarithms of the positive
+tails and coefficients cost at most powers of $1/d$ by
+\eqref{exit}--\eqref{Tder}. Thus their ratios to the base values
+tend to one. Integration first in $\delta$ and then in $g$ gives
+$F_e/M_c=-m_c/2-\lambda+o(1)$, and multiplication of $(F_e)_g$
+by $d/(L_c T_R^*)$ gives the derivative limit.
+
+Next apply \eqref{negfeet} at $t_1=t_c u$. On these compact sets
+each foot increment is a positive constant times $t_1^{p_i}$,
+with relative error $O(t_1^\nu)$ and the same estimate with
+two Euler derivatives, uniformly for the two powers bounded away
+from zero. Over a foot increment $x$, the change of $\log T_i'$
+is $O(x/d)$ by \eqref{J}. Differentiation of \eqref{Pexact}
+gives the same control for the relative Taylor error with the
+two Euler derivatives. A $g$ derivative at fixed $t_1$ costs at
+most powers of $1/d$ and $1+|\log t_c|$ in these estimates,
+including after the Euler derivatives. It is multiplied by
+$\partial_\lambda g=d M_c/(L_c T_R^*)$, exponentially small.
+In particular $(p_i-p_i(0,\delta_0))\log t_c=o(1)$ with one
+$\lambda$ derivative. Hence the two tail increments divided by
+$M_c$ converge separately to $u^{Q_{10}}$ on the left and $u^{P_0}$
+on the right by \eqref{tipscale}. On the stated compact sets
+Euler derivatives give ordinary $u$ derivatives. Subtraction and
+the endpoint limit prove \eqref{profile}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{pathth}]
+We first control the whole interval of turns, then follow the
+endpoint and the last critical value for $-m_c\le\lambda\le m_c$.
+
+\textbf{Step 1. The two critical points.}
+At both ordinary turns the right tail is exponentially larger
+than $T_R^*$ by strict foot separation and \eqref{action}. In the notation of \eqref{pair},
+\[
+ \begin{aligned}
+ T_L(T^{(1)})&\gg T_R(T^{(1)})\gg T_R^*\gg M_c,\\
+ T_R(T^{(2)})&\gg T_L(T^{(2)}),\qquad T_R(T^{(2)})\gg T_R^* .
+ \end{aligned}
+\]
+Here each ratio tends to infinity. The left-right comparisons
+follow from the strict ordinary signs. The inequalities persist
+under \eqref{vary}, since the logarithmic derivatives at each
+ordinary turn cost at most powers of $1/d$ as in \eqref{acts}.
+The shift is $O(T_R^*)$, so $f$ retains the signs $+,-$.
+
+At the two ordinary turns $D$ likewise has signs $+,-$.
+As $s\downarrow\tau$, $D\to+\infty$ by \eqref{negfeet}.
+Since $\HH'>0$ on $[0,\tau]$, no turn is possible at
+$0<s\le\tau$. All regular turns above a fixed large
+cutoff have both passages by the open endpoint feet and
+Lemma~\ref{bracket}. They satisfy
+\eqref{prune}, since $h_Q,H(Q)\ge h$, $|b+\alpha q_0|\asymp h$
+and $|\delta|=O(e^{-c_0/h^2})=o(h^{1+1/h})$ for some $c_0>0$.
+By Proposition~\ref{orientation} and \eqref{rolle} there are exactly
+two simple critical points of $f$ in order of increasing height,
+a minimum followed by a maximum. The minimum is negative since
+$f<0$ at the second ordinary turn. The maximum occurs at $u=u_m+o(1)$ by
+\eqref{profile} and the negative second derivative at $u_m$.
+On the inward side $D>0$, so $f$ is decreasing in height
+and positive up to the first fixed ordinary turn.
+With the lower cutoff fixed, choose a sufficiently thin fixed tube.
+By Lemma~\ref{unique} every cycle in it has a turn above this
+cutoff for small $h$. Conversely all roots above the cutoff have
+$Q\ge T^{(1)}/h^2$ and hence give cycles in that tube for small
+$h$, uniformly in the bounded window by the same lemma.
+
+\textbf{Step 2. The two bifurcations.}
+Write $Q_m(\lambda)$ for the height of the maximum and
+$f_m(\lambda)=f(Q_m(\lambda),B(\lambda))$. By Proposition~\ref{window}
+and the implicit function theorem at $u_m$,
+\[
+ \frac{F_e}{M_c}\longrightarrow -m_c/2-\lambda,\qquad
+ \frac{f_m}{M_c}\longrightarrow m_c/2-\lambda
+ \quad\text{in } C^1([-m_c,m_c]).
+\]
+Here the first limit uses the separate estimate at the endpoint.
+The second uses only $u$ bounded away from zero. Thus the endpoint
+value and the maximum decrease strictly, with unique zeros
+$\lambda_h=-m_c/2+o(1)$ and $\lambda_f=m_c/2+o(1)$, respectively.
+
+The first decreasing part of $f$ gives one simple inner cycle
+throughout. The rise from the negative minimum gives another
+simple cycle while $f_m>0$. The final decrease gives a third
+precisely when $f_m>0>F_e$. At $F_e=0$ the two separatrices of
+the upper saddle join on the bottom section. This endpoint is
+a loop, and \eqref{pulse} gives $f>0$ immediately inside it.
+As $\lambda\downarrow\lambda_h$, the outermost root must tend
+to the endpoint by strict decrease on this last interval.
+The corresponding cycle tends to the loop by Lemma~\ref{saddle}
+near the saddle and continuous dependence on the regular arcs.
+
+At $\lambda_f$ we have $f=f_Q=0$ and $f_{QQ}<0$, since $D$
+has a simple ascending zero in \eqref{rolle}. Also
+\[
+ 0>\frac{\dd f_m}{\dd\lambda}
+    = f_B(Q_m(\lambda_f),B(\lambda_f))\,\frac{d^2 M_c}{L_c T_R^*}
+       \qquad(\lambda=\lambda_f).
+\]
+By \eqref{return} this is a nondegenerate fold of cycles.
+On $(\lambda_h,\lambda_f)$ the three simple roots continue by
+the implicit function theorem. Their order in $Q$ identifies
+them throughout the interval, since by Lemma~\ref{unique} they
+surround the same equilibrium and are disjoint. In this order
+$D$ has signs $+,-,+$ at the roots, so \eqref{return} gives the
+stabilities in Figure~\ref{fig:path}. The bifurcation values are
+\[
+ B_h=\left(-m_c/2+o(1)\right)\frac{d^2 M_c}{L_c T_R^*},
+ \qquad
+ B_f=\left(m_c/2+o(1)\right)\frac{d^2 M_c}{L_c T_R^*}.
+\]
+The heights also diverge on approach to either bifurcation as
+$h\to0$, by the same lower bound.
+\end{proof}
+
+The calculation also determines the three multipliers. Let $T_z$
+be the simple ordinary zero of $I_R(r(T))-I_L(l(T))$ at $g=0$.
+At fixed $-m_c/2<\lambda<m_c/2$ the inner cycle has
+$h^2Q\to T_z$. Indeed the two ordinary turns in the proof can
+be chosen arbitrarily close to $T_z$. Both tails there are
+exponentially larger than the shift, so their ratio tends to one
+at the cycle. From \eqref{return}, $F_i=F_i^0+T_i(T)$ and
+\eqref{action}, its multiplier satisfies
+\[
+ \frac{\partial_T F_L}{\partial_T F_R}
+ =\frac{T_L(T)}{T_R(T)}
+   \frac{\partial_T[-d\log T_L(T)]}{\partial_T[-d\log T_R(T)]}
+ \ \longrightarrow\
+ \frac{\partial_T I_L(l(T_z))}{\partial_T I_R(r(T_z))}>1 .
+\]
+Both derivatives include the motion of the feet. The last inequality
+uses the negative derivative of $I_R-I_L$ at its simple zero.
+For either positive zero $u$ in \eqref{profile} the corresponding
+cycle has multiplier tending to
+\[
+ \frac{Q_{10}}{P_0}u^{Q_{10}-P_0}.
+\]
+In fact the two tail increments divided by $M_c$ converge
+separately with one derivative to $u^{Q_{10}}$ and $u^{P_0}$
+by the proof of Proposition~\ref{window}. Thus the smaller $u$
+gives the outer repelling cycle and the larger $u$ the middle
+attracting one.
+
+\noindent\textbf{The canard cycle at the upper saddle.}
+In \eqref{scaled} with \eqref{pathcoeff}, regard $\nu=h\delta$
+as independent. The field is $YV+d(1-cX+gX^2,\nu)$ with
+$V=(X+Y-1,X)$. At $d=g=\nu=0$ the normal rate on $Y=0$ is $X$.
+The saddle $(0,1)$ has eigenvalues $r_0,-l_0$ and the branches
+of \eqref{linfast} meet $Y=0$ at $-r_0,l_0$. The slow speed
+$1-cX$ is positive between and at these points. Substituting
+$u=1/|X|$ on each half and using \eqref{Iineq} gives
+\[
+ \int_{-r_0}^{l_0}\frac{X\,\dd X}{1-cX}=I_R^*(0)-I_L^*(0)<0 .
+\]
+This net contraction and the repelling saddle ($l_0/r_0<1$)
+have opposite effects, so the bound of one in
+\cite[Theorem~2.1]{Huzak} does not apply.
+
+To check the slow-fast Hopf condition \cite[(3)]{Huzak}, solve
+$V(I)=0$, $I(0,Y)=Y$ near the origin. Since $I_X=XI_Y/(1-X-Y)$,
+we have $I(X,0)=X^2/2+O(X^3)$. Take $\xi=-X+O(X^2)$ with
+$\xi^2/2=I(X,0)$ and put $v=I-\xi^2/2$. Both $v/Y$ and $V\xi$
+are smooth with value one at the origin. Dividing by $Y(V\xi)/v$
+gives $\dot\xi=v+dA$, $\dot v=-\xi v+dC$, with $A(0,0)=-1$,
+$C_\nu(0,0)=1$ and $C(\xi,0)=0$ at $\nu=0$. Taylor expansion
+in $w=v+dA$ gives
+\[
+ \dot\xi=w,\qquad
+ \dot w=-a_1(\xi)w+d\bigl(S(\xi)+w^2W(\xi,w)\bigr),
+\]
+where $a_1=\xi+O(d)$ and $S|_{d=0}=\xi A(\xi,0)+C(\xi,0)$.
+Thus $S_\xi(0)=-1$ and $S_\nu(0)=1$ at the base point.
+
+For the simple zero $\xi_*$ of $a_1$, the increasing signed square
+root $x_1=\varphi(\xi)$ of $2\int_{\xi_*}^\xi a_1(t)\,\dd t$
+satisfies $\varphi\varphi'=a_1$.
+Write $S/\varphi'=s_0-\kappa x_1+x_1^2G(x_1)$. At the base point
+$s_0=0$ and $\kappa=\partial_\nu s_0=1$. Dividing by $\varphi'$
+and using the locally invertible parameters
+$(\epsilon_H,b_H,g)=(\kappa d,s_0/\kappa,g)$ gives
+\[
+ \dot x_1=w,\qquad
+ \dot w=-x_1w+\epsilon_H
+ \bigl(b_H-x_1+x_1^2 G_1(x_1)+w^2 W_1(x_1,w)\bigr).
+\]
+Since $s_0=0$ for $d=\nu=0$ and all small $g$, we have
+$b_H/\sqrt{\epsilon_H}=O(|\delta|+h)\to0$ along \eqref{vary}.
+Huzak's bound of three \cite[Theorem~2.2(1)]{Huzak} thus applies
+near the scaled chain through $(0,1)$. For fixed $|\lambda|<m_c/2$
+the outer two maxima of $Y$ tend to one. The inner maximum tends
+to $T_z<1$, so the inner cycle stays a positive Hausdorff distance
+from this chain. The two transverse bifurcations in $B$ follow
+from the separate limits for $F_e$ and $f_m$ in Step~2.

@@ -1,0 +1,246 @@
+\section{The orientation at an ordinary zero}\label{sec:regular}
+
+We use the sign of $\Delta=(B-\Bs(k))/h^2$ to count the zeros of
+$D$ in order of increasing height.
+In Sections~\ref{sec:regular}--\ref{sec:corner} we assume the joint
+limit of Section~\ref{scales}, both passages open, $M_{\rm ph}>0$ and
+$|\delta|=O_N(h_Q^N M_{\rm ph})$ for each fixed $N$.
+Since $H(Q)\to0$, both \eqref{deltaest} and the weaker bound
+$|\delta|\le h_Q^{1/H(Q)}M_{\rm ph}$ in \eqref{prune} suffice.
+In particular, by \eqref{defect} we have $|\delta|=o(M)$ for
+bounded $c,g$ and $|\delta|=o(|\bc|+a)$ in \eqref{large}.
+
+Taking $h=h_Q$ and passing to subsequences, we distinguish two types
+of turns.
+At a \emph{finite interior turn} we have $0<\lim T<\infty$
+and $\lim(1+KT)>0$. We call it \emph{ordinary} under the
+following additional condition. For bounded $c,g$ we require
+$P_R>0$ on $[r,\infty)$ and $P_L>0$ on $[l,\infty)$ in the limit
+of \eqref{action}. In \eqref{large} we require $|\lim\bc|<2$. The remaining finite interior turns can meet a slow
+zero in the limit, even if the actual passages exist.
+
+We call the other sequences \emph{endpoint turns}. Either $T$ stays
+finite and $1+KT\to0$, or $T\to\infty$. These are the three regimes
+of Sections~\ref{upneg}--\ref{upzero}, sorted by field in the proof
+of Proposition~\ref{orientation}. The present section determines
+the orientation of the finite interior zeros and the signs with
+which we enter each endpoint regime.
+
+\subsection{A strictly increasing ratio}\label{ratiosub}
+For the limiting system \eqref{invol}, $D_R^0,D_L^0$ are positive
+and $r l+K>0$ at every finite $e>0$. Indeed $r,l$ decrease to
+the largest positive roots when these exist, and to zero otherwise.
+If $K<0$ their limiting product is $-K$. For $a>0$,
+$r>l$ by comparison, with strict positive first derivative of
+$r-l$ in $a$ at $a=0$. These facts follow also by integrating
+\eqref{invol} from infinity. Define
+\begin{equation}\label{ratio}
+ S=\frac{a-r+l}{K+rl},\qquad S_1=S/a ,
+\end{equation}
+with $S_1$ extended at zero by differentiation. Near $e=0$,
+$r=(2e)^{-1/2}+a/3+O(\sqrt e)$,
+$l=(2e)^{-1/2}-a/3+O(\sqrt e)$.
+In particular $S_1\sim 2e/3$. Direct differentiation gives
+\begin{equation}\label{Sp}
+ S_e=\frac{(r-l)D_R^0(r)D_L^0(l)}{(K+rl)^2}.
+\end{equation}
+Hence $S_1$ is strictly increasing with strictly positive derivative,
+also at $a=0$.
+
+For ordinary turns with bounded $c,g$ the leading comparison is
+\begin{align}
+ D^0 &= I_R(r)-I_L(l),\nonumber\\
+ D^0_e&=\frac{D_R^0(r)}{P_R(r)}-\frac{D_L^0(l)}{P_L(l)}
+       =W(e)\{c-a-(g-K)S(e)\},\label{leading}\\
+ W(e)&=\frac{(r+l)(K+rl)}{P_R(r)P_L(l)}>0.\nonumber
+\end{align}
+The identity follows by cross multiplication. The integral of
+\eqref{leading} from zero has no constant, by \eqref{action}.
+
+\begin{lem}\label{regular}
+Under the assumptions of Section~\ref{sec:regular}, along any
+sequence of ordinary zeros of $D$ we eventually have $a>0$,
+$\Delta\ne0$, and
+$\sgn D_z=-\sgn\Delta$.
+On compact ordinary intervals both $D$ and $d\log(T_L(l)/T_R(r))$
+have the same normalized $C^1$ limit in $e$, after passing to a
+subsequence. For bounded $c,g$ the divisor is $M$ and the limit
+is \eqref{normlimit}. In \eqref{large} divide
+$\LL(\bc)-\log(r/l)$ from \eqref{largediff} by $|\bc|+a$ before
+taking its limit. A nonzero limit gives the sign of both values.
+\end{lem}
+\begin{proof}
+\textbf{Bounded $c,g$.}
+Pass to the limits $A_0/M\to A_1$, $a\Delta/M\to C_1$.
+On each compact ordinary subinterval we have, in $C^1$,
+\begin{equation}\label{normlimit}
+ \frac{D}{M},\ \frac{d}{M}\log\frac{T_L(l)}{T_R(r)}
+ \ \longrightarrow\
+ \int_0^e W(t)(A_1-C_1 S_1(t))\,\dd t ,
+ \qquad |A_1|+|C_1|=1 .
+\end{equation}
+Coefficients in the integral are taken at their limits. If $M$ stays
+away from zero this is \eqref{leading}. If $M\to0$, subtract at zero
+drift first. The resulting error is $O(|\delta|)=o(M)$.
+Subtract next at $c=aq_0$, then at $g=\Bs/\eps$, using the order-two
+convergence of the maps in \eqref{action} and of the feet.
+For $a\to0$ use the mixed derivative of the second difference
+in $a,g$ as in Lemma~\ref{delta}. All intervening limiting polynomials
+are positive. For $a\to0$ this last assertion follows by interpolation
+between $u^2+g$ and $u^2+K$ on the symmetric intervals. The first
+is positive there by ordinariness and the second by \eqref{invol}.
+The feet converge uniformly along the interpolation to the same
+symmetric feet. For $a$ bounded away from zero the subtractions
+are local.
+
+To identify the divided differences, at $c=a$, $g=K$ the bracket
+in \eqref{leading} vanishes, so derivatives of $W$ contribute zero
+there. Along $c=a$ we have exactly
+\[
+ D_e^0=-a(g-K)W(e)S_1(e).
+\]
+Thus even for $a\to0$ with $g-K$ bounded away from zero the divided
+second difference retains the weight at the actual limiting $g$.
+This proves \eqref{normlimit}. For one $e$ derivative of $D$ apply
+the same subtractions to \eqref{N}, where both factors $\PP_i$
+are bounded below. For the tails use \eqref{Tder} and
+$T_i/(\Phi_i'(v_e)v_e)=1+O_N(h^N)$ with two parameter derivatives.
+Both tail differences vanish exactly on the two center sets.
+
+A zero in \eqref{normlimit} requires $C_1\ne0$. The weighted mean
+of $S_1$ up to $e$ is strictly smaller than $S_1(e)$ by
+\eqref{Sp}. Thus the derivative has the strict sign $-\sgn C_1$.
+
+\textbf{The scale \eqref{large}.}
+By \eqref{largediff} both quantities before division equal
+$\LL(\bc)-\log(r/l)+o(1)$, with the limiting feet evaluated at
+the current $a,K$. Here
+\begin{equation}\label{largep}
+ (-\log(r/l))_e=(r+l)(r-l-a)=-(r+l)(K+rl)S .
+\end{equation}
+When $|\bc|+a\to0$, first subtract at zero drift and then at
+$\bc=a=0$. Since $|\delta|=o(|\bc|+a)$, reflection and the derivative
+bounds in Lemma~\ref{largelem} give an error of $o(|\bc|+a)$ also
+after one $e$ derivative. A zero requires $|\bc|=O(a)$ and $a>0$,
+since $\LL'(0)>0$ and $\log(r/l)=O(a)$. The derivative divided
+by $a$ has a strictly negative limit, by \eqref{largep}. In this
+case $\Delta>0$.
+\end{proof}
+
+\subsection{When the slow flow stops at a finite turn}\label{stop}
+For bounded $c,g$ a loss of strict positivity in just one slow
+interval at finite $e$ gives divergence of the corresponding
+$J_i$ by Lemma~\ref{reciplem}. This excludes a zero of $D$ by
+\eqref{D}, including when the limiting polynomial has an interior
+double root. In \eqref{large} both actions contain the divergence
+at zero, but at $\lim\bc=\pm2$ only one has an additional divergence
+at $U=1$. Their difference diverges by Lemma~\ref{largelem}.
+For bounded $c,g$, a double root at a positive argument requires
+$g>0$ and leaves the opposite
+polynomial strictly positive. The remaining case is simultaneous
+contact at the two feet with simple roots.
+
+\begin{lem}\label{twostop}
+At zeros with simultaneous limiting contact at finite $e$, eventually
+$a>0$, $\Delta<0$, and $D_z>0$.
+\end{lem}
+\begin{proof}
+At the limit $g=-rl<K$ and $c=r-l$. On a neighborhood use the
+two simple roots $\bar r,\bar l$ of the actual extensions
+$\PP_R,\PP_L$ in \eqref{Pexact}, and write
+$x_R=r-\bar r$, $x_L=l-\bar l$. Both are positive and tend to zero.
+Integrating \eqref{J} gives
+\begin{align}
+ D&=-H_R\log x_R+H_L\log x_L+C,\label{twolog}\\
+ H_R&=1/(\bar r\PP_R'(\bar r)),\qquad
+ H_L=1/(\bar l\PP_L'(\bar l)).\nonumber
+\end{align}
+The remainder $C$ and its $e$ derivative are bounded. Indeed
+subtract the simple poles in the two integrands, and use
+\eqref{action} for the integration constants at a fixed point
+above the roots. This also gives bounded parameter derivatives.
+The regular parts after pole subtraction extend across the moving
+roots by Taylor's formula for $1/(y\PP_i(y))$ after removing the
+factor $1/(y-\bar r)$ or $1/(y-\bar l)$. The three derivatives
+in \eqref{Papprox} suffice for one parameter and one foot derivative
+of the regular parts. Since $M=O(a+|c|)$ and $|\delta|=o(M)$,
+reflection gives $C,C_e=O(a+|c|)$ at a symmetric limit.
+
+If $a$ has positive limit, $H_L/H_R\to r/l>1$ and
+$x_L/x_R\to\infty$ at a zero. Since both $-r_e,-l_e$ have positive
+limits, differentiation proves the claim. Suppose now $a\to0$.
+The limiting symmetry gives
+$H_L/H_R=1+O(a+|c|)$. At a zero, the absolute logarithms of the two
+distances are comparable and
+\[
+ |x_R-x_L|\le C_2(a+|c|)\max(x_R,x_L)
+                       (1+|\log\max(x_R,x_L)|)=o(a+|c|).
+\]
+By \eqref{Papprox} and regular convergence of the feet,
+$\bar r-\bar l=c+o(a+|c|)$ and
+$r-l=c_1 a+o(a+|c|)$ with $c_1>0$ by \eqref{invol}.
+Consequently $c\sim c_1a>0$. At the limiting polynomials the ratio
+of residues is $\bar r/\bar l$. Convergence of first derivatives
+and symmetry give $H_L/H_R=1+c_2a+o(a)$ with $c_2>0$.
+At a zero, \eqref{twolog} gives
+$\log(x_L/x_R)/a\to+\infty$. Now
+\[
+ D_e=\frac{H_R(-r_e)}{x_R}
+  \left(1-\frac{H_L l_e}{H_R r_e}\frac{x_R}{x_L}\right)+C_e.
+\]
+The first ratio inside parentheses is $1+O(a)$ and $C_e=O(a)$.
+The parenthesis divided by $a$ tends to $+\infty$.
+Thus $D_e>0$ eventually even as $a\to0$.
+\end{proof}
+
+\subsection{Signs before the endpoint regime}\label{prefix}
+In the proof of Proposition~\ref{orientation} we fix a large $e_0$
+in \eqref{e} only after passing to a common subsequence. This cut
+may depend on the subsequence. The proof by contradiction gives a
+uniform height threshold $Q_c$. In the endpoint scale $h$ the cut
+has height
+\begin{equation}\label{cut}
+ Q(e_0)=\frac{\exp(K e_0)-1}{K h^2},
+ \qquad Q(e_0)=e_0/h^2\ \text{if } K=0 .
+\end{equation}
+Here $K,h$ are those of the current field. For every fixed $e_0$
+the limiting turn is interior. If there is a later actual passage,
+Lemma~\ref{bracket} gives both arrivals at the cut.
+
+For bounded $c,g$ with an ordinary cut, the limit of $D/M$ in
+\eqref{normlimit} has at most one critical point. Its derivative
+divided by $W$ is monotone, and is constant nonzero if $C_1=0$.
+Thus for all sufficiently large fixed $e_0$ in this range the
+limiting value and derivative are nonzero. In \eqref{large} with
+$a>0$, $|\bc|=O(a)$ the derivative after division by $a$ is strictly
+negative by \eqref{largep}. For $a=o(|\bc|)$ we use the value of
+$D$ directly in Lemma~\ref{domlem} and Section~\ref{poscriterion}.
+We do not require a nonzero slope limit in this branch.
+In the branches using both signs we obtain
+\begin{equation}\label{prefixrule}
+ \begin{array}{c|c}
+ \Delta>0 & D_z>0\ \Longrightarrow\ D>0\\
+ \Delta<0 & D_z<0\ \Longrightarrow\ D<0\\
+ \Delta=0 & \sgn D_z=\sgn D=\sgn A_0 .
+ \end{array}
+\end{equation}
+For example when $\Delta>0$ the integrand in \eqref{normlimit}
+after division by its positive weight is nonincreasing.
+
+If an interior double root has already been passed in the limit,
+choose the fixed turn after that contact. A right double root gives
+$D\to+\infty$ and a left double root gives $D\to-\infty$.
+At a fixed turn distinct from the contact, \eqref{leading} still
+gives the derivative, by \eqref{N}. A left double root has $c<0$,
+so for $\Delta>0$ the derivative is negative. A right double root
+with $\Delta<0$ requires $g\le K$, $K>0$ and
+$a<2\sqrt K$ in order to be passed at finite $e$.
+Indeed when $a\ge2\sqrt K$ the limiting $r$ is strictly above
+$\sqrt K$ for finite $e$. For $a<2\sqrt K$ we have $r,l\to0$,
+so $S\to a/K$ and the limiting bracket at infinite $e$ is
+$2\sqrt g-a g/K>0$. The same calculation for $\Delta=0$ gives
+the common sign of $c-a$. In \eqref{large} with $|\lim\bc|=2$
+and $|\bc|=O(a)$ the derivative sign still follows from \eqref{N}
+at the current feet, where $\PP_i\to1$. It is negative as in
+\eqref{largep}. Thus \eqref{prefixrule} also applies in the
+indicated branches beyond a limiting double root.

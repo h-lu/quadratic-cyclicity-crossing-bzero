@@ -1,0 +1,266 @@
+\section{Positive upper coefficient and the equator}\label{sec:positive}
+
+Here $s\to0$ and we have scaled to $K=1$.
+We prove that these turns give only the orientation of
+Lemma~\ref{regular}. The case where two directions on the equator
+merge requires a separate choice of parameter for the upper flight.
+
+\subsection{Comparison after multiplication by the two denominators}
+\label{poscriterion}
+For bounded $c,g$ we study the interval after the cut \eqref{cut}.
+It suffices to show that at a zero of $\calN$,
+\begin{equation}\label{Norientation}
+ a>0,\quad \Delta\ne0,\qquad
+ \sgn\calN_z=-\sgn\Delta .
+\end{equation}
+For $\Delta>0$, $D_z$ can only switch from positive to negative.
+If positive at the cut, then $D>0$ there by \eqref{prefixrule}.
+Thus every zero of $D$ is descending. For $\Delta<0$ reverse signs.
+If $a\Delta=0$, then $D_z$ never vanishes and agrees in sign with
+$D$ at the cut by \eqref{normlimit} with $C_1=0$. After an interior
+double root apply Section~\ref{prefix}, noting that for $a=0$
+both signs are that of $c$ by \eqref{leading} and divergence.
+Failure for arbitrarily late cuts would give a sequence with $s\to0$.
+
+For $\lambda=a/\sqrt{1-B}$ with limit below two take $z=\log(1/s)$.
+In \eqref{N} the quantities $u_R,u_L$ are smooth at $s=0$ with
+value one, by Section~\ref{uppos}. Also $\PP_R(0)=\PP_L(0)$.
+Thus $\calN/s$ is smooth there, including parameter derivatives.
+For $h=0$ the identity on the whole interval is
+\begin{equation}\label{posN}
+ \frac{\calN}{(r+l)(1+rl)/(1+s)}
+        =c-a-(g-1)S .
+\end{equation}
+This is \eqref{leading} with $\partial_z e=1/(1+s)$,
+after clearing the two denominators. It is valid as a polynomial
+identity even when the slow passage is obstructed.
+The divisor on the left divided by $s$ has a strictly positive limit.
+
+Use the same divisor with the actual feet. The left side divided by
+$M$ tends in $C^1$ in $s$ to $A_1-C_1 S_1$ in the notation of
+\eqref{normlimit}. We can use the same parameter subtractions
+since $\calN$ vanishes on \eqref{lv} and at symmetry, and division
+by $s$ is smooth before the subtractions. At $s=0$,
+\[
+ \partial_s S_1=\frac{L(0)-R(0)}{a}<0
+\]
+in the limit, including the derivative interpretation at zero by
+\eqref{angle}. Hence a zero requires $C_1\ne0$ and gives
+\eqref{Norientation}.
+
+In \eqref{large} the same calculation before division by $M$ has
+limit $(r-l-a)/(1+rl)$ for the left side of \eqref{posN}.
+For $|\bc|=O(a)$ it has strict negative sign near $s=0$, also after
+division by $a$ when $a\to0$, by symmetry and parameter convergence.
+If $a=o(|\bc|)$, $\log(r/l)=o(|\bc|)$ and
+$\log(u_L/u_R)=O(|\bc|)$ there. Lemma~\ref{largelem} excludes
+a zero of $D$ directly.
+
+\subsection{Two distinct directions}\label{posdistinct}
+Now suppose $\lambda$ has limit greater than two and $c,g$ are
+bounded. Set $R=\PP_R(r_*)$ in \eqref{posfeet} and $z=\log(1/s)$.
+Then $l=s L(s)$, $u_L=1+O(s)$ and $u_R/s^\nu$ tends to a positive
+limit. Substitution in \eqref{N} gives
+\begin{equation}\label{distinct}
+ \calN=-R M_1(z)+s^\nu(\Delta M_2(z)+\delta M_3(z)),
+\end{equation}
+where $M_1,M_2\asymp1$, $M_3=O(1)$ and
+$\partial_z M_i=o(1)$ for $i=1,2,3$.
+
+To verify \eqref{distinct}, use $\lambda$ as parameter in place
+of $a$. At fixed $g$ the equation $R=0$ determines $c$
+uniquely in a suitably enlarged bounded range. Indeed
+$\partial_c R\to-r_*$ in the limit and at $h=0$ the solution is
+\[
+ c=a+(g-1)/r_*,\qquad r_*=(a+\sqrt{a^2-4})/2 .
+\]
+Subtract there first. The coefficient of $R$ tends to $-1$ as
+$h,s\to0$ by \eqref{N} and \eqref{posfeet}. At $R=0$ divide by
+$s^\nu$ before taking the remaining parameter differences.
+This quotient has bounded derivatives in the parameters and is a
+smooth limiting coefficient plus an exponentially decreasing error
+with derivatives. Indeed both $u_R$ and $\PP_R(r)-\PP_R(r_*)$
+contain this power, and
+$\partial_z\log(u_L/u_R)=\nu+O(e^{-\nu' z})$ for some $\nu'>0$.
+Differentiating the remainders can introduce polynomial factors
+in $z$ only. The quotient vanishes at $\delta=\Delta=0$ since
+the prescribed $c$ is then $aq_0$ by \eqref{lv}. At $h=0$ the
+numerator after $R=0$ is imposed equals
+\[
+ (g-1)(r+l)(1+l/r_*)(r-r_*)/(1+s).
+\]
+This proves strict positivity of $M_2$ and all the stated bounds.
+At a zero, $M\asymp|R|+|\Delta|$ by \eqref{lvfeet},
+$\partial_c R$ bounded away from zero and $|\delta|=o(M)$.
+Hence $\delta=o(|\Delta|)$ and $R=O(s^\nu|\Delta|)$ by
+\eqref{distinct}. It follows that
+$\calN_z=s^\nu\Delta(-\nu M_2+o(1))$, proving \eqref{Norientation}.
+In \eqref{large}, $\calN\to-1$ directly.
+
+\subsection{Uniform treatment of a double direction}\label{posdouble}
+It remains to pass through $\lambda=2$. At $\lambda<2$ a trajectory
+can spend arbitrarily long near $P=1$ before reaching the other side.
+A division by the right flight speed has to be justified even when
+that speed is very small. Use $y$ in \eqref{auto} and $z=Z$ in
+\eqref{N}. Let $\psi^\lambda_\xi$ denote the flow of
+$F_\lambda(p)=p-\lambda+1/p$, starting at $p=0$ by separation
+of variables. Fix a small $\gamma>0$ and choose
+$1<p_f<1/(1-\gamma)$ sufficiently close to one.
+
+\begin{lem}\label{bottle}
+Let $\lambda\to2$, $Z\to\infty$ and $K=1$. Put
+\begin{equation}\label{bt}
+ N_b=\frac{\calN}{(r+l)(1+rl)} .
+\end{equation}
+Use the following overlapping coordinates, both decreasing with
+$Z$. In each chart $Y_b$ is the limiting profile of $y$.
+\[
+ \begin{array}{c|cc}
+ &v&Y_b(v)\\ \hline
+ |y-1|\le 2\gamma & y & v\\
+ \lambda<2,\ y\le1-\gamma & e^{-(Z-Z_f)/(1-B)}&
+       1/\psi^2_{-\log v}(p_f)
+ \end{array}
+ \qquad Z_f=\int_0^{p_f}\frac{\dd p}{F_\lambda(p)} .
+\]
+Here $Z_f$ is used only in the second chart, where the superscript
+$2$ denotes $\lambda=2$ and $Y_b(0)=0$. For bounded $c,g$ and $v\to\bar v$ we have
+\begin{align}
+ N_b &\longrightarrow c-2-(g-1)(2-Y_b(\bar v)),\label{blim}\\
+ \partial_v N_b &\longrightarrow (g-1)Y_b'(\bar v),
+             \qquad Y_b'(\bar v)>0 .\nonumber
+\end{align}
+At fixed $(\lambda,v)$ both limits hold with first derivatives
+in $c,g$, and both $\partial_\delta N_b$ and
+$\partial_\delta\partial_v N_b$ are bounded.
+In \eqref{large} the limit of $N_b$ is $Y_b(\bar v)-2<0$.
+At fixed $(\lambda,Z)$ the two feet have bounded derivatives through
+order two in the remaining bounded parameters in either scale.
+This last assertion holds for all small drifts, independently of
+the bottom passage test.
+\end{lem}
+\begin{proof}
+We first project and then treat the two charts separately.
+
+\textbf{Step 1. The strong projection.}
+In a small fixed box about $P=1$, $t=0$ use \eqref{direction}
+backwards. The strong rate is $-1/(1-B)$, and $t=0$ is invariant.
+Lemma~\ref{fiber} gives a projection $\bar P=P+O(t)$ whose
+forward equation is exactly
+\[
+ \bar P_\xi=F_\lambda(\bar P),\qquad F_\lambda(p)=p-\lambda+1/p .
+\]
+We suppress the superscript $\lambda$ on $\psi^\lambda_\xi$.
+On a fixed section just below one, reached in bounded time, the
+time and projected location differ from their $t=0$ values by
+smooth $O(s)$ terms. The section is transverse uniformly in
+$\lambda$. Consequently inside the box
+\begin{equation}\label{sync}
+ \bar P=\psi_{\xi+\omega(s)}(0),\qquad \omega=O(s)
+\end{equation}
+with a smooth time shift. In particular $1/y=\psi_Z(0)$.
+
+\textbf{Step 2. Near $y=1$.}
+Take $v=y$ when $|y-1|$ is small. Evaluate \eqref{sync} at a fixed
+small $t=t_0$. Starting from $1/y$, flow for the bounded time
+$(1-B)\log t_0+\omega(s)$, then undo the projection at $t_0$.
+Shrinking the $y$ range ensures this takes place inside the box.
+The remaining flight to the bottom entry is regular. At the limiting
+double direction the orbit at $t>0$ goes to that entry in finite
+time. This follows either from \eqref{linfast} or by the positive
+$t$ term in \eqref{direction}. It follows that $r$ is a smooth
+function of $y,s$ and the parameters there, and $l=sL(s)$.
+
+Write $f_\lambda(y)=y(y^2-\lambda y+1)>0$ on the flight.
+For every fixed $j$ needed here,
+\begin{equation}\label{flatpass}
+ Z^j s/f_\lambda(y)^j\longrightarrow0\qquad
+ (y\to1,\ Z\to\infty,\ \lambda\to2).
+\end{equation}
+Indeed $(\log f_\lambda(y))_Z=-f_\lambda'(y)$ has arbitrarily
+small absolute value on a sufficiently small neighborhood of the
+double direction, and entry to the neighborhood from above takes
+bounded time for each fixed neighborhood. In the rest of this
+chart below and separated from one, $f_\lambda$ is bounded below.
+At fixed $\lambda$, $\partial_y s=s/((1-B)f_\lambda(y))$,
+and each $B$ derivative at fixed $y$ costs at most a power of
+$1+Z$ on the exponential. Thus \eqref{flatpass} absorbs any
+fixed number of such derivatives and divisions by $f_\lambda$.
+At $h=0$ the exact expression for $r$ is the solution of
+\eqref{auto} evaluated at $Z+\log(1+s)$, by \eqref{invol}.
+Thus $r-y\to0$ and the $y$ derivative tends to one.
+Writing $r=r(y,s)$ with partial derivatives in the two variables,
+\[
+ u_R=\frac{f_\lambda r_y+s r_s/(1-B)}r .
+\]
+After division by $f_\lambda$ the second term is small with
+derivatives by \eqref{flatpass}, and the first gives a positive
+factor bounded away from zero. Since
+$\partial_Z\log f_\lambda=-f_\lambda'(y)$,
+$\partial_Z\log u_R$ and its $y$ derivative stay bounded, also
+with the parameter derivatives in the statement. The same holds
+for $u_L$, which tends to one. Using \eqref{N} now gives
+\eqref{blim} with $Y_b(v)=v$. More explicitly, in the limit the
+two rates are $D_R^0(v)$ and $1$. Substitution in \eqref{posN}
+with $l=0$ gives exactly the first line of \eqref{blim} including
+its $v$ derivative.
+
+\textbf{Step 3. After passage.}
+For $y\le1-\gamma$ we have $\lambda<2$. The autonomous time from
+$p_f$ to $1/(1-\gamma)$ can be made arbitrarily large by choosing
+$p_f$ sufficiently close to one and then taking $\lambda$ close
+to two. Thus the section $\bar P=p_f$ is reached inside the box
+at small $t$. Put $\Omega=\exp(-Z_f/(1-B))$.
+Then $s=\Omega v$, $Z_f\to\infty$, and by \eqref{sync} the value of
+$t$ at this section is $v\exp(-\omega(s)/(1-B))$. From $p_f$ onwards
+the passage on $t=0$ is regular, uniformly up to $\lambda=2$.
+This proves regularity for small $v$ by transversality at $V=V_0$.
+For positive limiting $v$ the remaining arc of \eqref{linfast}
+starts with $X,Y>0$. In reversed time $X'=1-aX+Y$ and $Y'=-X$,
+so $X$ stays bounded away from zero until $Y=0$. This gives the
+same regularity on the rest of the compact range. Since
+$1/X=t/(p-h^3\delta t^2)$, projection to the bottom yields
+\[
+ r=v R(v),\qquad l=\Omega v L(\Omega v)
+\]
+with smooth positive factors. Derivatives in $c,g,\delta$ at fixed
+$\lambda,v$ are bounded, since powers of $Z_f$ from differentiating
+$\Omega$ are absorbed by the exponential. At fixed $\lambda,Z$ the
+extra derivatives of $v$ are bounded too, by boundedness of
+$v|\log v|^j$. At the limit $Y_b(v)=1/\psi_{-\log v}(p_f)$ for
+$\lambda=2$, with $Y_b(0)=0$, by the exact $h=0$ formula in Step 2.
+For $v>0$ its derivative is $f_2(Y_b(v))/v>0$.
+Since $Y_b(v)=vR(v)$ in the limit, this derivative extends to
+$R(0)>0$. At $v=0$ both $u_i$ equal $1/(1-B)$,
+and their logarithmic derivatives vanish. Hence \eqref{N} vanishes
+there since $\PP_R(0)=\PP_L(0)$. In detail,
+\[
+ \frac{\calN}{r+l}
+ =\frac{\int_0^1(\partial_v\calN)(t v)\,\dd t}
+        {R(v)+\Omega L(\Omega v)} .
+\]
+The denominator is bounded below. Two $v$ derivatives and one
+parameter derivative of the numerator before division suffice
+for \eqref{blim}. They are bounded and converge by the smooth
+factors, \eqref{Papprox} and $Z_f^j\Omega\to0$ for fixed $j$.
+The limiting substitution gives \eqref{blim} including zero.
+The charts overlap by the choice of $\gamma$.
+For \eqref{large} the same substitution uses $\PP_i\to1$ and gives
+the stated limit in both ranges.
+\end{proof}
+
+To apply the lemma, use $A_0,\Delta$ as coordinates in $c,g$ with
+$\lambda$ held fixed. At $A_0=\Delta=\delta=0$ the normalized numerator
+\eqref{bt} vanishes by \eqref{lv}. With
+$M'=|A_0|+|\Delta|$, subtracting there in either of the two
+coordinates of Lemma~\ref{bottle} gives
+\[
+ N_b=A_0-(2-Y_b(v))\Delta+o(M'),\qquad
+ (N_b)_v=Y_b'(v)\Delta+o(M').
+\]
+Here $|\delta|=o(M)$ and $M'\asymp M$.
+Every zero requires $|\Delta|\asymp M'$ and has the orientation
+\eqref{Norientation}, since $v$ decreases as $Z$ increases. This
+argument compares signs on the actual overlap. It does not require
+that coefficient differentiation at fixed $v$ have the same meaning
+in the two coordinates.

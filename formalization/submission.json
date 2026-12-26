@@ -1,0 +1,23 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "CrossZero.theorem1",
+    "CrossZero.theorem2",
+    "CrossZero.theorem3",
+    "CrossZero.theorem3_orbits",
+    "CrossZero.theorem4",
+    "CrossZero.theorem21",
+    "CrossZero.theorem21_passages",
+    "CrossZero.Radius.exists_solution",
+    "CrossZero.Radius.exists_full",
+    "CrossZero.theorem25",
+    "CrossZero.QuadField.ext",
+    "CrossZero.PoincareDisc.ext"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

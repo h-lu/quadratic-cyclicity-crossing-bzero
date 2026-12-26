@@ -1,0 +1,376 @@
+\section{Combining the height scales for one field}\label{sec:count}
+
+For a fixed field we use $\alpha\ge0$ as in the conventions.
+Reflection with time reversal interchanges the arrivals and negates
+$f,D$. Changing $d>0$ in \eqref{shoot} preserves signs, orders
+and crossing directions. Also $\sgn\Delta=\sgn(B-\Bs(k))$ at
+every scale. We can therefore order crossings of $D$ by $Q$
+even when the estimates use different charts.
+To obtain fixed thresholds by contradiction, we retain finitely many
+zeros witnessing a violation, pass to a common subsequence and only
+then choose the cut between interior and endpoint turns.
+
+\begin{prop}\label{orientation}
+There exist $\eta_c>0$ and $Q_c$ such that the following holds
+for every field \eqref{Y} with $\|(B,k,\alpha,b,\delta)\|<\eta_c$,
+$\alpha\ge0$ and $M_{\rm ph}>0$. On the interval spanned by any
+nonempty finite collection of closing turns above $Q_c$, the
+zeros of $D$ satisfy the following bounds.
+\begin{itemize}
+\item If $B=\Bs(k)$, there are no zeros. If $B<\Bs(k)$ there
+is at most one. It must be simple and ascending, and it requires
+$\alpha>0$.
+\item If $B>\Bs(k)$ and $\alpha=0$, there is at most one, simple,
+and it requires $k<0$.
+\item If $B>\Bs(k)$ and $\alpha>0$, there are at most two with
+multiplicity. Two simple zeros are descending then ascending, and
+a double zero is a minimum. Two zeros with multiplicity require
+either $k<0$ or $B>0$ and $0\le k<\kb(B,\alpha)$.
+\end{itemize}
+The same bounds hold on the interval of all regular turns $Q>Q_c$
+with both passages \eqref{domain} and
+\begin{equation}\label{prune}
+ |\delta|\le h_Q^{1/H(Q)}M_{\rm ph}.
+\end{equation}
+\end{prop}
+\begin{proof}
+We separate finite interior zeros from endpoint zeros, determine
+their possible orders and combine the two counts. Suppose some bound
+fails as the coefficients tend to zero and the smallest height under
+consideration tends to infinity. Retain at most three consecutive
+distinct zeros with their orders witnessing failure. For an identity
+retain a point with the first two derivatives zero as well.
+We pass to common subsequences for all limits, including signs
+of field parameters.
+
+By Lemmas~\ref{bracket} and \ref{delta} the span of the closing
+turns has both passages and satisfies \eqref{deltaest}, hence
+\eqref{prune}. For the second assertion we start with \eqref{prune}
+itself. This condition persists inward since $h_Q,H(Q)$ are
+nonincreasing in $Q$ and $h_Q<1$. Lemma~\ref{bracket} therefore
+gives a single interval in either case. Along the putative
+counterexamples $H(Q_-)\to0$ at the lowest height $Q_-$ under
+consideration. For any preassigned $N$, eventually
+$1/H(Q)\ge 1/H(Q_-)\ge N$ throughout the interval under study.
+Thus \eqref{prune} suffices for all the relative estimates in
+Sections~\ref{sec:regular}--\ref{sec:corner}.
+
+\textbf{Step 1. Choosing a common cut.}
+With $h=h_Q$, every finite interior zero is simple with direction
+$-\sgn\Delta$, and requires $a>0$, $\Delta\ne0$, by
+Lemmas~\ref{regular} and \ref{twostop} and the one-sided divergence
+in Section~\ref{stop}. If all retained zeros are of this kind,
+alternation proves the bounds. Otherwise $1+KT\to0$ at bounded
+$T$ or $T\to\infty$. The former requires a strictly negative limit
+of $K$, the latter a nonnegative limit by $\HH(s)>0$.
+If also $K\to0$, \eqref{h} gives $a=1$ eventually.
+After a bounded rescaling the endpoint possibilities are
+\[
+\begin{array}{c|c|c|l}
+ h & K & \text{limit} & \text{comparison}\\ \hline
+ \sqrt{|k|}&-1 & s-\tau\to0 &\text{Section~\ref{sec:negative}}\\
+ \sqrt{|k|}& 1 & s\to0 &\text{Section~\ref{sec:positive}}\\
+ \alpha & k/\alpha^2\to0 &s\to0 &\text{Section~\ref{sec:corner}} .
+\end{array}
+\]
+Only one row is possible along the chosen subsequence. In the
+first two, $\alpha/\sqrt{|k|}$ stays bounded and $k$ has fixed
+nonzero sign. In the third, $|k|/\alpha^2\to0$. By monotonicity
+of $s$, all turns between two endpoint zeros belong to the same row.
+In that row's scale the retained finite interior turns have finite
+limits of $T$, possibly zero, strictly before the limiting endpoint.
+Indeed their own scales are at least a fixed multiple of the row
+scale, and an unbounded ratio gives $T\to0$.
+
+Choose $e_0$ large and fixed in \eqref{cut}, beyond all those
+finite limits and before every retained endpoint zero. The cut
+has both passages and the drift bound by the inward implications
+above. Use Section~\ref{prefix} there, choosing $e_0$ away from
+limiting contacts and critical points. The signs of $D$ beyond an
+interior double root use divergence, those of $D_z$ use \eqref{N}.
+
+Fix the endpoint regime. Its strict sign estimates apply on the
+whole interval from a sufficiently large fixed cut to the last
+retained zero, for all sufficiently late fields.
+Otherwise we could take $e_\nu\to\infty$ and successively later
+fields with a failure between $Q(e_\nu)$ and that zero. In the first
+row $s(Q(e_\nu))-\tau\to0$, in the other rows $s(Q(e_\nu))\to0$.
+Indeed we may take the field index large enough at each fixed
+$e_\nu$ to approximate the limiting cut to within $1/\nu$ in $s$.
+Monotonicity then gives the same limit at the failure points,
+contradicting the estimates in the corresponding row. This applies
+also to derivative tests conditional on a zero. All changes of sign
+deduced from these tests thus hold on one interval in each field.
+
+\textbf{Step 2. Ordering the endpoint zeros.}
+In the first row with $|\bc|=O(a)$ and in the third row,
+Sections~\ref{comparable} and \ref{cornersigns} give
+\[
+\begin{array}{c|l}
+ \Delta<0 & \text{at most one crossing, ascending}\\
+ \Delta=0 & \text{no zero}\\
+ \Delta>0 & \text{descending then ascending, or a double minimum}.
+\end{array}
+\]
+Either or both crossings may be absent. In the pattern $+,-,+$ for $D_z$ the initial increasing
+part starts with $D>0$ by \eqref{prefixrule}. Only the change from
+negative to positive can give a multiple zero, and it is simple
+as a zero of $D_z$ by \eqref{threeder} or \eqref{dercorner}
+and the strict derivative tests in Section~\ref{cornersigns}.
+For $K\ge0$ in the third row, if $G(0)\ge0$ in \eqref{G0},
+only a descending crossing is possible for $\Delta>0$.
+The second row allows only the finite interior orientation by
+Section~\ref{sec:positive}.
+
+In the first row with $a=o(|\bc|)$, Lemma~\ref{domlem} requires
+$\Delta>0$ and gives one possible direction, descending after
+reflection to $\bc>0$. No earlier finite interior zero can coexist.
+For $\alpha>0$,
+\[
+ \frac{|\bc|}{a}=\frac{|b|}{\alpha}\frac{h}{H_b}.
+\]
+Thus $|b|/\alpha\to\infty$. At earlier turns in \eqref{large},
+$h_Q/\sqrt B$ can only increase inward, up to the fixed scale
+change in the table. With bounded $c,g$ we have
+$|c|/a=|b|/\alpha\to\infty$. Then $C_1=0$ in \eqref{normlimit},
+and the necessary $c\asymp a$ at symmetric contact in
+Lemma~\ref{twostop} is impossible. For $\alpha=0$ Step 1 already
+excludes every finite interior zero.
+
+\textbf{Step 3. Combining the signs.}
+For $\Delta<0$ all crossings are ascending, so two are impossible.
+For $\Delta>0$ a preceding descending crossing leaves negative
+values until an ascending crossing. Hence no descending zero on
+the endpoint interval can follow it without an intervening ascending
+zero, which Step 2 excludes. A double minimum there also requires
+positive values before it. Thus an earlier crossing can be followed
+only by one simple ascending crossing. For $\alpha=0$ only the
+case $a=o(|\bc|)$ of Step 2 can supply any zero. This proves
+all three assertions. The argument also rules out the identity
+retained at the start.
+\end{proof}
+
+If $j$ distinct isolated closing turns have total order $m$,
+\eqref{rolle} accounts for $m-j$ zeros of $D$ there with
+multiplicity and at least one more in each of the $j-1$ gaps.
+Applying Proposition~\ref{orientation} on this single interval gives,
+with fixed coefficient and height cutoffs,
+\begin{equation*}\tag{\ref*{prune}a}\label{highcount}
+ \sum_{\substack{Q>Q_c\\ f(Q)=0\ {\rm isolated}}}\ord_Q f
+ \le n(B,k,\alpha).
+\end{equation*}
+We sum only over regular turns with both passages. Any excess, even
+from infinitely many isolated roots, would already occur on a
+finite subset. In the second
+row of Theorem~\ref{projectionth}, $0\le\Bs(k)\le k<\kb(B,\alpha)=o(B)$.
+For $M_{\rm ph}=0$ use the center argument after Lemma~\ref{delta}.
+
+Fix these cutoffs first. By Lemma~\ref{unique}, after shrinking the
+coefficient neighborhood and tube, every cycle in the tube has
+$Q>Q_c$ and both passages. This proves the upper bound of
+Theorem~\ref{projectionth}. Pulling back by the near-identity
+slice in Section~\ref{slice}, shrinking once more, gives the
+uniform upper bound of Theorem~\ref{main}.
+
+\subsection{A test for a given field}\label{test}
+For a particular five-tuple we can count the cycles using
+the arrival maps in the plane. Take $Q_c$ as in \eqref{highcount}.
+If $M_{\rm ph}=0$ there is no isolated cycle at these heights.
+Otherwise restrict to $Q>Q_c$ satisfying \eqref{prune}.
+The right hand side decreases weakly with $Q$.
+Lemma~\ref{delta} excludes a closing turn at the artificial upper
+cutoff or beyond it, since $0<h_Q<1$.
+
+The upper turning condition is $G(Q)<0$ in \eqref{vel}. From the
+turn follow both arcs to $x=0$ below $q=1/2$, or use \eqref{domain}
+to check existence. The first failure on either side ends the
+interval by Lemma~\ref{bracket}. To find the critical points of
+$f=F_L-F_R$ on the interval, integrate the divergence of \eqref{Y}
+in signed original time on both arcs. Write $\mathcal I_L,\mathcal I_R$
+for these integrals (forward on the left, backward on the right)
+and $P(q)=1-q-kq^2$. The flow Jacobian and transverse velocities give
+\begin{equation}\label{physicaltest}
+ \partial_Q F_i=\frac{G(Q)}{P(F_i)}\,e^{\mathcal I_i},\qquad
+ D/d=\mathcal I_L-\mathcal I_R+\log\frac{P(F_R)}{P(F_L)} .
+\end{equation}
+Indeed the tangent vector on the initial section is
+$(\delta/Q^2,1)$ and its determinant with the field, with the field
+in the first column, is $G(Q)$. This formula uses no choice of slow
+projection.
+
+There are at most two critical points with multiplicity by
+Proposition~\ref{orientation}. Between them and the two ends $f$
+is strictly monotone by \eqref{rolle}. Strict straddling of zero
+by its two values on such a piece gives one simple cycle. A zero
+at an interior critical point has multiplicity one plus the order
+of that point as a zero of $D$. Limiting endpoints do not count.
+For three distinct cycles with $\alpha>0$ the two zeros of $D$ are
+simple, descending then ascending. Hence by \eqref{return} the cycles
+in increasing height are repelling, attracting, repelling.
+For $\alpha<0$ time reversal reverses stability.
+
+A simple solution continues locally in all parameters. On a compact
+interval of regular passages a change of count requires $f=D=0$,
+unless a cycle crosses a chosen cutoff. At the outer endpoint the
+possibilities are loss at a bottom obstruction, a connection to the
+upper saddle and unbounded height. Several obstructions can coincide.
+For a specified tube one also checks containment of the resulting
+orbits. The constructions below distinguish the different endpoint
+mechanisms.
+
+\input{drift}
+\subsection{Unfolding every multiple cycle}\label{universalcusp}
+The two parameters varied in Theorem~\ref{projectionth} also
+unfold the multiple cycles. We establish this before constructing
+particular fields. A parameter derivative in this subsection is
+taken locally at a regular turn, even when that turn is very close
+to a limiting endpoint.
+
+\begin{prop}\label{unfold}
+For sufficiently small coefficients, every sufficiently high double
+cycle of \eqref{Y} unfolds in a nondegenerate fold as $\delta$ varies.
+At every such height with a triple cycle, $(b,\delta)$ give a nondegenerate
+cusp unfolding. For $\alpha>0$ the side with three nearby simple
+cycles opens towards increasing $b$, for $\alpha<0$ towards
+decreasing $b$.
+\end{prop}
+\begin{proof}
+By Lemma~\ref{unique} we may use the two arrivals on all these cycles.
+We first compute the drift derivative and the two contributions to
+the variation of $D$, then determine the cusp direction. For a local
+increasing coordinate $z$, a parameter $\theta$ and fixed $d$,
+\[
+ (\partial_\theta f)_z=(\partial_\theta f)_Q+f_Q(\partial_\theta Q)_z.
+\]
+The last term vanishes at every multiple cycle. The same holds for
+$D$ at a triple cycle since $D_Q=0$ there by \eqref{rolle}.
+Thus the derivatives below can be taken in the regular charts
+of Section~\ref{sec:upper}.
+
+\textbf{Step 1. Transversality in the drift.}
+By \eqref{driftslope}, $f_\delta=\sqrt{2\pi}+o(1)$ at each
+multiple cycle. For a double cycle $f_{QQ}\ne0$, giving the fold.
+For a triple cycle we may assume $\alpha>0$ by
+Proposition~\ref{orientation} and reflection.
+Write $\partial_*$ for differentiation in $\bc=-b/H_b$ along
+$f=0$ with the upper coordinate fixed, keeping $h,H_b$ fixed
+and varying only $\bc,\delta$. We have $\partial_*\delta=o(1)$.
+Indeed each tail has flat derivatives in these coordinates, and
+the derivative in $\bc$ of the shift in \eqref{shift} is $O(|\delta|)$
+by \eqref{centralode}. We will prove
+\begin{equation}\label{cusporientation}
+ \partial_*D>0 .
+\end{equation}
+A triple cycle requires a double zero of $D$. By Steps 1--3 of
+Proposition~\ref{orientation} this is possible only in
+Section~\ref{comparable} with $R,L>0$ or Section~\ref{cornersigns}.
+
+\textbf{Step 2. Derivatives of the two actions.}
+Use $z$ fixed in \eqref{negfeet} or $w$ fixed in \eqref{zerofeet}.
+In both charts $\partial_*r/r,\partial_*l/l=o(1)$. In fact the
+limiting upper equations and projections are independent of $\bc$
+and $\delta$, apart from the scales held fixed. The differentiated
+errors in \eqref{negfeet} tend to zero, even with the extra
+factor $z$ from a power. In \eqref{zerofeet} use $l=w C_L(w)$
+and flatness of $\eta$ with derivatives.
+
+For a side with foot $y$ write $P=\pi/d$ and let
+$\partial_*^0$ denote the same parameter change with the foot fixed.
+From \eqref{pispeed} on $my\le U\le U_0$,
+\[
+ \partial_*^0 P=-\sigma U+o(U),\qquad
+ \partial_*^0\left(\frac{\Lambda}{UP}\right)
+        =\frac{\sigma+o(1)}{P^2}.
+\]
+The term $-d(2-C)$ in $\Lambda/P$ is independent of the parameters
+being varied. In the other terms the drift corrections and their
+derivatives are $O(H_b U^2(m+U))$. Thus the relative error is
+uniform even near a stop. By \eqref{centraljet}, \eqref{exit}
+and \eqref{Tder},
+\begin{align*}
+ \partial_*^0 J_i
+   &=\int_{my}^{U_0}\frac{\sigma+o(1)}{P(U)^2}\,\dd U
+    +\int_{U_0}^\infty
+       \frac{\sigma\,\dd U}{(U^2-\sigma\bc U+\bg)^2}\\
+   &\hspace{1em}+o(1)+O\big(d(1+P(my)^{-1})\big).
+\end{align*}
+Indeed the logarithmic derivative of the factor $L/\pi$ costs at
+most $O(1+P(my)^{-1})$, the entry factor has bounded logarithmic
+derivative and replacing $\Phi_i'(v_e)$ by $\Phi_i'(0)$ in the
+logarithm costs a flat error. The first integral in absolute value
+is at least $c_0(1+P(my)^{-1})$. To see this, $P$ has bounded
+first derivative in $U$ by \eqref{pispeed} and
+$U C_U=-C(1-C)$, and $U_0-my$ is bounded below.
+Integrate the reciprocal square of $P(my)+C_0(U-my)$.
+By \eqref{Pexact}, $\PP_i(y)\asymp P(my)$. The moving foot adds
+$-(\partial_* y)/(y\PP_i(y))$. Consequently, with a constant $c_1>0$,
+\begin{equation}\label{Jcoercive}
+ \partial_*\{J_R(r)-J_L(l)\}
+   \ge c_1\big(1+\PP_R(r)^{-1}+\PP_L(l)^{-1}\big).
+\end{equation}
+
+\textbf{Step 3. The upper rates.}
+In \eqref{negfeet}, $\lambda\asymp a$ and $R-L=O(a)$ by reflection.
+Since \eqref{three}
+vanishes,
+\[
+ d\lambda R L e^{q_1 z} C_1
+       =R-L e^{-\lambda z}A_1\le C a(1+z).
+\]
+By $\min(R,L)\le\sqrt{RL}$ and the exponentially small foot
+increments in \eqref{negfeet},
+\[
+ \min(\PP_R(r),\PP_L(l))
+ \le C\sqrt{(1+z)/d}\, e^{-\nu z}
+\]
+for some $\nu>0$. By \eqref{negfeet},
+$d\,\partial_*\log(u_L/u_R)=O(d(1+z))$. Dividing by the right side
+of \eqref{Jcoercive} gives at most
+$C\sqrt d(1+z)^{3/2} e^{-\nu z}=o(1)$ in absolute value.
+
+In \eqref{cornerNeq}, $\calN=0$ implies
+$G=\eta UQ_1/\PP_R(r)>0$. In particular $v=w-\tau\ge c_2 d Q_1$.
+At $t=0$ in \eqref{centralnf} the value of $(t-\tau)j(t)$ is
+the small equilibrium value of $p$ in \eqref{tchart} divided by
+the absolute strong eigenvalue. Both depend only on $B,K$,
+including for $K<0$. Thus its $\partial_*$ derivative vanishes at
+zero and is $o(1)t$ throughout the small box, by smooth convergence
+of the graph and the rates. Differentiating \eqref{etadef} yields
+\[
+ |\partial_*\log\eta|\le o(1)
+        \int_w^{u_0}\frac{\dd t}{(t-\tau)^2}\le o(1)/v .
+\]
+Moreover $\partial_*\tau=o(1)$. Since $u_R=\eta U,\ u_L=vV$
+with smooth positive factors, $d\,\partial_*\log(u_L/u_R)$ is
+$O(d)+o(1)/Q_1$. This too is negligible relative to
+\eqref{Jcoercive}. Equation \eqref{D} proves \eqref{cusporientation}.
+
+\textbf{Step 4. The side with three roots.}
+At a triple zero of $f$, Proposition~\ref{orientation} gives
+$D_{QQ}>0$. Hence \eqref{rolle} gives $f_{QQQ}<0$.
+By \eqref{cusporientation} and $b=-H_b\bc$, the derivative of
+$f_Q$ in increasing $b$ along $f=0$ at fixed $Q$ is positive,
+since $(F_R)_Q<0$. Together with \eqref{driftslope} this gives
+full rank of $(f,f_Q)$ in $(b,\delta)$.
+
+Use the analytic coordinate $Q$. The three local complex zeros
+of $f$ with multiplicity have analytic power sums, obtained by
+integrating powers of $Q$ times $f_Q/f$ around a small circle.
+Their monic polynomial divides $f$ with a nonzero analytic quotient
+by the Cauchy integral formula on that circle. Translating by the
+mean of the roots gives
+\[
+ f=U(w^3+\mu w+\eta_0),\qquad w=Q-\gamma(b,\delta).
+\]
+At the cusp, $U_*=f_{QQQ}/6<0$. The parameter differentials at
+fixed $Q$ satisfy
+\[
+ \dd f=U_*\,\dd\eta_0,\qquad
+ \dd f_Q=U_*\,\dd\mu+U_{Q,*}\,\dd\eta_0 .
+\]
+Thus $\mu,\eta_0$ are independent and $\dd\mu/\dd b<0$ on
+$\eta_0=0$ at the cusp. The region $4\mu^3+27\eta_0^2<0$
+opens towards increasing $b$. The forward return displacement
+has the opposite unit sign by \eqref{return}, with the same roots.
+Reflection reverses the direction in $b$.
+\end{proof}

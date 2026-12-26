@@ -1,0 +1,104 @@
+version: v0.4
+project:
+  name: "Sharp local cyclicity and a saddle-loop-to-fold transition across B = 0 in a quadratic center family"
+  authors: ["Haibo Lu"]
+  responsible_maintainers: ["Haibo Lu"]
+  license: Apache-2.0
+  description: >-
+    For the quadratic center with equations x' = −y + Bx² and y' = x(1+y),
+    the formalization gives a sharp local bound of three limit cycles counted
+    with first-return multiplicity in one spherical tube around the limiting
+    boundary. The fixed-base cyclicity is two on the small negative side
+    and three at zero and on the small positive side. It classifies sharp
+    counts in normalized slices, follows a saddle-loop birth through zero
+    to a nondegenerate fold with one fixed perturbation, and proves the
+    uniqueness and splitting of the high triple cycle in three-cycle slices.
+    It also gives the sharp trade-off between coefficient cost and
+    whole-orbit Hausdorff distance, and both exact perturbation radii
+    with unique nearest fields in the respective closures.
+classification:
+  arxiv: [math.DS]
+  msc2020: ["34C05", "34C07", "34C23"]
+sources:
+  - title: "Sharp local cyclicity and a saddle-loop-to-fold transition across B = 0 in a quadratic center family"
+    authors: ["Haibo Lu"]
+    type: paper
+    id: "https://github.com/h-lu/quadratic-cyclicity-crossing-bzero/blob/a1f4cf404d81b3c9941069cb73952dcdeb93d715/output/pdf/crossing.pdf"
+    location: "Theorems 1, 2, 3, 4, 21 and 25 on pages 2, 3, 4, 4, 39 and 51"
+    relationship: formalizes
+    note: "The frozen December 19 manuscript and its bibliography are included. The paper is CC BY 4.0."
+related_formalizations:
+  - id: "https://github.com/h-lu/quadratic-cyclicity-crossing-bzero/tree/a1f4cf404d81b3c9941069cb73952dcdeb93d715/formalization"
+    relationship: adapts
+    note: "Direct module port of the six original proofs, including the additional orbit and passage statements."
+  - id: "https://github.com/h-lu/quadratic-cyclicity-crossing-bzero/tree/a1f4cf404d81b3c9941069cb73952dcdeb93d715/formalization/CrossZero/Reuse"
+    relationship: builds-on
+    note: "Author's CrossBHalf excerpts and finite flow adaptation. Input file hashes and ranges in reuse-sources.tsv, with provenance in verification/ORIGINS.md."
+  - id: "https://github.com/h-lu/quadratic-hamiltonian-double-saddle/tree/a006a288277f768672139de2d58df51666369df2/formalization"
+    relationship: builds-on
+    note: "Author's field, flow and first-return infrastructure adapted via the Euclidean-norm port."
+  - id: "https://github.com/h-lu/i41-quadratic-cyclicity/blob/f02aec7393e86582ebcc7322f276780aafc6bd65/formal/I41/Nest.lean"
+    relationship: builds-on
+    note: "Author's field translation and orbit correspondence, lines 13–42."
+  - id: "https://github.com/agerko1729/hilbert-16-quadratic/tree/01071278ca1967fa0933a0a9ba58d9a193069f71"
+    relationship: builds-on
+    note: "Alex Gerko's FourCycles, 0BSD. Preserved source closure and eight historical Lean 4.36 adjustments. See REUSE.md."
+automation:
+  methods:
+    - method: agent
+      tool_setup: "Prior AI-assisted Lean development of the author's paper, preserved at the public baseline. A complete model-by-model production history is unavailable."
+    - method: agent
+      framework: "OpenAI Codex"
+      models: ["GPT-6"]
+      tool_setup: "Source comparison, module migration, extraction of the independent Challenge, packaging and local checks with Lean 4.36.0."
+  notes: "The human author is responsible for the mathematics. The port uses the existing proof bodies. No new mathematical result is claimed."
+status:
+  scope: "All six theorem environments in the 56-page paper. The counts are local to the specified tubes. Intermediate lemmas have not all been claimed as separate formalized results."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Quot.sound, Classical.choice]
+  main_results:
+    - declaration: CrossZero.theorem1
+      file: CrossZero/TheoremOne.lean
+      comparator_config: formalization/submission.json
+      sorry_count: 0
+    - declaration: CrossZero.theorem2
+      file: CrossZero/TheoremTwo.lean
+      comparator_config: formalization/submission.json
+      sorry_count: 0
+    - declaration: CrossZero.theorem3
+      file: CrossZero/TheoremThree.lean
+      comparator_config: formalization/submission.json
+      sorry_count: 0
+    - declaration: CrossZero.theorem4
+      file: CrossZero/TheoremFour.lean
+      comparator_config: formalization/submission.json
+      sorry_count: 0
+    - declaration: CrossZero.theorem21
+      file: CrossZero/TheoremTwentyOne.lean
+      comparator_config: formalization/submission.json
+      sorry_count: 0
+    - declaration: CrossZero.theorem25
+      file: CrossZero/TheoremTwentyFive.lean
+      comparator_config: formalization/submission.json
+      sorry_count: 0
+fidelity:
+  divergences: >-
+    Theorem 1 uses equivalent epsilon sharpness with a proved sequence form.
+    Theorem 3 also has an explicit nested path. Theorem 4 takes general filters
+    and extended-real lower limits. Theorem 21 includes a coordinate-independent
+    passage test and uniqueness among high physical cycles. Theorem 25 uses
+    analytic germs chosen by two proved inverse lemmas. ALIGNMENT.md records
+    the quantifiers, threshold equalities and auxiliary statements. There is
+    no global plane count or claim of independent verification of every step
+    of the informal proof. Novelty has not been assessed.
+review:
+  status: self-assessed
+  notes: >-
+    Codex compared the six claims against the TeX, PDF and public Lean source.
+    Only local checks are reported. No independent human review or official
+    Palomar verification is claimed.
+alignment:
+  guide: "formalization/ALIGNMENT.md"
+  scope: "Six principal declarations, four supporting claims and two generated extensionality lemmas in submission.json. Solution re-exports CrossZero without importing Challenge."
+  licenses: "Apache-2.0 for the author's original Lean in this snapshot, CC BY 4.0 for the paper and 0BSD for FourCycles. See NOTICE.md."

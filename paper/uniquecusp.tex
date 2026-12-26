@@ -1,0 +1,297 @@
+\subsection{A unique cusp in each slice allowing three cycles}\label{onecuspsub}
+The sign construction locates the extra cycle at an upper endpoint.
+There is also a way to obtain the three cycles by splitting one
+multiple cycle, using the same three prescribed coefficients.
+For this purpose we study the solutions of
+\begin{equation}\label{tripleeq}
+ f=D=D_z=0
+\end{equation}
+at regular turns with both passages open. These equations are
+independent of the choice of increasing coordinate $z$ and of the
+positive constant $d$.
+
+\begin{thm}\label{onecusp}
+There is a sufficiently small coefficient neighborhood and a
+sufficiently large height cutoff with the following property.
+For every sufficiently small $(B,k,\alpha)$ with $n=3$ in
+Theorem~\ref{projectionth} there is exactly one $(b,\delta,Q)$
+in this range satisfying \eqref{tripleeq}. It depends real
+analytically on $(B,k,\alpha)$. Its cycle has multiplicity three
+and tends to $H$ as $(B,k,\alpha)\to0$. The three simple cycles
+can be obtained arbitrarily close to it by varying $(b,\delta)$.
+\end{thm}
+
+Since $n=3$ requires $\alpha\ne0$, we may take $\alpha>0$ by
+reflection and time reversal. This interchanges the two arrivals
+and negates $f$ and $D$, preserving \eqref{tripleeq}.
+In this orientation $D_{zz}>0$ at a solution by Proposition~\ref{orientation}.
+The rank in Proposition~\ref{unfold} and \eqref{rolle} give local
+uniqueness over $(B,k,\alpha)$. To extend this conclusion we need
+to exclude escape at the ends of the domain.
+Steps 1--2 of the proof of Proposition~\ref{orientation}
+exclude finite interior turns, the row $K=1$ and
+Lemma~\ref{domlem}, all of which give simple zeros of $D$.
+The remaining endpoint regimes give the following estimates.
+
+\begin{itemize}
+\item With $h=\sqrt{|k|}$, $K=-1$, a cycle of multiplicity three
+requires $|\bc|=O(a)$ and $R,L>0$ by Section~\ref{comparable}.
+From \eqref{three} at a zero we have
+\begin{equation}\label{lbd}
+ d\lambda L e^{q_1 z}\le C,\qquad \lambda\asymp a .
+\end{equation}
+Indeed the term $L e^{-\lambda z}A_1$ is positive.
+\item With $h=\alpha$ and $K\to0$, \eqref{cornerNeq} gives at
+a triple cycle
+\begin{equation}\label{gbd}
+ G=\frac{\eta U Q_1}{\PP_R(r)}>0,\qquad Q_1\le C(w-\tau)/d .
+\end{equation}
+If $K<0$ and $c,g$ are bounded, set
+$L=\PP_L(l(\tau))$ and $R=\rho$. By \eqref{Qend},
+\begin{equation}\label{lcorner}
+ L=(1+o(1))\Delta-\tau(C_L(0)+o(1))R .
+\end{equation}
+Indeed $|\delta|=o(|R|+|\Delta|)$ by \eqref{rhoeq} and
+\eqref{deltaest}, so the drift error $O(\tau|\delta|)$ is absorbed.
+The two coefficients multiplying $\Delta$ and $-\tau R$ are
+bounded below by positive constants.
+\end{itemize}
+
+For $p=(B,k,\alpha)$ let
+\[
+ t(p)=\max(\sqrt{|B|},\sqrt{|k|},\alpha),\qquad
+ \mathcal U=\{p\mid\alpha>0,\ n(p)=3,\ t(p)<t_0\}.
+\]
+Consider the set of solutions of \eqref{tripleeq} over
+$\mathcal U$ with
+\begin{equation}\label{cusplimit}
+ |b|+|\delta|+Q^{-1/2}<\sqrt{t(p)}.
+\end{equation}
+For small $t_0$ all these solutions are in the range of
+Propositions~\ref{orientation} and \ref{unfold}.
+Conversely, along any sequence of triple cycles with coefficients
+tending to zero and heights tending to infinity, the left side of
+\eqref{cusplimit} is $O(t(p))$ after extraction. Indeed
+$Q^{-1/2}=O(h)$ at endpoint turns, $|b|=O(H_b)$, $H_b=O(t(p))$
+and the drift is flat by Lemma~\ref{delta}. Thus for some fixed
+coefficient and height cutoffs every triple cycle in range
+satisfies \eqref{cusplimit} with a factor $1/2$ on the right.
+Otherwise we could violate this stronger inequality along such
+a sequence. Now decrease $t_0$ so that \eqref{cusplimit} implies
+these same cutoffs.
+
+\begin{lem}\label{cuspproper}
+For sufficiently small $t_0$ the projection of this solution
+set to $\mathcal U$ is proper.
+\end{lem}
+\begin{proof}
+Otherwise, for a sequence of points $p_j\in\mathcal U$ tending
+to zero, we have the following failure of compactness at each
+$p_j$. A sequence of solutions projects to parameters tending
+to $p_j$, with a limit of $(b,\delta,Q)$ in extended heights,
+but the limit is not a solution in the set. Indeed, for each
+decreasing choice of $t_0$ we can take a convergent subsequence
+in a compact subset of the base and then limits of the bounded
+coefficients and reciprocal height. Equality in \eqref{cusplimit}
+is excluded for large $j$ by the stronger bound just proved.
+At a regular limiting turn with open passages the three equations
+pass to the limit by smooth dependence.
+
+We take the limit in the sequence at each fixed $j$ first.
+The constants written $C_j$ may depend on this index. We can
+use one of the two endpoint descriptions throughout, passing
+to a subsequence in $j$ and taking sufficiently late terms for
+each $j$. Indeed the ratios $\alpha/\sqrt{|k|}$ when $k<0$,
+and $k/\alpha^2$ when $k\ge0$, may first be considered at
+$p_j$, where $\alpha>0$. For $k=0$ at $p_j$, nearby fields
+of either sign are treated with $h=\alpha$. The scaled
+coefficients and reciprocal heights have limits at fixed $j$.
+The bottom scale can be taken as $h$ or $\sqrt B$ as in
+\eqref{large}. All the uniform estimates at endpoint turns
+apply on the resulting tails. Failure arbitrarily far along
+the sequences for arbitrarily large $j$ would give a single
+sequence violating the estimates. In particular both scales
+have positive limits for fixed $j$, and $d$ in these limits
+tends to zero as $j\to\infty$.
+
+\textbf{Case 1. Finite regular upper turn.}
+At fixed $j$ both feet have positive limits. Loss of a passage
+requires a zero of $P=\pi/d$ on its closed interval in \eqref{domain},
+with $P$ nonnegative by continuity. Then $J_i\to+\infty$.
+Indeed in \eqref{exit} the integral $I$ tends to infinity
+by the minimum estimate of Lemma~\ref{last}.
+In \eqref{Tder} the term $\log(1/\pi)$ costs at most
+$C_j+C d I$, with the other factors outside the exponential
+bounded above at fixed $j$. The upper rates are positive
+and finite at a regular turn. Thus $D=0$ requires both
+bottom passages to fail.
+
+At positive $U$ this is impossible for $B\ge0$. Indeed
+on the side $\sigma\bc\le0$, \eqref{pispeed} gives
+$P\ge U^2/2+\bg>0$ on the whole interval.
+For $B<0$ each $P$ has just one positive zero in the box,
+with negative values before it. In fact
+\[
+ (P/U)'=1-\bg/U^2+O(H_b|\delta|)>0
+\]
+by \eqref{pispeed}, using $U C_U=-C(1-C)$. Both zeros
+would have to be at the feet themselves. As $n(p_j)=3$
+and $B<0$, there is an upper saddle. Its two limiting feet
+are strictly smaller than the feet of the regular turn.
+By \eqref{Pexact} this gives $R,L<0$ at the endpoint.
+In \eqref{lbd} this contradicts $R,L>0$ along the
+sequence. In \eqref{lcorner} it contradicts $L>0$
+at the limit, since $\Delta>0$ at $p_j$ and $R<0$.
+
+\textbf{Case 2. Infinite height.}
+Here $k\ge0$ at $p_j$, so we are in \eqref{gbd}. The incoming
+coordinate $w$ tends to zero, since $0<w\le U(s)$ in
+\eqref{incoming}. By \eqref{G0} and $n(p_j)=3$ the limiting
+$G(0)$ is strictly negative, contradicting \eqref{gbd}.
+This includes $k=0$ approached with negative $k$.
+
+\textbf{Case 3. Upper saddle.}
+In \eqref{lbd}, $z\to\infty$ at fixed $j$, with $d,\lambda$
+bounded away from zero for this $j$. Hence
+$0<L\le C_j e^{-q_1z}$. In \eqref{gbd}, $v=w-\tau\to0$ with
+$\tau$ tending to a positive number $\tau_j$ by \eqref{incoming}.
+Then $Q_1\le C_j v$ and $|l-l(\tau)|\le C_j v$ by \eqref{zerofeet},
+so $L\to0$ again. In \eqref{large} this is impossible since
+$L\to1$ in the subsequent limit $j\to\infty$. With bounded $c,g$,
+the right value $R$ at the limiting field for fixed $j$ is
+strictly positive. This follows from \eqref{Rdiff} in the
+first case and \eqref{lcorner} in the second, using
+$\Delta>0$ at $p_j$. In \eqref{Rdiff} one absorbs $O(|\delta|)$
+by \eqref{deltaest} before using $L=0$.
+
+The right passage thus stays strictly open. For $B<0$ use
+the monotonicity of $P/U$ in Case 1. For $B\ge0$ the left
+zero at positive $U$ requires $\bc<0$, which gives strict
+positivity on the right. In particular $J_R$ is bounded for
+fixed $j$.
+
+We compare $J_L(l)$ to the remaining term of \eqref{D}.
+In the regime of \eqref{lbd}, adding the foot increment
+from \eqref{negfeet} gives $\PP_L(l)\le C_j e^{-q_1 z}$.
+Hence for uniform $c_1>0$
+\[
+ J_L(l)\ge c_1 z-C_j,\qquad
+ d\log(u_L/u_R)\le C d z+C_j .
+\]
+For the first bound integrate \eqref{J} outwards over a
+fixed short interval from $l$ using
+$\PP_L(l+x)\le\PP_L(l)+C x$. The feet are bounded and
+$J_L$ at the far end is bounded below by Lemma~\ref{last}.
+In \eqref{gbd} we have $l\asymp\tau_j$ near the limit and
+$\PP_L(l)\le C_j v$. Integrating now over length $\tau_j$
+gives
+\[
+ J_L(l)\ge \frac{c_1}{\tau_j}\log(1/v)-C_j,\qquad
+ d\log(u_L/u_R)\le
+    \frac{C d}{\tau_j}\log(1/v)+C_j .
+\]
+Indeed $u_L=vV$, $u_R=\eta U$, and
+$-\log\eta\le(C/\tau_j)\log(1/v)+C_j$ by \eqref{etadef}.
+In both comparisons, for large $j$ the first bound exceeds
+the second by an unbounded amount. This contradicts $D=0$
+and completes the proof.
+\end{proof}
+
+It remains to count solutions at one choice of the prescribed
+coefficients. We take a family passing through the section $B=0$,
+where the ordinary actions are elementary functions.
+\begin{proof}[Proof of Theorem~\ref{onecusp}]
+Use the analytic coordinate $z=Q$. At a solution the $(b,\delta)$
+differential of $f_Q$ equals $(F_R)_Q/d$ times that of $D$.
+By Proposition~\ref{unfold} this gives rank two for $(f,D)$.
+The last column of the derivative of \eqref{tripleeq} in
+$(b,\delta,Q)$ is $(0,0,D_{QQ})^t$ with $D_{QQ}\ne0$.
+Thus the projection is locally an analytic diffeomorphism.
+Together with Lemma~\ref{cuspproper} this implies that the number
+of solutions is finite and locally constant. Indeed each fiber
+is compact and discrete. No additional solutions can accumulate
+over a point outside the neighborhoods given by local inversion.
+The base $\mathcal U$ is connected. For $k\ge0$ we can first
+decrease $k$ to a small negative value with $B>0$ fixed.
+For $k<0$ the interval of allowed $B$ contains zero, and
+all such parameter values at zero form a connected set.
+
+Take $B=0$, $k=-h^2$, $\alpha=h$ with $h\downarrow0$. Then
+$K=-1$, $a=1$, $d=h^2$ and $g=0$. The linear coefficient
+$c$ stays bounded along any solutions, since the alternative
+\eqref{large} requires $B>0$. By \eqref{starfeet},
+\[
+ \begin{gathered}
+ r_*\to r_0=\frac{1+\sqrt5}2,\qquad l_*\to l_0=1/r_0,\\
+ R=r_0(r_0-c)+o(1),\qquad L=l_0(l_0+c)+o(1).
+ \end{gathered}
+\]
+Both $R,L$ stay bounded below by positive constants.
+Indeed $R\to0$ would give $J_R\to\infty$ and bounded $J_L$
+by \eqref{action}, whereas $\log(u_L/u_R)=\lambda z+O(1)$
+with $\lambda$ bounded below. For $L\to0$ the right action
+stays bounded and the left satisfies
+\[
+ J_L(l)\ \ge\ c_2\min\{\log(1/L),q_1z\}-C .
+\]
+Use $\PP_L(l)\le L+C e^{-q_1 z}$ and integrate \eqref{J}
+as in Case 3. By \eqref{lbd},
+$q_1 z\le C+\log(1/d)+\log(1/L)$. Thus
+$d\,z=o(\min\{\log(1/L),q_1z\})$, again contradicting $D=0$.
+
+Now $\lambda\to\lambda_0>0$, and $q_1$ also has a positive
+limit. By \eqref{three}, $\xi=d e^{q_1 z}$ stays bounded
+above and away from zero. Set $\delta=h u$. For bounded $u$,
+$\xi$ in compact subintervals of $(0,\infty)$ and $c$ in compact
+subintervals of $(-l_0,r_0)$, we have the following limit in
+$C^1$ in $(u,c,\xi)$.
+\begin{equation}\label{cuspbase}
+ \begin{aligned}
+ f/h &\longrightarrow \sqrt{2\pi}\,u,\\
+ D &\longrightarrow I_R(r_0)-I_L(l_0),\\
+ e^{q_1z}\calN&\longrightarrow
+ r_0(r_0-c)\big(-V_0^*+\xi\lambda_0 l_0(l_0+c)\big).
+ \end{aligned}
+\end{equation}
+Here the actions are at $g=0$ and
+$V_0^*>0$ is the limit of $u_L e^{q_1 z}$ from \eqref{negfeet},
+independent of the three variables.
+
+For the first row the graph contribution to $f/h$ is $u L_0$.
+Its $u$ derivative tends to $\sqrt{2\pi}$ by \eqref{shift}
+and it is independent of $\xi$. For the $c$ derivative, at $g=0$
+and $H_b=h$ we have $\partial_c W_0=-\sigma h u_1$ in
+\eqref{centralode}. The graph variation bounds in
+Lemma~\ref{last} through order three give a uniform bound on
+$\partial_c^2\partial_\delta\Phi_i(0)$ on a slightly larger compact
+set. Since $\partial_\delta\Phi_i(0)$ converges uniformly to a
+constant there, taking difference quotients in $c$ with error
+$O(|\Delta c|)$ yields $\partial_c\partial_\delta\Phi_i(0)=o(1)$.
+Integrating along the drift from zero gives $\partial_c L_0=o(1)$.
+The tails divided by $h$ tend to zero with first derivatives by
+Lemma~\ref{last} and \eqref{negfeet}.
+
+The second row follows from \eqref{action} and \eqref{D},
+the third from \eqref{Nexp} before division by coefficients.
+In differentiating, $z=(\log\xi-\log d)/q_1$ has derivatives
+$O(1+|\log d|)$.
+They cost at most logarithmic factors in the decaying errors
+and in terms with a factor $d$. The two bottom passages are
+open with a margin on the indicated compact sets.
+
+The difference of actions is strictly increasing in $c$
+with positive derivative, by \eqref{action}. It tends from
+$-\infty$ to $+\infty$. Hence the limiting equations have
+one solution, with nonsingular triangular derivative.
+Every solution of \eqref{tripleeq} in our range approaches
+this one in the scaled variables, since $u\to0$ by
+Lemma~\ref{delta}. Conversely a small closed ball about this
+zero contains exactly one solution for small $h$ by $C^1$
+convergence. For instance subtract the left sides multiplied
+by the inverse limiting derivative from the independent
+variables to obtain a contraction of the ball into itself.
+This solution satisfies \eqref{cusplimit}, using
+\eqref{deltaest} at closure. Thus the constant number on
+$\mathcal U$ is one. Lemma~\ref{unique} and
+Proposition~\ref{unfold} give the convergence and splitting.
+\end{proof}
